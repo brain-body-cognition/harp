@@ -83,11 +83,11 @@ def validate(document, db=None):
 def render(document):
     lines = [
         "# HARP errata", "",
-        "Use these records to select recordings, interpret source fields and identify corrections "
-        "in earlier releases. Each ID stays with its finding across releases.", "",
-        "The catalogue checks target [public v0.5.0]"
+        "Each entry documents a dataset-specific correction, source quirk or coverage limit "
+        "that affects how recordings should be selected or interpreted. Record IDs stay permanent across releases.", "",
+        "Automated checks run against [public v0.5.0]"
         "(https://huggingface.co/datasets/brain-body-cognition/harp-public/tree/v0.5.0). "
-        "The [register](../sources/errata/issues.yaml) includes the queries, expected results, "
+        "The machine-readable [register](../sources/errata/issues.yaml) holds the SQL queries, expected outputs, "
         "source checks and review history.", "",
     ]
     for issue in document["issues"]:

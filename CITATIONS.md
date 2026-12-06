@@ -1,7 +1,7 @@
 # Citing HARP sources
 
 Cite HARP itself using [CITATION.cff](CITATION.cff) and every source you used.
-`catalogue.cite(connection, *datasets, format="apa")` returns the APA references
+`harp.cite(connection, *datasets, format="apa")` returns the APA references
 for the datasets you name, and `format="bibtex"` returns the matching entries
 from [references.bib](references.bib). PhysioNet sources include PhysioNet's
 standard platform citation, as each PhysioNet record requests.

@@ -1,93 +1,93 @@
 # HARP errata
 
-Use these records to select recordings, interpret source fields and identify corrections in earlier releases. Each ID stays with its finding across releases.
+Each entry documents a dataset-specific correction, source quirk or coverage limit that affects how recordings should be selected or interpreted. Record IDs stay permanent across releases.
 
-The catalogue checks target [public v0.5.0](https://huggingface.co/datasets/brain-body-cognition/harp-public/tree/v0.5.0). The [register](../sources/errata/issues.yaml) includes the queries, expected results, source checks and review history.
+Automated checks run against [public v0.5.0](https://huggingface.co/datasets/brain-body-cognition/harp-public/tree/v0.5.0). The machine-readable [register](../sources/errata/issues.yaml) holds the SQL queries, expected outputs, source checks and review history.
 
 ## HARP-E0001 · UCLA breath-hold cues used the recording clock
 
 `ds000030` · 256 breath-hold runs
 
-The first rest cue in the source _events.tsv equals the magnitude of the negative physiology StartTime. Importing these onsets verbatim put the cues late on the scan clock. A late cue window can reverse the apparent belt response during a hold.
+In the source `_events.tsv` files, the first rest cue equals the magnitude of the negative physiology `StartTime`, so importing those onsets verbatim shifted every breath-hold cue late on the scan clock. When cues sit several seconds late, the apparent belt response during a breath hold can invert.
 
 - Median belt-to-cue lag (−8.00 s → +0.25 s)
 - Median belt suppression (−17.5% → +81.45%)
 
-Use scan-relative cue times for belt alignment. Add StartTime once to each source onset. The original onset remains in event details.
+Align belt analyses to scan-relative cue times. HARP adds `StartTime` once to each source onset and preserves the original value in event details.
 
-The correction first shipped in v0.4.3.
+First shipped in v0.4.3.
 
 ## HARP-E0002 · CO₂ delivery reached the mask after the valve command
 
 `ds005418` · 35 gas runs across 105 blocks
 
-Raw flow excursions of about ±40 per breath are physically implausible in m3/s. Capnogram-based segmentation missed breaths during hypercapnia. The valve changed state before inspired CO₂ rose at the mask. The unit affects ventilation estimates. Breath loss and valve-to-mask delay bias analyses aligned to gas exposure.
+Raw flow swings of around ±40 per breath are physically implausible in m³/s, capnogram-based segmentation dropped breaths during hypercapnia, and the gas valve switched before inspired CO₂ reached the mask. Together these issues distort ventilation estimates, reduce breath coverage during gas blocks and shift analyses anchored to valve onset.
 
-- Flow unit (m3/s → L/min)
+- Flow unit (m³/s → L/min)
 - Median gas-block breath coverage (0.759 → 0.9863)
 - Median valve-to-mask delay (15.84 s)
 
-Use airflow for breath timing and co2_mask_arrival for exposure onset. The inferred flow scale still lacks independent calibration. HARP relabelled the unchanged samples and extracted breaths from rawflow. Alongside 105 valve commands, 105 co2_mask_arrival events mark the measured rise in inspired CO₂.
+Use `rawflow` for breath timing and `co2_mask_arrival` for exposure onset, bearing in mind that the inferred flow scale still lacks independent calibration. HARP relabels the unchanged samples as L/min, extracts breaths from `rawflow` and adds 105 `co2_mask_arrival` events alongside the 105 valve commands.
 
-The correction first shipped in v0.4.3.
+First shipped in v0.4.3.
 
 ## HARP-E0003 · Missing ages excluded eligible runs
 
 `ds002785`, `ds002790`, `wand`, `nki_rockland` · Four datasets
 
-A documented-age requirement discarded eligible recordings when age was unreported. The earlier selection understated coverage and selected for complete demographics.
+An earlier rule required a documented adult age on every row, discarding eligible recordings whenever a source table left age blank. That filter understated available coverage and selected for participants with complete demographics.
 
-Retain missing ages as unknown and exclude documented ages below 18. NKI also excludes unknown-age sessions for people with a documented minor session. Restored 42 PIOP1, 8 PIOP2, 15 WAND and 46 NKI-Rockland runs.
+Keep rows with missing ages as unknown while excluding anyone documented as under 18 (and in NKI-Rockland, any undated session belonging to a participant with a documented minor session). This restored 42 PIOP1, 8 PIOP2, 15 WAND and 46 NKI-Rockland runs.
 
-The correction first shipped in v0.4.1.
+First shipped in v0.4.1.
 
 ## HARP-E0004 · BOAS has 62 respiratory nights
 
 `boas` · 128 nights
 
-EDF header review found a thoracic belt on 62 nights. The remaining 66 nights had no respiratory channel. Counting every PSG night would overstate the sample for respiratory analyses.
+Inspecting the source EDF headers confirmed a thoracic respiratory belt on 62 of the 128 nights, with no respiratory channel present on the remaining 66. Counting every polysomnography night would overstate the sample available for respiratory work.
 
-Include nights with a direct respiratory channel. All 62 qualifying nights were already in HARP.
+Restrict analyses to nights carrying a direct respiratory channel. All 62 qualifying nights were already included in HARP.
 
 ## HARP-E0005 · CAP respiratory coverage and demographics joins
 
 `capslpdb` · 108 EDFs
 
-Of 108 EDFs, 74 lack direct airflow or effort. The demographics workbook contains trailing whitespace and transposes the SDB and RBD prefixes as SBD and RDB. Oximetry alone cannot supply the direct waveform, and malformed keys lose demographic links.
+Of the 108 source EDFs, 74 lack a direct airflow or effort signal, and the demographics workbook includes trailing whitespace alongside transposed `SDB` and `RBD` prefixes written as `SBD` and `RDB`. Oximetry alone cannot supply a direct respiratory waveform, and uncleaned keys drop demographic matches.
 
-Select on the EDF channels and normalise the documented key variants before joining. All 34 qualifying runs link to adult demographics.
+Filter recordings by EDF channel headers and normalise the documented key typos before joining. All 34 qualifying respiratory runs in HARP join cleanly to adult demographics.
 
 ## HARP-E0006 · Uryga deposits contain summary tables
 
 `uryga` · Three deposits
 
-Zenodo deposits 12806431, 11260368 and 12808386 supply three CC0 1.0 summary tables with zero continuous waveforms. The last two are versions of the same deposit. These tables support summary-level comparisons. Breath timing cannot be reconstructed from them.
+Zenodo deposits 12806431, 11260368 and 12808386 provide three CC0 1.0 summary tables with zero continuous waveforms, and the last two are versions of the same deposit. The files work for summary-level comparisons, while individual breath timing cannot be reconstructed from them.
 
-Keep the original tables together under supplementary/uryga/. Continuous-waveform run totals exclude these tables.
+Keep the source tables together under `supplementary/uryga/`. HARP excludes these deposits from continuous-waveform run counts.
 
 ## HARP-E0007 · StudyForrest duplicates a language field and omits the licence field
 
 `ds000113` · 15 participants
 
-The participants.tsv header repeats french_read. The dataset_description.json omits License. The project copyright page identifies the ODC Public Domain Dedication and Licence. A name-based import can overwrite a response. The missing licence field obscures reuse terms.
+The StudyForrest `participants.tsv` header repeats the `french_read` column name, and `dataset_description.json` leaves out `License` even though the project copyright page specifies the ODC Public Domain Dedication and Licence. A name-based import can silently overwrite one of the responses, and the blank licence field hides the dataset’s reuse terms.
 
-Preserve both columns and cite the project’s rights statement. HARP stores french_read and french_read__2 and records ODC PDDL 1.0.
+Keep both columns distinct and cite the project’s published rights statement. HARP stores `french_read` alongside `french_read__2` and records ODC PDDL 1.0 in the catalogue.
 
 ## HARP-E0008 · UCDDB retains unusual units, sound labels and stage codes
 
 `ucddb` · 25 recordings
 
-EDF headers use the physical dimension NV. Ten recordings label sound as Soud, and two contain undocumented sleep stage code 8. Automatic unit conversion or stage mapping would assign unsupported meanings.
+UCDDB EDF headers record the physical unit as `NV`, ten files spell the sound channel `Soud`, and two recordings include an undocumented sleep stage code 8. Automatic unit conversion or stage remapping would invent meanings the source never defined.
 
-Treat NV and stage 8 as source codes and account for both sound spellings. HARP preserves the source dimensions, labels and codes verbatim.
+Treat `NV` and stage 8 as source codes and match both spellings of the sound channel. HARP keeps the original physical dimensions, labels and stage codes verbatim.
 
 ## HARP-E0009 · AABC availability flags, top-coded age and FACENAME accuracy
 
 `aabc` · Release 2
 
-Menopause_Adjud and STRAW10 mark data availability. Release 2 reports 129 visits as age 90 or older. In FACENAME, comparing a response key with a numeric answer invalidates respGNG.corr. These fields can misclassify menopausal status, age and task accuracy.
+In AABC Release 2, `Menopause_Adjud` and `STRAW10` flag whether assessment data exist, 129 visits are top-coded as 90 or older, and FACENAME’s `respGNG.corr` compares a key string against a numeric answer. Reading these fields at face value misclassifies menopausal status, exact age and task accuracy.
 
-Use the flags for availability, retain an age lower bound and leave derived FACENAME accuracy missing. The local adapter carries the availability flags and age_truncated_at_90. The behavioural enrichment retains raw scoring inputs and leaves response_accuracy null.
+Treat the flags as availability indicators, read top-coded ages as a lower bound and leave derived FACENAME accuracy unset. The local adapter carries the availability flags and `age_truncated_at_90`, while behavioural enrichment preserves the raw scoring inputs and leaves `response_accuracy` null.
 
 The public edition distributes the local-completion adapter only.
 
@@ -95,11 +95,11 @@ The public edition distributes the local-completion adapter only.
 
 `lmu_eeg` · 108 runs
 
-Both monopolar channels share slow drift. Their median correlation was 0.9998 across 108 runs. Single-channel estimates are dominated by drift.
+Both monopolar respiration channels (`Resp1` and `Resp2`) share heavy slow drift, with a median correlation of 0.9998 across all 108 runs. Single-channel estimates are dominated by that shared drift.
 
-- Median power in the 0.1–0.5 Hz band (3.49% on Resp1 → 76.85% on Resp1 − Resp2)
+- Median power in the 0.1–0.5 Hz band (3.49% on `Resp1` → 76.85% on `Resp1 − Resp2`)
 
-Derive Resp1 − Resp2 and verify polarity before detecting breaths. The adapter keeps both native channels and skips single-channel breath extraction.
+Compute the bipolar difference `Resp1 − Resp2` and check its polarity before extracting breaths. The local adapter keeps both native channels untouched and skips single-channel breath extraction.
 
 The public edition distributes the local-completion adapter only.
 
@@ -107,9 +107,9 @@ The public edition distributes the local-completion adapter only.
 
 `wand` · Session 6
 
-The GIN LICENSE states CC BY 4.0. The registered DataCite metadata and dataset_description.json state CC BY-SA 4.0. Elapsed time resets between LabChart recording blocks. Reuse terms depend on the licence, and concatenation creates a discontinuous time axis.
+The WAND GIN `LICENSE` file states CC BY 4.0 while the registered DataCite metadata and `dataset_description.json` state CC BY-SA 4.0, and elapsed time resets to zero between LabChart recording blocks. Redistribution depends on reconciling the licence, and concatenating blocks directly creates a discontinuous time axis.
 
-Use local completion pending licence clarification. Analyse each block on its native clock. The portable adapter splits at negative time steps.
+Keep WAND on local completion until the licence is clarified, and analyse each block on its own clock. The portable adapter splits recordings whenever elapsed time steps backwards.
 
 The public edition distributes the local-completion adapter only.
 
@@ -119,9 +119,9 @@ Revisit redistribution when the depositor reconciles the licence statements.
 
 `nki_rockland` · 7,235 eligible files
 
-RawDataBIDS overlaps RawDataBIDSLatest by 4,697 files. Six eligible gzip streams were corrupt, five yielded empty files and one disagreed with its sidecar column count. Resting event tables can contain placeholder go and stop rows. Duplicates inflate coverage and the rest labels can be mistaken for performed trials.
+In NKI-Rockland, `RawDataBIDS` overlaps `RawDataBIDSLatest` across 4,697 files, twelve eligible inputs failed (six corrupt gzip streams, five empty files and one sidecar column-count mismatch), and resting event tables can contain placeholder go and stop rows. Duplicate paths inflate run counts, malformed inputs break staging and placeholder rest labels can be mistaken for performed task trials.
 
-Prefer the latest copy, exclude unreadable or inconsistent inputs and interpret events in the context of the scan. Staging accounted for all 12 failures. The portable adapter checks column counts and preserves source trial labels.
+Prefer the latest directory, skip unreadable or mismatched files and read event labels in the context of the scan. Staging logged all 12 failed files, and the portable adapter checks column counts while preserving source event labels.
 
 The public edition distributes the local-completion adapter only.
 
@@ -129,16 +129,16 @@ The public edition distributes the local-completion adapter only.
 
 `ds003974`, `ds003872` · 50 L1 runs
 
-Reading Brain L1 (ds003974) supplies 50 resting-state physiology runs and zero reading-run physiology files. The Reading Brain Project L2 Adults has accession ds003872. Reading-task behavioural data cannot be paired to an L1 reading-run belt trace.
+Reading Brain L1 (`ds003974`) includes 50 resting-state physiology runs and zero physiology files during reading tasks, while the Reading Brain Project L2 Adults sits under separate accession `ds003872`. Reading-task behaviour in L1 cannot be paired with a concurrent reading-run belt trace.
 
-Select the appropriate accession and restrict L1 physiology analyses to rest. The archive retains the 50 L1 rest runs.
+Choose the accession matching the cohort you need and restrict L1 physiology analyses to rest. HARP retains all 50 L1 resting runs.
 
 ## HARP-E0014 · Standalone BIDMC exports need the modified-data notice
 
 `bidmc` · Standalone local exports
 
-An earlier standalone BIDS export could leave the PhysioNet modified-data notice behind in the source edition. A recipient could lose the provenance notice when the export travels separately.
+An earlier standalone BIDS export could omit the PhysioNet modified-data notice that sits in the source archive. A downstream recipient would lose the required provenance notice if the exported folder travelled on its own.
 
-Carry the notice with the standalone export. bids_physio.py includes notices/bidmc.txt and references it in the exported description.
+Bundle the notice alongside every standalone BIDMC export. Running `bids_physio.py` now copies `notices/bidmc.txt` into the export and references it in the exported description.
 
-The correction first shipped in v0.5.0.
+First shipped in v0.5.0.
