@@ -8,6 +8,8 @@ This guide walks through the jobs most researchers want to do, from a first
 look at the data to citing what you used. The [README](../README.md) has the
 short quick start.
 
+The [errata register](errata.md) records known source quirks, corrections and the releases they affect.
+
 ## Before you start
 
 HARP's tables are stored as Parquet files, a compact column-based file format

@@ -38,7 +38,7 @@ With pip, clone the repository and install the reader and streaming support with
 | Export to BIDS Physio | `bids_physio.py data/harp RUN_ID ./bids-out --include-breaths` |
 | Cite what I used | `cite(archive.db, ..., format="apa")` or `format="bibtex"` |
 
-The [researcher guide](docs/researcher-guide.md) walks through each of these.
+The [researcher guide](docs/researcher-guide.md) walks through each of these. Consult the [errata register](docs/errata.md) for dataset-specific corrections and coverage limits.
 
 ## Why Parquet, DuckDB and BIDS Physio
 

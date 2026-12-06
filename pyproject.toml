@@ -27,7 +27,17 @@ packages = ["harp_adapters"]
 harp_adapters = ["data/*"]
 
 [dependency-groups]
-dev = ["wfdb", "neuroresp", "openpyxl>=3.1.5", "edfio>=0.4.18", "h5py", "scipy", "huggingface-hub>=2.6.0"]
+dev = [
+    "wfdb",
+    "neuroresp",
+    "openpyxl>=3.1.5",
+    "edfio>=0.4.18",
+    "h5py",
+    "scipy",
+    "huggingface-hub>=2.6.0",
+    "pyyaml>=6.0.4",
+    "jsonschema>=4.26.0",
+]
 
 # Historical extraction environment for rebuilding HARP 0.4. Reader installs use
 # the user's independently installed neuroresp or phrenic.
