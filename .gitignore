@@ -1,0 +1,9 @@
+/data/
+build/
+*.egg-info/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+completion-report.json

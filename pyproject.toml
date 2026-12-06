@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harp-resp"
+version = "0.5.0"
+requires-python = ">=3.11"
+dependencies = ["duckdb", "numpy", "pandas", "pyarrow"]
+
+[project.optional-dependencies]
+remote = ["huggingface-hub>=2.6.0"]
+complete = [
+    "scipy",
+    "wfdb",
+    "edfio>=0.4.18",
+    "openpyxl>=3.1.5",
+    "h5py",
+    "neuroresp @ https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz",
+]
+
+[tool.setuptools]
+py-modules = ["harp", "catalogue", "bids_physio", "channel_layout", "download_data", "complete_harp"]
+packages = ["harp_adapters"]
+
+[tool.setuptools.package-data]
+harp_adapters = ["data/*"]
+
+[dependency-groups]
+dev = ["wfdb", "neuroresp", "openpyxl>=3.1.5", "edfio>=0.4.18", "h5py", "scipy", "huggingface-hub>=2.6.0"]
+
+# Historical extraction environment for rebuilding HARP 0.4. Reader installs use
+# the user's independently installed neuroresp or phrenic.
+[tool.uv.sources]
+neuroresp = {url = "https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz"}

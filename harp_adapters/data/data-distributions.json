@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "archive_name": "HARP",
+  "full_name": "Harmonised Archive of Respiratory Physiology",
+  "default": "public",
+  "distributions": {
+    "public": {
+      "repo_id": "brain-body-cognition/harp-public",
+      "version": "v0.5.0",
+      "revision": "ebebed00f6c730a6079b0d19e9a97540936d60b1",
+      "private": false,
+      "updated_utc": "2026-12-06T08:17:58.497307+00:00"
+    }
+  }
+}

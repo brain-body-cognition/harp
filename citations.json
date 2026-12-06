@@ -1,0 +1,328 @@
+{
+  "apnea_ecg": {
+    "bibtex_keys": [
+      "penzel2000apneaecgdb",
+      "penzel2000apneaecg",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Penzel, T., Moody, G. B., Mark, R. G., Goldberger, A. L., & Peter, J. H. (2000). *Apnea-ECG Database* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/C23W2R",
+      "Penzel, T., Moody, G. B., Mark, R. G., Goldberger, A. L., & Peter, J. H. (2000). The Apnea-ECG database. In *Computers in Cardiology 2000* (Vol. 27, pp. 255–258). IEEE. https://doi.org/10.1109/CIC.2000.898505",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "ODC-By 1.0",
+    "url": "https://physionet.org/content/apnea-ecg/1.0.0/"
+  },
+  "bbbd": {
+    "bibtex_keys": [
+      "madsen2026bbbddata",
+      "madsen2026bbbd"
+    ],
+    "apa": [
+      "Madsen, J., Kuppa, N., & Parra, L. (2026). *The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos* (Version 1.2) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24024314",
+      "Madsen, J., Kuppa, N., & Parra, L. C. (2026). The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos. *Scientific Data*, *13*, 920. https://doi.org/10.1038/s41597-026-07215-1"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.5281/zenodo.24024314"
+  },
+  "bidmc": {
+    "bibtex_keys": [
+      "pimentel2018bidmcdata",
+      "pimentel2017respiratoryrate",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Pimentel, M., Johnson, A. E. W., Charlton, P., Birrenkott, D., Watkinson, P., Tarassenko, L., & Clifton, D. (2018). *BIDMC PPG and Respiration Dataset* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/C2208R",
+      "Pimentel, M. A. F., Johnson, A. E. W., Charlton, P. H., Birrenkott, D., Watkinson, P. J., Tarassenko, L., & Clifton, D. A. (2017). Toward a robust estimation of respiratory rate from pulse oximeters. *IEEE Transactions on Biomedical Engineering*, *64*(8), 1914–1923. https://doi.org/10.1109/TBME.2016.2613124",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "ODC-By 1.0 plus accompanying modified-data notice",
+    "url": "https://physionet.org/content/bidmc/1.0.0/"
+  },
+  "boas": {
+    "bibtex_keys": [
+      "lopezlarraz2026boasopenneuro",
+      "lopezlarraz2026boasnemar"
+    ],
+    "apa": [
+      "López-Larraz, E., Sierra-Torralba, M., Clemente, S., Fierro, G., Oriol, D., Minguez, J., Montesano, L., & Klinzing, J. G. (2026). *The Bitbrain Open Access Sleep (BOAS) dataset* (Version 1.1.3) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds005555.v1.1.3",
+      "López-Larraz, E., Sierra-Torralba, M., Clemente, S., Fierro, G., Oriol, D., Minguez, J., Montesano, L., & Klinzing, J. G. (2026). *The Bitbrain Open Access Sleep (BOAS) dataset* (Version 1.0.0) [Data set]. NEMAR. https://doi.org/10.82901/nemar.on005555.v1.0.0"
+    ],
+    "licence": "CC0",
+    "url": "https://openneuro.org/datasets/ds005555/versions/1.1.3"
+  },
+  "canterbury": {
+    "bibtex_keys": [
+      "clifton2023obstructivedata",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Clifton, J. A., Guy, E. F. S., Caljé-van der Klei, T., Knopp, J., & Chase, J. G. (2023). *Simulated Obstructive Disease Respiratory Pressure and Flow* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/xczc-3662",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.13026/xczc-3662"
+  },
+  "capslpdb": {
+    "bibtex_keys": [
+      "terzano2001capslpdbdata",
+      "terzano2001capatlas",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Terzano, M. G., Parrino, L., Sherieri, A., Chervin, R., Chokroverty, S., Guilleminault, C., Hirshkowitz, M., Mahowald, M., Moldofsky, H., Rosa, A., Thomas, R., & Walters, A. (2001). *CAP Sleep Database* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/C2VC79",
+      "Terzano, M. G., Parrino, L., Sherieri, A., Chervin, R., Chokroverty, S., Guilleminault, C., Hirshkowitz, M., Mahowald, M., Moldofsky, H., Rosa, A., Thomas, R., & Walters, A. (2001). Atlas, rules, and recording techniques for the scoring of cyclic alternating pattern (CAP) in human sleep. *Sleep Medicine*, *2*(6), 537–553. https://doi.org/10.1016/S1389-9457(01)00149-6",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "ODC-By 1.0",
+    "url": "https://physionet.org/content/capslpdb/1.0.0/"
+  },
+  "challenge": {
+    "bibtex_keys": [
+      "ghassemi2022challengedata",
+      "ghassemi2018snooze",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Ghassemi, M., Moody, B., Lehman, L.-W., Mark, R., & Clifford, G. D. (2022). *You Snooze You Win: The PhysioNet/Computing in Cardiology Challenge 2018* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/6phb-r450",
+      "Ghassemi, M., Moody, B., Lehman, L.-W., Song, C., Li, Q., Sun, H., Westover, B., & Clifford, G. (2018). You snooze, you win: The PhysioNet/Computing in Cardiology Challenge 2018. In *2018 Computing in Cardiology Conference (CinC)* (Vol. 45). IEEE. https://doi.org/10.22489/CinC.2018.049",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "ODC-By 1.0",
+    "url": "https://physionet.org/content/challenge-2018/1.0.0/"
+  },
+  "cpap": {
+    "bibtex_keys": [
+      "guy2023cpapdata",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Guy, E. F. S., Knopp, J., Lerios, T., & Chase, J. G. (2023). *Pressure, flow, and dynamic thoraco-abdominal circumferences data for adults breathing under CPAP therapy* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/25q9-y416",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.13026/25q9-y416"
+  },
+  "ds000030": {
+    "bibtex_keys": [
+      "bilder2020ucla",
+      "poldrack2016phenome"
+    ],
+    "apa": [
+      "Bilder, R., Poldrack, R., Cannon, T., London, E., Freimer, N., Congdon, E., Karlsgodt, K., & Sabb, F. (2020). *UCLA Consortium for Neuropsychiatric Phenomics LA5c Study* (Version 1.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds000030.v1.0.0",
+      "Poldrack, R. A., Congdon, E., Triplett, W., Gorgolewski, K. J., Karlsgodt, K. H., Mumford, J. A., Sabb, F. W., Freimer, N. B., London, E. D., Cannon, T. D., & Bilder, R. M. (2016). A phenome-wide examination of neural and cognitive function. *Scientific Data*, *3*, 160110. https://doi.org/10.1038/sdata.2016.110"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.18112/openneuro.ds000030.v1.0.0"
+  },
+  "ds000113": {
+    "bibtex_keys": [
+      "hanke2018forrestdata",
+      "hanke2014forrest"
+    ],
+    "apa": [
+      "Hanke, M., Baumgartner, F. J., Ibe, P., Kaule, F. R., Pollmann, S., Speck, O., Zinke, W., & Stadler, J. (2018). *Forrest Gump* (Version 1.3.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds000113.v1.3.0",
+      "Hanke, M., Baumgartner, F. J., Ibe, P., Kaule, F. R., Pollmann, S., Speck, O., Zinke, W., & Stadler, J. (2014). A high-resolution 7-Tesla fMRI dataset from complex natural stimulation with an audio movie. *Scientific Data*, *1*, 140003. https://doi.org/10.1038/sdata.2014.3"
+    ],
+    "licence": "ODC PDDL 1.0",
+    "url": "https://openneuro.org/datasets/ds000113"
+  },
+  "ds002785": {
+    "bibtex_keys": [
+      "snoek2020piop1",
+      "snoek2021aomic"
+    ],
+    "apa": [
+      "Snoek, L., van der Miesen, M., van der Leij, A., Beemsterboer, T., Eigenhuis, A., & Scholte, S. (2020). *AOMIC-PIOP1* (Version 2.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds002785.v2.0.0",
+      "Snoek, L., van der Miesen, M. M., Beemsterboer, T., van der Leij, A., Eigenhuis, A., & Scholte, H. S. (2021). The Amsterdam Open MRI Collection, a set of multimodal MRI datasets for individual difference analyses. *Scientific Data*, *8*, 85. https://doi.org/10.1038/s41597-021-00870-6"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.18112/openneuro.ds002785.v2.0.0"
+  },
+  "ds002790": {
+    "bibtex_keys": [
+      "snoek2020piop2",
+      "snoek2021aomic"
+    ],
+    "apa": [
+      "Snoek, L., van der Miesen, M., van der Leij, A., Beemsterboer, T., Eigenhuis, A., & Scholte, S. (2020). *AOMIC-PIOP2* (Version 2.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds002790.v2.0.0",
+      "Snoek, L., van der Miesen, M. M., Beemsterboer, T., van der Leij, A., Eigenhuis, A., & Scholte, H. S. (2021). The Amsterdam Open MRI Collection, a set of multimodal MRI datasets for individual difference analyses. *Scientific Data*, *8*, 85. https://doi.org/10.1038/s41597-021-00870-6"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.18112/openneuro.ds002790.v2.0.0"
+  },
+  "ds003872": {
+    "bibtex_keys": [
+      "li2021readingbrainl2",
+      "li2019readingcomprehension",
+      "follmer2018stem"
+    ],
+    "apa": [
+      "Li, P., Hsu, C.-T., Schloss, B., Yu, A., Ma, L., Scotto, M., Seyfried, F., & Gu, C. (2021). *The Reading Brain Project L2 Adults* (Version 1.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds003872.v1.0.0",
+      "Li, P., & Clariana, R. B. (2019). Reading comprehension in L1 and L2: An integrative approach. *Journal of Neurolinguistics*, *50*, 94–105. https://doi.org/10.1016/j.jneuroling.2018.03.005",
+      "Follmer, D. J., Fang, S.-Y., Clariana, R. B., Meyer, B. J. F., & Li, P. (2018). What predicts adult readers' understanding of STEM texts? *Reading and Writing*, *31*(1), 185–214. https://doi.org/10.1007/s11145-017-9781-x"
+    ],
+    "licence": "CC0",
+    "url": "https://openneuro.org/datasets/ds003872/versions/1.0.0"
+  },
+  "ds003974": {
+    "bibtex_keys": [
+      "li2022readingbrainl1",
+      "li2019readingcomprehension",
+      "follmer2018stem"
+    ],
+    "apa": [
+      "Li, P., Hsu, C.-T., Schloss, B., Yu, A., Ma, L., Scotto, M., Seyfried, F., & Gu, C. (2022). *The Reading Brain Project L1 Adults* (Version 3.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds003974.v3.0.0",
+      "Li, P., & Clariana, R. B. (2019). Reading comprehension in L1 and L2: An integrative approach. *Journal of Neurolinguistics*, *50*, 94–105. https://doi.org/10.1016/j.jneuroling.2018.03.005",
+      "Follmer, D. J., Fang, S.-Y., Clariana, R. B., Meyer, B. J. F., & Li, P. (2018). What predicts adult readers' understanding of STEM texts? *Reading and Writing*, *31*(1), 185–214. https://doi.org/10.1007/s11145-017-9781-x"
+    ],
+    "licence": "CC0",
+    "url": "https://openneuro.org/datasets/ds003974/versions/3.0.0"
+  },
+  "ds005418": {
+    "bibtex_keys": [
+      "rovai2024cvrdata"
+    ],
+    "apa": [
+      "Rovai, A., Lolli, V., De Tiège, X., Trotta, N., & Goldman, S. (2024). *Cerebrovascular Reactivity: CO2 inhalation and resting state comparisons* (Version 3.2.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds005418.v3.2.0"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.18112/openneuro.ds005418.v3.2.0"
+  },
+  "grip": {
+    "bibtex_keys": [
+      "reddy2023gripdata",
+      "reddy2024denoising"
+    ],
+    "apa": [
+      "Reddy, N. A., Zvolanek, K. M., & Bright, M. G. (2023). *Denoising task-correlated head motion from motor-task fMRI data with multi-echo ICA* (Version 1.1.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds004662.v1.1.0",
+      "Reddy, N. A., Zvolanek, K. M., Moia, S., Caballero-Gaudes, C., & Bright, M. G. (2024). Denoising task-correlated head motion from motor-task fMRI data with multi-echo ICA. *Imaging Neuroscience*, *2*, imag-2-00057. https://doi.org/10.1162/imag_a_00057"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.18112/openneuro.ds004662.v1.1.0"
+  },
+  "neuroresp": {
+    "bibtex_keys": [
+      "lindsay2026neuroresp"
+    ],
+    "apa": [
+      "Lindsay, S. (2026). *neuroresp* (Commit 524580d) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24832244"
+    ],
+    "licence": "MIT",
+    "url": "https://doi.org/10.5281/zenodo.24832244"
+  },
+  "peep": {
+    "bibtex_keys": [
+      "guy2023peepdata",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Guy, E. F. S., Clifton, J. A., Caljé-van der Klei, T., Chen, R., Knopp, J., Moeller, K., & Chase, J. G. (2023). *Respiratory dataset from PEEP study with expiratory occlusion* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/d767-e709",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.13026/d767-e709"
+  },
+  "perl2019": {
+    "bibtex_keys": [
+      "perl2019data",
+      "perl2019inhalation"
+    ],
+    "apa": [
+      "Perl, O., Ravia, A., Rubinson, M., Eisen, A., Soroka, T., Mor, N., Secundo, L., & Sobel, N. (2019). *Supplementary materials for Perl et al 2019* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.3871482",
+      "Perl, O., Ravia, A., Rubinson, M., Eisen, A., Soroka, T., Mor, N., Secundo, L., & Sobel, N. (2019). Human non-olfactory cognition phase-locked with inhalation. *Nature Human Behaviour*, *3*(5), 501–512. https://doi.org/10.1038/s41562-019-0556-z"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.5281/zenodo.3871482"
+  },
+  "psg_ipa": {
+    "bibtex_keys": [
+      "alvarezestevez2026psgipadata",
+      "alvarezestevez2022scoring",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "Alvarez-Estevez, D. (2026). *PSG-IPA: A PolySomnoGraphic Inter-scorer Performance Assessment database* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/esx0-nw71",
+      "Alvarez-Estevez, D., & Rijsman, R. M. (2022). Computer-assisted analysis of polysomnographic recordings improves inter-scorer associated agreement and scoring times. *PLOS ONE*, *17*(9), e0275530. https://doi.org/10.1371/journal.pone.0275530",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://physionet.org/content/psg-ipa/1.0.0/"
+  },
+  "schumann": {
+    "bibtex_keys": [
+      "schumann2024retestdata",
+      "schumann2025retest"
+    ],
+    "apa": [
+      "Schumann, A., Lukas, F., Rieger, K., Gupta, Y., & Bär, K.-J. (2024). *One-week test-retest stability of heart rate variability* (Version 1) [Data set]. figshare. https://doi.org/10.6084/m9.figshare.26359453.v1",
+      "Schumann, A., Lukas, F., Rieger, K., Gupta, Y., & Bär, K.-J. (2025). One-week test-retest recordings of resting cardiorespiratory data for reliability analysis. *Scientific Data*, *12*, 12. https://doi.org/10.1038/s41597-024-04303-y"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.6084/m9.figshare.26359453.v1"
+  },
+  "shafiq": {
+    "bibtex_keys": [
+      "veluvolu2017chestdata",
+      "shafiq2017chest"
+    ],
+    "apa": [
+      "Veluvolu, K. C., & Shafiq, G. (2017). *Multimodal chest surface motion data for respiratory and cardiovascular monitoring applications* [Data set]. Figshare. https://doi.org/10.6084/m9.figshare.c.3258022.v1",
+      "Shafiq, G., & Veluvolu, K. C. (2017). Multimodal chest surface motion data for respiratory and cardiovascular monitoring applications. *Scientific Data*, *4*, 170052. https://doi.org/10.1038/sdata.2017.52"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.6084/m9.figshare.c.3258022.v1"
+  },
+  "szymanski": {
+    "bibtex_keys": [
+      "szymanski2025rhythmdata",
+      "szymanski2025rhythm"
+    ],
+    "apa": [
+      "Szymański, J. (2025). *Respiratory Rythm Phases Classifiction Dataset* [Data set]. Gdańsk University of Technology. https://doi.org/10.34808/ray2-4g53",
+      "Szymański, J., Szefler, M., Karski, K., Krawczak, F., & Jankowski, D. (2025). Parallel datasets for classification of respiratory rhythm phases. *Scientific Data*, *12*, 346. https://doi.org/10.1038/s41597-025-04625-5"
+    ],
+    "licence": "CC0",
+    "url": "https://doi.org/10.34808/ray2-4g53"
+  },
+  "ucddb": {
+    "bibtex_keys": [
+      "mcnicholas2004ucddbdata",
+      "pollard2026physionet"
+    ],
+    "apa": [
+      "McNicholas, W., Doherty, L., Ryan, S., Garvey, J., Boyle, P., & Chua, E. (2004). *St. Vincent's University Hospital / University College Dublin Sleep Apnea Database* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/C26C7D",
+      "Pollard, T., Moody, B. E., Lehman, L.-W. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*, *1*(8), 792–795. https://doi.org/10.1038/s44360-026-00096-z"
+    ],
+    "licence": "ODC-By 1.0",
+    "url": "https://physionet.org/content/ucddb/1.0.0/"
+  },
+  "uryga": {
+    "bibtex_keys": [
+      "uryga2024nonlineardata",
+      "uryga2024linearvsnonlineardata",
+      "uryga2024linearvsnonlineardataupdated",
+      "uryga2024nonlinear",
+      "uryga2024controlledbreathing"
+    ],
+    "apa": [
+      "Uryga, A., Najdek, M., Najda, M., Urbański, P., Mataczyński, C., & Buchner, T. (2024). *Nonlinear method to assess autonomic modulation during controlled breathing: dataset* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.12806431",
+      "Uryga, A., Urbański, P., Najda, M., Mataczyński, C., Szczepański, T., & Kasprowicz, M. (2024a). *Linear vs. non-linear metrics of Autonomic Nervous System: study on healthy volunteers during controlled breathing* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.11260368",
+      "Uryga, A., Urbański, P., Najda, M., Mataczyński, C., Szczepański, T., & Kasprowicz, M. (2024b). *Linear vs. non-linear metrics of Autonomic Nervous System: study on healthy volunteers during controlled breathing* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.12808386",
+      "Uryga, A., Najdek, M., Najda, M., Mataczyński, C., & Buchner, T. (2024). Nonlinear method to assess autonomic modulation during controlled breathing. In *2024 13th Conference of the European Study Group on Cardiovascular Oscillations (ESGCO)* (pp. 1–2). IEEE. https://doi.org/10.1109/ESGCO63003.2024.10766976",
+      "Uryga, A., Najda, M., Berent, I., Mataczyński, C., Urbański, P., Kasprowicz, M., & Buchner, T. (2024). The impact of controlled breathing on autonomic nervous system modulation: analysis using phase-rectified signal averaging, entropy and heart rate variability. *Physiological Measurement*, *45*(9), 095004. https://doi.org/10.1088/1361-6579/ad7778"
+    ],
+    "licence": "CC0 1.0",
+    "url": "https://doi.org/10.5281/zenodo.12806431"
+  },
+  "wearable": {
+    "bibtex_keys": [
+      "alsagri2026wearabledata"
+    ],
+    "apa": [
+      "Alsagri, R., White, N. M., Wilde, A., Farrahi, K., & Dushianthan, A. (2026). *Respiratory dataset from three different wearable belt sensors across five breathing activities* (Version 3) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.22101287"
+    ],
+    "licence": "CC BY 4.0",
+    "url": "https://doi.org/10.5281/zenodo.22101287"
+  }
+}
