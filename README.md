@@ -32,13 +32,13 @@ With pip, clone the repository and install the reader and streaming support with
 |---|---|
 | Stream without downloading | `download_data.py --sql "..."`, `download_data.py --db-only` or `Archive.connect_remote` |
 | Download one dataset or everything | `download_data.py --dataset ds002785`, or leave out `--dataset` for the full public archive |
-| Read waveforms, breaths and trials | `Archive.read_waveform(run_id, channel)` and SQL on `breaths`, `events` and `trials` |
+| Read waveforms, breaths and trials | `Archive.find_channel(run_id, role)`, `Archive.read_waveform(run_id, channel)` and SQL on `breaths`, `events`, `trials` and `study_designs` |
 | Add non-redistributable datasets I hold | `complete_harp.py --plan`, then `complete_harp.py --dataset ... --source-dir ...` |
 | Add my own dataset | A short adapter that calls `save_record`, run through `complete_harp.py --adapter` |
 | Export to BIDS Physio | `bids_physio.py data/harp RUN_ID ./bids-out --include-breaths` |
 | Cite what I used | `cite(archive.db, ..., format="apa")` or `format="bibtex"` |
 
-The [researcher guide](docs/researcher-guide.md) walks through each of these. Consult the [errata register](docs/errata.md) for dataset-specific corrections and coverage limits.
+The [researcher guide](docs/researcher-guide.md) walks through each of these. Consult [study designs](docs/study-designs.md) for paper-level methods, condition protocols and variable dictionaries, and the [errata register](docs/errata.md) for dataset-specific corrections and coverage limits.
 
 ## Why Parquet, DuckDB and BIDS Physio
 

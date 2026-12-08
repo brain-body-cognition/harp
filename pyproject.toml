@@ -20,7 +20,7 @@ complete = [
 ]
 
 [tool.setuptools]
-py-modules = ["harp", "catalogue", "bids_physio", "channel_layout", "download_data", "complete_harp"]
+py-modules = ["harp", "catalogue", "event_tables", "bids_physio", "channel_layout", "download_data", "complete_harp"]
 packages = ["harp_adapters"]
 
 [tool.setuptools.package-data]

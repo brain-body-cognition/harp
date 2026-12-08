@@ -1,13 +1,17 @@
 """Open a local or Hugging Face hosted HARP edition."""
 
 import json
+import math
 import os
 import re
+from fractions import Fraction
 from importlib import resources as _resources
 from pathlib import Path
 from urllib.parse import quote
 
 import duckdb
+
+from event_tables import DERIVED_EVENT_TABLES
 
 
 ROOT = Path(__file__).resolve().parent
@@ -32,6 +36,124 @@ PARQUET_TABLES = (
     "trials",
     "_harp_release",
 )
+
+DESIGN_TABLES = (
+    "study_designs",
+    "condition_designs",
+    "field_definitions",
+    "study_evidence",
+)
+
+OPTIONAL_TABLES = DESIGN_TABLES + DERIVED_EVENT_TABLES
+
+CHANNEL_ROLES = {
+    "airflow": (
+        "airflow",
+        "flow",
+        "spiro",
+        "rawflow",
+        "flusso",
+        "nasal_airflow",
+        "nasal_pressure",
+        "cannula",
+        "canula",
+        "nasal_1",
+        "nasal_2",
+        "nasal_thermal",
+        "nasal_therm",
+        "oral_therm",
+        "ther",
+        "termistore",
+        "therm_neew",
+    ),
+    "belt": (
+        "respiratory_belt",
+        "respiratory",
+        "respiration",
+        "rawrespiration",
+        "inductance_belt",
+        "thoracic_effort",
+        "torace",
+        "toracico",
+        "ribcage",
+        "chest_displacement",
+        "piezoelectric_belt",
+        "force_belt",
+        "thoracic_impedance",
+        "sum",
+        "abdominal_effort",
+        "abdo",
+        "addome",
+        "adddome",
+        "abdominal_displacement",
+    ),
+    "rip_abdomen": (
+        "abdominal_effort",
+        "abdo",
+        "addome",
+        "adddome",
+        "abdominal_displacement",
+    ),
+    "capnogram": (
+        "carbon_dioxide",
+        "capnogram",
+    ),
+    "ecg": (
+        "ecg",
+        "rawecg",
+        "ecg_ii",
+        "ii",
+        "ecg_v5",
+        "v",
+        "ecg1_ecg2",
+        "ecg1",
+        "ecg2",
+        "ekg",
+        "i",
+        "iii",
+        "avr",
+        "mcl",
+    ),
+    "ppg": (
+        "ppg",
+        "ppg_ear",
+        "pulse",
+        "pleth",
+        "cardiac",
+        "psg_pulse",
+    ),
+    "motion": (
+        "trans_y",
+        "trans_z",
+        "trans_x",
+        "framewise_displacement",
+        "pe_mm",
+        "rot_x",
+        "rot_y",
+        "rot_z",
+    ),
+}
+
+_RATE_ONLY_UNITS = frozenset({"bpm", "1/min"})
+
+
+def _role_rank(role, standard_name, unit):
+    """Return priority index for a channel matching a role, or None."""
+    name = str(standard_name or "").strip().lower()
+    if not name:
+        return None
+    if role == "ppg" and str(unit or "").strip().lower() in _RATE_ONLY_UNITS:
+        return None
+    names = CHANNEL_ROLES[role]
+    try:
+        return names.index(name)
+    except ValueError:
+        pass
+    if role == "ecg" and name.startswith(("ecg", "rawecg", "ekg")) and "respiration" not in name:
+        return len(names)
+    if role == "belt" and name.endswith(("_belt", "_effort")):
+        return len(names)
+    return None
 
 
 def _sql_string(value):
@@ -69,9 +191,8 @@ def connect_remote(repo_id, revision="main", token=None, database=":memory:"):
         hf_token = _token_or_cached(token)
         from huggingface_hub import HfApi
 
-        resolved_revision = HfApi(token=hf_token).dataset_info(
-            repo_id, revision=revision
-        ).sha
+        dataset_info = HfApi(token=hf_token).dataset_info(repo_id, revision=revision)
+        resolved_revision = dataset_info.sha
         if not resolved_revision:
             raise RuntimeError(f"Could not resolve {repo_id}@{revision} to a commit")
         revision_path = quote(resolved_revision, safe="")
@@ -83,7 +204,15 @@ def connect_remote(repo_id, revision="main", token=None, database=":memory:"):
             )
 
         con.execute("SET VARIABLE resp_archive_root = ?", [root])
-        for table in PARQUET_TABLES:
+        siblings = {
+            sibling.rfilename
+            for sibling in (getattr(dataset_info, "siblings", None) or ())
+            if getattr(sibling, "rfilename", None)
+        }
+        optional_tables = tuple(
+            table for table in OPTIONAL_TABLES if f"data/parquet/{table}.parquet" in siblings
+        )
+        for table in PARQUET_TABLES + optional_tables:
             file_url = f"{root}/parquet/{table}.parquet"
             con.execute(
                 f"CREATE OR REPLACE VIEW \"{table}\" AS "
@@ -99,6 +228,21 @@ def connect(edition):
     root = Path(edition).resolve()
     con = duckdb.connect(str(root / "resp_archive.duckdb"), read_only=True)
     con.execute("SET VARIABLE resp_archive_root = ?", [str(root)])
+    existing = {row[0] for row in con.execute("SHOW TABLES").fetchall()}
+    for table in OPTIONAL_TABLES:
+        if table not in existing and (root / "parquet" / f"{table}.parquet").is_file():
+            con.execute(
+                f"CREATE OR REPLACE TEMP VIEW \"{table}\" AS "
+                f"SELECT * FROM read_parquet(getvariable('resp_archive_root') || '/parquet/{table}.parquet')"
+            )
+    for extra_path in sorted(root.glob("supplementary/*/trials_extra.parquet")):
+        view_name = f"trials_extra_{extra_path.parent.name}"
+        if view_name not in existing:
+            rel = extra_path.relative_to(root).as_posix()
+            con.execute(
+                f"CREATE OR REPLACE TEMP VIEW \"{view_name}\" AS "
+                f"SELECT * FROM read_parquet(getvariable('resp_archive_root') || '/{rel}')"
+            )
     return con
 
 
@@ -186,7 +330,30 @@ class Archive:
             raise KeyError(f"{run_id}/{channel} matches {len(rows)} channels")
         return rows.iloc[0]
 
-    def read_waveform(self, run_id, channel):
+    def find_channels(self, run_id, role):
+        """Return priority-ordered standard_name values for channels matching role."""
+        key = str(role).strip().lower()
+        if key not in CHANNEL_ROLES:
+            supported = ", ".join(CHANNEL_ROLES)
+            raise ValueError(f"Unknown channel role {role!r}; choose from: {supported}")
+        rows = self.db.execute(
+            "SELECT standard_name, unit FROM channels WHERE run_id=?",
+            [run_id],
+        ).fetchall()
+        ranked = []
+        for standard_name, unit in rows:
+            rank = _role_rank(key, standard_name, unit)
+            if rank is not None:
+                ranked.append((rank, standard_name))
+        ranked.sort(key=lambda item: (item[0], item[1]))
+        return [name for _, name in ranked]
+
+    def find_channel(self, run_id, role):
+        """Return the highest-priority standard_name for role in run_id, or None."""
+        matches = self.find_channels(run_id, role)
+        return matches[0] if matches else None
+
+    def read_waveform(self, run_id, channel, *, fs_hz=None):
         import numpy as np
         import pandas as pd
 
@@ -219,6 +386,8 @@ class Archive:
         )
         frame = pd.DataFrame({"time": times, "values": values})
         frame.attrs = row.dropna().to_dict()
+        if fs_hz is not None:
+            frame = _resample_waveform(frame, fs_hz, explicit_times is not None)
         return frame
 
     def _sensor(self, run_id, channel, source):
@@ -236,16 +405,16 @@ class Archive:
         meta["start_s"] = float(times[0])
         name = meta["standard_name"].lower()
         if source is None:
-            if name in {"airflow", "flow", "rawflow", "nasal_airflow", "nasal_pressure"}:
-                source = "airflow"
-            elif name in {"respiration", "rawrespiration", "respiratory", "thoracic_impedance",
-                          "chest_displacement", "abdominal_displacement"} or name.endswith(("_belt", "_effort")):
-                source = "belt"
-            elif name.startswith(("ecg", "rawecg")) and "respiration" not in name:
-                source = "ecg"
-            elif name in {"trans_x", "trans_y", "trans_z"}:
+            unit = meta.get("unit")
+            if name in {"trans_x", "trans_y", "trans_z"}:
                 source = "motion"
-            elif name in {"carbon_dioxide", "capnogram"}:
+            elif _role_rank("airflow", name, unit) is not None:
+                source = "airflow"
+            elif _role_rank("belt", name, unit) is not None:
+                source = "belt"
+            elif _role_rank("ecg", name, unit) is not None:
+                source = "ecg"
+            elif _role_rank("capnogram", name, unit) is not None:
                 source = "capnogram"
             else:
                 raise ValueError(f"Unknown sensor {name!r}; specify source explicitly")
@@ -331,6 +500,71 @@ def physical_values(samples, channel):
     if pd.notna(channel.get("scale")):
         values = values * channel["scale"] + channel["offset"]
     return values
+
+
+def _resample_waveform(frame, target_fs, has_explicit_times):
+    import numpy as np
+    import pandas as pd
+
+    if isinstance(target_fs, bool):
+        raise ValueError("fs_hz must be a positive finite number")
+    target = float(target_fs)
+    if not math.isfinite(target) or target <= 0:
+        raise ValueError(f"fs_hz must be a positive finite number, got {target_fs!r}")
+    native_fs = float(frame.attrs["fs_hz"])
+    if not math.isfinite(native_fs) or native_fs <= 0:
+        raise ValueError(f"Cannot resample channel with invalid native fs_hz {native_fs!r}")
+    if math.isclose(target, native_fs, rel_tol=1e-6, abs_tol=1e-9):
+        return frame
+
+    times = frame["time"].to_numpy(dtype=float)
+    values = frame["values"].to_numpy(dtype=float)
+    if not len(values):
+        return frame
+    if has_explicit_times and (
+        not np.isfinite(times).all()
+        or (len(times) > 1 and not np.allclose(np.diff(times), 1 / native_fs, atol=0.05 / native_fs, rtol=0))
+    ):
+        raise ValueError("fs_hz resampling requires a regularly sampled native clock")
+
+    try:
+        from scipy.signal import resample_poly
+    except ImportError as exc:
+        raise ImportError(
+            "Resampling with fs_hz requires scipy (install scipy or the [complete] extra)"
+        ) from exc
+
+    ratio = Fraction(target / native_fs).limit_denominator(1000)
+    actual_fs = native_fs * ratio.numerator / ratio.denominator
+    finite = np.isfinite(values)
+    if finite.all():
+        resampled = resample_poly(values, ratio.numerator, ratio.denominator, padtype="line")
+        out_times = times[0] + np.arange(len(resampled)) / actual_fs
+    elif not finite.any():
+        n_out = math.ceil(len(values) * ratio.numerator / ratio.denominator)
+        resampled = np.full(n_out, np.nan, dtype=float)
+        out_times = times[0] + np.arange(n_out) / actual_fs
+    else:
+        idx = np.arange(len(values), dtype=float)
+        bridged = np.interp(idx, idx[finite], values[finite])
+        resampled = resample_poly(bridged, ratio.numerator, ratio.denominator, padtype="line")
+        out_times = times[0] + np.arange(len(resampled)) / actual_fs
+        # Restore NaN wherever the target sample overlaps non-finite native samples.
+        step = max(native_fs / actual_fs, 1.0)
+        pos = (out_times - times[0]) * native_fs
+        lo = np.clip(np.floor(pos - 0.5 * step).astype(int), 0, len(values) - 1)
+        hi = np.clip(np.ceil(pos + 0.5 * step).astype(int) + 1, 1, len(values))
+        prefix = np.concatenate(([0], np.cumsum(~finite, dtype=np.int64)))
+        resampled[(prefix[hi] - prefix[lo]) > 0] = np.nan
+
+    out = pd.DataFrame({"time": out_times, "values": resampled})
+    attrs = frame.attrs.copy()
+    attrs["native_fs_hz"] = native_fs
+    attrs["fs_hz"] = float(actual_fs)
+    attrs["n_samples"] = int(len(resampled))
+    attrs["resampled"] = True
+    out.attrs = attrs
+    return out
 
 
 def _flow_input(values, meta, inspiration_positive):

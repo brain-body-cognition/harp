@@ -30,8 +30,19 @@ HARP is an adult archive. Records that source data identify as belonging to
 participants younger than 18 are excluded. Each age keeps its source, and ages
 missing from source records stay missing.
 
+## Cohort coverage
+
+Bounded studies and population neuroimaging cohorts include every eligible
+adult recording that carries a respiratory signal. Large hospital and clinical
+repositories contribute reproducible subsets selected for specific sensor
+pairings and physiological regimes so no single monitor setup dominates the
+archive. Each dataset's scope (`complete_eligible` or `filtered_subset`) and
+exact filter rule are recorded in `study_designs.coverage_scope` and
+`study_designs.selection_rule`.
+
 ## Source conditions
 
 BIDMC contains modified PhysioNet data. Its notice in `data/notices/bidmc.txt`
-applies alongside ODC-By 1.0. Dataset-specific corrections are described in
+applies alongside ODC-By 1.0. Dataset-specific corrections are tracked in the
+[errata register](errata.md) and summarised in
 [source citations](source-citations.md).

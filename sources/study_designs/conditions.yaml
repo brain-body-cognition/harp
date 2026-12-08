@@ -1,0 +1,4308 @@
+schema_version: 1
+conditions:
+- dataset: apnea_ecg
+  condition: overnight PSG
+  distribution: public
+  breathing_regime: sleep
+  task_domain: sleep
+  task_name: Overnight PSG
+  task_description: null
+  instructions: null
+  protocol_summary: Full-night sleep recording (7–10 h) with inductance belts, nasal thermistor, ECG,
+    SpO2, and minute-level apnoea scoring.
+  co_modalities:
+  - ecg
+  - spo2
+  - sleep_staging
+  mri_tr_s: null
+  acquisition_params: 100 Hz respiration, ECG, and SpO2
+  source_locator: PhysioNet Apnea-ECG Database v1.0.0, Data Description
+  evidence_tier: source_documentation
+  details: {}
+- dataset: bbbd
+  condition: exp4 task-stim01
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 01, Attentive Condition - Tested on this content
+  task_description: Watch educational video [ Why are Stars Star-Shaped ] in Attentive Condition and be
+    tested on the content of this stimulus
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim01 in BBBD Experiment 4 (tested
+    on content) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment4 *_task-stim01_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 4
+    stimulus_id: stim01
+    bids_variants:
+    - task_name: Stim 01, Attentive Condition - Tested on this content
+      task_description: Watch educational video [ Why are Stars Star-Shaped ] in Attentive Condition and
+        be tested on the content of this stimulus
+- dataset: bbbd
+  condition: exp4 task-stim02
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 02, Attentive Condition - Tested on this content
+  task_description: Watch educational video [ The Immune System Explained – Bacteria ] in Attentive Condition
+    and be tested on the content of this stimulus
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim02 in BBBD Experiment 4 (tested
+    on content) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment4 *_task-stim02_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 4
+    stimulus_id: stim02
+    bids_variants:
+    - task_name: Stim 02, Attentive Condition - Tested on this content
+      task_description: Watch educational video [ The Immune System Explained – Bacteria ] in Attentive
+        Condition and be tested on the content of this stimulus
+- dataset: bbbd
+  condition: exp4 task-stim03
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 03, Attentive Condition - Tested on this content
+  task_description: Watch educational video [ Are We All Related ] in Attentive Condition and be tested
+    on the content of this stimulus
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim03 in BBBD Experiment 4 (tested
+    on content) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment4 *_task-stim03_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 4
+    stimulus_id: stim03
+    bids_variants:
+    - task_name: Stim 03, Attentive Condition - Tested on this content
+      task_description: Watch educational video [ Are We All Related ] in Attentive Condition and be tested
+        on the content of this stimulus
+- dataset: bbbd
+  condition: exp4 task-stim04
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 04, Attentive Condition - Not tested on this content
+  task_description: Watch educational video [ How Modern Light Bulbs Work ] in Attentive Condition without
+    being tested on the content of this stimulus
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim04 in BBBD Experiment 4 (not
+    tested on content) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment4 *_task-stim04_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 4
+    stimulus_id: stim04
+    bids_variants:
+    - task_name: Stim 04, Attentive Condition - Not tested on this content
+      task_description: Watch educational video [ How Modern Light Bulbs Work ] in Attentive Condition
+        without being tested on the content of this stimulus
+- dataset: bbbd
+  condition: exp4 task-stim05
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 05, Attentive Condition - Not tested on this content
+  task_description: Watch educational video [ What Would Happen if Mosquitoes Went Extinct? ] in Attentive
+    Condition without being tested on the content of this stimulus
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim05 in BBBD Experiment 4 (not
+    tested on content) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment4 *_task-stim05_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 4
+    stimulus_id: stim05
+    bids_variants:
+    - task_name: Stim 05, Attentive Condition - Not tested on this content
+      task_description: Watch educational video [ What Would Happen if Mosquitoes Went Extinct? ] in Attentive
+        Condition without being tested on the content of this stimulus
+- dataset: bbbd
+  condition: exp4 task-stim06
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 06, Attentive Condition - Not tested on this content
+  task_description: Watch educational video [ Three Factors That May Alter the Action of an Enzyme Chemistry
+    Biology Concepts ] in Attentive Condition without being tested on the content of this stimulus
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim06 in BBBD Experiment 4 (not
+    tested on content) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment4 *_task-stim06_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 4
+    stimulus_id: stim06
+    bids_variants:
+    - task_name: Stim 06, Attentive Condition - Not tested on this content
+      task_description: Watch educational video [ Three Factors That May Alter the Action of an Enzyme
+        Chemistry Biology Concepts ] in Attentive Condition without being tested on the content of this
+        stimulus
+- dataset: bbbd
+  condition: exp5 task-stim01
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 01 (Attentive / Incentivised Intervention)
+  task_description: Watch educational video [ Why are Stars Star-Shaped ] in Attentive Condition without
+    being tested on the stimuli content | Watch educational video [ Why are Stars Star-Shaped ] in Intervention
+    Condition and be tested on the stimuli content, after being incentivized
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim01 in BBBD Experiment 5 (attentive
+    control and incentivised intervention sessions) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment5 *_task-stim01_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 5
+    stimulus_id: stim01
+    bids_variants:
+    - task_name: Stim 01, Attentive Condition - Test not given
+      task_description: Watch educational video [ Why are Stars Star-Shaped ] in Attentive Condition without
+        being tested on the stimuli content
+    - task_name: Stim 01, Intervention Condition - Test given
+      task_description: Watch educational video [ Why are Stars Star-Shaped ] in Intervention Condition
+        and be tested on the stimuli content, after being incentivized
+- dataset: bbbd
+  condition: exp5 task-stim02
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 02 (Attentive / Incentivised Intervention)
+  task_description: Watch educational video [ The Immune System Explained – Bacteria ] in Attentive Condition
+    without being tested on the stimuli content | Watch educational video [ The Immune System Explained
+    – Bacteria ] in Intervention Condition and be tested on the stimuli content, after being incentivized
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim02 in BBBD Experiment 5 (attentive
+    control and incentivised intervention sessions) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment5 *_task-stim02_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 5
+    stimulus_id: stim02
+    bids_variants:
+    - task_name: Stim 02, Attentive Condition - Test not given
+      task_description: Watch educational video [ The Immune System Explained – Bacteria ] in Attentive
+        Condition without being tested on the stimuli content
+    - task_name: Stim 02, Intervention Condition - Test given
+      task_description: Watch educational video [ The Immune System Explained – Bacteria ] in Intervention
+        Condition and be tested on the stimuli content, after being incentivized
+- dataset: bbbd
+  condition: exp5 task-stim03
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Stim 03 (Attentive / Incentivised Intervention)
+  task_description: Watch educational video [ Are We All Related ] in Attentive Condition without being
+    tested on the stimuli content | Watch educational video [ Are We All Related ] in Intervention Condition
+    and be tested on the stimuli content, after being incentivized
+  instructions: null
+  protocol_summary: Seated naturalistic viewing of educational video stim03 in BBBD Experiment 5 (attentive
+    control and incentivised intervention sessions) with simultaneous chest belt, EEG, ECG, and eye tracking.
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 128 Hz resampled BioSemi ActiveTwo + SleepSense 1387 chest belt
+  source_locator: BBBD experiment5 *_task-stim03_recording-respiration_physio.json & Madsen et al. (2026)
+  evidence_tier: bids_sidecar
+  details:
+    experiment: 5
+    stimulus_id: stim03
+    bids_variants:
+    - task_name: Stim 03, Attentive Condition - Test not given
+      task_description: Watch educational video [ Are We All Related ] in Attentive Condition without
+        being tested on the stimuli content
+    - task_name: Stim 03, Intervention Condition - Test given
+      task_description: Watch educational video [ Are We All Related ] in Intervention Condition and be
+        tested on the stimuli content, after being incentivized
+- dataset: bidmc
+  condition: ICU bedside
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: clinical_monitoring
+  task_name: ICU bedside monitoring
+  task_description: null
+  instructions: null
+  protocol_summary: Eight-minute bedside ICU waveform segment with thoracic impedance respiration, ECG,
+    PPG, and dual-annotator manual breaths.
+  co_modalities:
+  - ecg
+  - ppg
+  - blood_pressure
+  - clinical_vitals
+  mri_tr_s: null
+  acquisition_params: 125 Hz ICU bedside monitoring (480 s segment)
+  source_locator: PhysioNet BIDMC v1.0.0 & Pimentel et al. (2017) IEEE TBME
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: boas
+  condition: overnight PSG
+  distribution: public
+  breathing_regime: sleep
+  task_domain: sleep
+  task_name: Sleep
+  task_description: One night of sleep.
+  instructions: null
+  protocol_summary: Full-night sleep polysomnography recorded simultaneously with Micromed PSG and Bitbrain
+    headband.
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ppg
+  - spo2
+  - sleep_staging
+  mri_tr_s: null
+  acquisition_params: 256 Hz PSG; HP 0.15 Hz on respiratory belts and thermistor
+  source_locator: OpenNeuro ds005555 sub-1_task-Sleep_acq-headband_eeg.json & README
+  evidence_tier: bids_sidecar
+  details: {}
+- dataset: canterbury
+  condition: 0cmH2O_0mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 0 cmH2O, simulated dead space 0 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 0 cmH2O CPAP/ZEEP with 0 mL
+    simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 0 cmH2O;
+    dead space = 0 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    simulated_dead_space_ml: 0
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 0cmH2O_200mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 0 cmH2O, simulated dead space 200 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 0 cmH2O CPAP/ZEEP with 200
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 0 cmH2O;
+    dead space = 200 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    simulated_dead_space_ml: 200
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 0cmH2O_250mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 0 cmH2O, simulated dead space 250 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 0 cmH2O CPAP/ZEEP with 250
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 0 cmH2O;
+    dead space = 250 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    simulated_dead_space_ml: 250
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 0cmH2O_300mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 0 cmH2O, simulated dead space 300 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 0 cmH2O CPAP/ZEEP with 300
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 0 cmH2O;
+    dead space = 300 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    simulated_dead_space_ml: 300
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 4cmH2O_0mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 4 cmH2O, simulated dead space 0 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 4 cmH2O CPAP/ZEEP with 0 mL
+    simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 4 cmH2O;
+    dead space = 0 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    simulated_dead_space_ml: 0
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 4cmH2O_200mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 4 cmH2O, simulated dead space 200 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 4 cmH2O CPAP/ZEEP with 200
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 4 cmH2O;
+    dead space = 200 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    simulated_dead_space_ml: 200
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 4cmH2O_250mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 4 cmH2O, simulated dead space 250 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 4 cmH2O CPAP/ZEEP with 250
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 4 cmH2O;
+    dead space = 250 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    simulated_dead_space_ml: 250
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 4cmH2O_300mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 4 cmH2O, simulated dead space 300 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 4 cmH2O CPAP/ZEEP with 300
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 4 cmH2O;
+    dead space = 300 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    simulated_dead_space_ml: 300
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 8cmH2O_0mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 8 cmH2O, simulated dead space 0 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 8 cmH2O CPAP/ZEEP with 0 mL
+    simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 8 cmH2O;
+    dead space = 0 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    simulated_dead_space_ml: 0
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 8cmH2O_200mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 8 cmH2O, simulated dead space 200 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 8 cmH2O CPAP/ZEEP with 200
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 8 cmH2O;
+    dead space = 200 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    simulated_dead_space_ml: 200
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 8cmH2O_250mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 8 cmH2O, simulated dead space 250 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 8 cmH2O CPAP/ZEEP with 250
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 8 cmH2O;
+    dead space = 250 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    simulated_dead_space_ml: 250
+    target_duration_s: 45
+- dataset: canterbury
+  condition: 8cmH2O_300mL
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP 8 cmH2O, simulated dead space 300 mL
+  task_description: null
+  instructions: null
+  protocol_summary: 45 s mouth-breathing trial through a y-split Venturi at 8 cmH2O CPAP/ZEEP with 300
+    mL simulated expiratory airway obstruction.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated Venturi flow (L/s), pressure (cmH2O), volume (L); PEEP = 8 cmH2O;
+    dead space = 300 mL
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    simulated_dead_space_ml: 300
+    target_duration_s: 45
+- dataset: capslpdb
+  condition: overnight PSG
+  distribution: public
+  breathing_regime: sleep
+  task_domain: sleep
+  task_name: Overnight PSG
+  task_description: null
+  instructions: null
+  protocol_summary: Clinical overnight polysomnography scored for sleep stages and cyclic alternating
+    pattern (CAP).
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - ppg
+  - spo2
+  - sleep_staging
+  - tracheal_sound
+  - body_position
+  mri_tr_s: null
+  acquisition_params: 8–64 Hz respiratory channels (varies by clinic montage)
+  source_locator: PhysioNet CAP Sleep Database v1.0.0 & EDF channel headers
+  evidence_tier: source_documentation
+  details: {}
+- dataset: challenge
+  condition: overnight PSG
+  distribution: public
+  breathing_regime: sleep
+  task_domain: sleep
+  task_name: Overnight PSG
+  task_description: null
+  instructions: null
+  protocol_summary: Clinical overnight polysomnography scored for sleep stages, non-apnoea arousals, and
+    respiratory events.
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - spo2
+  - sleep_staging
+  mri_tr_s: null
+  acquisition_params: 200 Hz uniform PSG sampling
+  source_locator: PhysioNet Challenge 2018 v1.0.0 & Ghassemi et al. (2018) CinC (PMC8596964)
+  evidence_tier: source_documentation
+  details: {}
+- dataset: cpap
+  condition: 0cmH2O_deep
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: CPAP 0 cmH2O, deep
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary deep breathing (65 s target) at 0 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 0 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    breath_type: deep
+    target_duration_s: 65
+- dataset: cpap
+  condition: 0cmH2O_norm
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: CPAP 0 cmH2O, norm
+  task_description: null
+  instructions: null
+  protocol_summary: Normal spontaneous breathing (65 s target) at 0 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 0 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    breath_type: norm
+    target_duration_s: 65
+- dataset: cpap
+  condition: 0cmH2O_pant
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: CPAP 0 cmH2O, pant
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary rapid panting (35 s target) at 0 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 0 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 0
+    breath_type: pant
+    target_duration_s: 35
+- dataset: cpap
+  condition: 4cmH2O_deep
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: CPAP 4 cmH2O, deep
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary deep breathing (65 s target) at 4 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 4 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    breath_type: deep
+    target_duration_s: 65
+- dataset: cpap
+  condition: 4cmH2O_norm
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: CPAP 4 cmH2O, norm
+  task_description: null
+  instructions: null
+  protocol_summary: Normal spontaneous breathing (65 s target) at 4 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 4 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    breath_type: norm
+    target_duration_s: 65
+- dataset: cpap
+  condition: 4cmH2O_pant
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: CPAP 4 cmH2O, pant
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary rapid panting (35 s target) at 4 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 4 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 4
+    breath_type: pant
+    target_duration_s: 35
+- dataset: cpap
+  condition: 8cmH2O_deep
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: CPAP 8 cmH2O, deep
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary deep breathing (65 s target) at 8 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 8 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    breath_type: deep
+    target_duration_s: 65
+- dataset: cpap
+  condition: 8cmH2O_norm
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: CPAP 8 cmH2O, norm
+  task_description: null
+  instructions: null
+  protocol_summary: Normal spontaneous breathing (65 s target) at 8 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 8 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    breath_type: norm
+    target_duration_s: 65
+- dataset: cpap
+  condition: 8cmH2O_pant
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: CPAP 8 cmH2O, pant
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary rapid panting (35 s target) at 8 cmH2O CPAP/ZEEP with calibrated Venturi
+    flow/pressure and chest/abdominal rotary-encoder bands.
+  co_modalities:
+  - airway_pressure
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    PEEP = 8 cmH2O
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_cmh2o: 8
+    breath_type: pant
+    target_duration_s: 35
+- dataset: ds000030
+  condition: bht
+  distribution: public
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: Breath-Holding Task
+  task_description: In the Breath Holding Task, participants were asked to alternate between holding their
+    breath and breathing regularly while resting. Participants were presented with bars on the screen
+    in order to pace breath holding. When the bar was green, they were asked to breathe regularly; when
+    the bar was yellow, they were asked to prepare to hold their breath; and when the bar was red, they
+    were asked to hold their breath for 13.5 seconds. This cycle was repeated eight times, for a total
+    run time of 2 minutes and 46 seconds. Participants performed the BHT in the scanner while wearing
+    a respiratory belt in order to measure breathing. The purpose of this task was to assess the contribution
+    of respiratory rhythms to changes in the BOLD signal. For the practice run, participants completed
+    two cycles. The following instructions were read to participants while they saw a demo picture of
+    the bars.
+  instructions: 'Demo Instructions: During this task we will periodically ask you to hold your breath
+    for 13.5 seconds at a time. After each breath hold, you will be given a rest period to breathe normally.
+    For the practice, this will go on for 2 cycles, so you will need to hold your breath 2 separate times.
+    During the scan, you will need to hold your breath 5 times. The task starts out with 13.5 sec of normal
+    breathing. During these periods of regular breathing, you will see a green bar on the screen. When
+    it’s almost time to hold your breath, you will see a yellow bar. A blue line will travel upwards.
+    As it moves, you should take a breath and prepare to hold it. When the blue line reaches the top,
+    the bar will turn red and you should start holding your breath. During the entire time that the bar
+    is red, you should not breathe (in or out). After 13.5 seconds, the bar will turn green, and you can
+    start breathing normally again. When you take in a breath and hold it, please make sure that you do
+    not move your chest and shoulders. You can avoid this by breathing in gently. Scan Instructions: This
+    task is the one where you have to hold your breath. When you see the green bar, it means you can breathe
+    normally. When you see the yellow bar with the blue line moving up, it means you should inhale until
+    the blue line reaches the top. And once the blue line is at the top you’ll see the red bar, which
+    means that you should hold your breath until the green bar comes back. So again, green bar means breathe
+    normally, yellow bar means start breathing in, and red bar means hold your breath. You’ll do that
+    about five times. Participants saw on the screen: When the bar is GREEN, breathe normally. When the
+    bar is YELLOW and the blue line is moving upwards, take a deep breath and prepare to hold it. When
+    the bar is RED, hold your breath and do not breathe until the bar is green again.'
+  protocol_summary: Five-cycle visually paced breath-hold task inside 3T MRI (13.5 s normal breathing,
+    3 s ready/inhale cue, 13.5 s breath-hold).
+  co_modalities:
+  - fmri
+  - ppg
+  - spo2
+  - gsr
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, FA = 90 deg (Siemens 3T TrioTim); 1,000 Hz BIOPAC belt &
+    oximeter
+  source_locator: OpenNeuro ds000030 task-bht_bold.json & sub-*_task-bht_bold.json
+  evidence_tier: bids_sidecar
+  details:
+    cycles: 5
+    hold_duration_s: 13.5
+    rest_duration_s: 13.5
+    ready_duration_s: 3.0
+    erratum_ref: HARP-E0001
+- dataset: ds000030
+  condition: rest
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: Resting State
+  task_description: In the Resting scan, participants were asked to remain relaxed and keep their eyes
+    open for five minutes. They were not presented any stimuli or asked to respond during the scan.
+  instructions: For the following part, you do not need to do anything other than keep your eyes open
+    and remain relaxed. It is still important that you remain still and do not fall asleep, but you don't
+    need to respond to anything. Any questions?
+  protocol_summary: Five-minute eyes-open resting-state fMRI with simultaneous BIOPAC respiration and
+    pulse oximetry.
+  co_modalities:
+  - fmri
+  - ppg
+  - spo2
+  - gsr
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, FA = 90 deg (Siemens 3T TrioTim); 1,000 Hz BIOPAC belt &
+    oximeter
+  source_locator: OpenNeuro ds000030 task-rest_bold.json & sub-*_task-rest_bold.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: trm_4c8a834779883
+    cog_po_id: COGPO_00086
+    duration_min: 5
+- dataset: ds000113
+  condition: movie
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: movie
+  task_description: Participants watch the movie 'Forrest Gump' in eight segments
+  instructions: null
+  protocol_summary: Audiovisual viewing of 'Forrest Gump' across eight ~15 min 3T fMRI segments with simultaneous
+    respiratory belt, pulse oximeter, and eye gaze.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-movie_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/task/id/trm_4c898da401420
+    cog_po_id: http://www.cogpo.org/ontologies/Film_Clip
+    magnetic_field_strength_t: 3.0
+- dataset: ds000113
+  condition: movielocalizer
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: movielocalizer
+  task_description: Participants had to fixate the center of the screen, while a flickering stimulus was
+    displayed, alternating every 12s between 'inside-movie' and 'outside-movie' areas, starting with 'inside-movie'
+    for a total of four cycles. The 'inside-movie' area represented the same FoV used for displaying the
+    movie in the 'movie' task.
+  instructions: null
+  protocol_summary: Visual fixation localiser/retinotopy scan (movielocalizer) during 3T fMRI with simultaneous
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-movielocalizer_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/task/id/trm_4c898f72228f3
+    cog_po_id: null
+    magnetic_field_strength_t: 3.0
+- dataset: ds000113
+  condition: objectcategories
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: objectcategories
+  task_description: Participants had to fixate the center of the screen, while performing an 1-back matching
+    task (identical or mirror image) while gray-scale images of six categories were being displayed, on
+    at a time. Participants had to press a button with their right index finger whenever the detected
+    a match.
+  instructions: null
+  protocol_summary: Visual category 1-back matching task across six grey-scale image categories during
+    3T fMRI.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-objectcategories_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/task/n-back_task
+    cog_po_id: null
+    magnetic_field_strength_t: 3.0
+- dataset: ds000113
+  condition: retmapccw
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: retmapccw
+  task_description: Participants fixate the center of the screen while a counter-clockwise rotating wedge
+    (not a properlor) stimulus is being displayed.
+  instructions: null
+  protocol_summary: Visual fixation localiser/retinotopy scan (retmapccw) during 3T fMRI with simultaneous
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-retmapccw_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/term/id/trm_558c4d3105abf
+    cog_po_id: null
+    magnetic_field_strength_t: 3.0
+- dataset: ds000113
+  condition: retmapclw
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: retmapclw
+  task_description: Participants fixate the center of the screen while a clockwise rotating wedge (not
+    a propelor) stimulus is being displayed.
+  instructions: null
+  protocol_summary: Visual fixation localiser/retinotopy scan (retmapclw) during 3T fMRI with simultaneous
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-retmapclw_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/term/id/trm_558c4d3105abf
+    cog_po_id: null
+    magnetic_field_strength_t: 3.0
+- dataset: ds000113
+  condition: retmapcon
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: retmapcon
+  task_description: Participants fixate the center of the screen while a contracting ring stimulus is
+    being displayed.
+  instructions: null
+  protocol_summary: Visual fixation localiser/retinotopy scan (retmapcon) during 3T fMRI with simultaneous
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-retmapcon_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/term/id/trm_558c4d3105abf
+    cog_po_id: null
+    magnetic_field_strength_t: 3.0
+- dataset: ds000113
+  condition: retmapexp
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: retmapexp
+  task_description: Participants fixate the center of the screen while an expanding ring stimulus is being
+    displayed.
+  instructions: null
+  protocol_summary: Visual fixation localiser/retinotopy scan (retmapexp) during 3T fMRI with simultaneous
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, SENSE 2 (Philips 3T Achieva dStream); 500 Hz cardresp physio
+  source_locator: OpenNeuro ds000113 task-retmapexp_bold.json & recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    cog_atlas_id: http://www.cognitiveatlas.org/term/id/trm_558c4d3105abf
+    cog_po_id: null
+    magnetic_field_strength_t: 3.0
+- dataset: ds002785
+  condition: anticipation
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: anticipation
+  task_description: null
+  instructions: null
+  protocol_summary: Emotional anticipation task presenting cues predicting negative or neutral valence
+    images followed by image viewing.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI (TE = 27.62 ms); 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002785 sub-*_task-anticipation_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02762
+    flip_angle_deg: null
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002785
+  condition: emomatching
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: emomatching
+  task_description: null
+  instructions: null
+  protocol_summary: Emotion-matching task contrasting facial emotion matching (fear/anger) against visual
+    orientation control matching.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI; 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002785 sub-*_task-emomatching_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02762
+    flip_angle_deg: null
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002785
+  condition: faces
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: faces
+  task_description: null
+  instructions: null
+  protocol_summary: Passive viewing of dynamic emotional facial expressions (ADFES stimulus set) during
+    multiband fMRI.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.75
+  acquisition_params: TR = 0.75 s, MB3 gradient-echo EPI (TE = 27.62 ms); 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002785 sub-*_task-faces_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02762
+    flip_angle_deg: null
+    phase_encoding_direction: j
+    multiband_factor: 3
+- dataset: ds002785
+  condition: gstroop
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: gstroop
+  task_description: null
+  instructions: null
+  protocol_summary: Gender-Stroop interference task matching face gender while ignoring congruent or incongruent
+    gender word labels.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI (TE = 27.62 ms); 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002785 sub-*_task-gstroop_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02762
+    flip_angle_deg: null
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002785
+  condition: restingstate
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: restingstate
+  task_description: null
+  instructions: null
+  protocol_summary: Eyes-open resting-state fMRI with simultaneous scanner respiratory belt, cardiac pulse,
+    and head motion.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.75
+  acquisition_params: TR = 0.75 s, MB3 gradient-echo EPI (TE = 27.62 ms); 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002785 sub-*_task-restingstate_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02762
+    flip_angle_deg: null
+    phase_encoding_direction: j
+    multiband_factor: 3
+- dataset: ds002785
+  condition: workingmemory
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: workingmemory
+  task_description: null
+  instructions: null
+  protocol_summary: Visual working-memory change-detection task across encoding, retention, and retrieval
+    phases for oriented bar displays.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI; 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002785 sub-*_task-workingmemory_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02762
+    flip_angle_deg: null
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002790
+  condition: emomatching
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: emomatching
+  task_description: null
+  instructions: null
+  protocol_summary: Emotion-matching task contrasting facial emotion matching (fear/anger) against visual
+    orientation control matching.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI; 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002790 sub-*_task-emomatching_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02763
+    flip_angle_deg: 76.1
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002790
+  condition: restingstate
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: restingstate
+  task_description: null
+  instructions: null
+  protocol_summary: Eyes-open resting-state fMRI with simultaneous scanner respiratory belt, cardiac pulse,
+    and head motion.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI (TE = 27.63 ms); 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002790 sub-*_task-restingstate_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02763
+    flip_angle_deg: 76.1
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002790
+  condition: stopsignal
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: stopsignal
+  task_description: null
+  instructions: null
+  protocol_summary: Stop-signal response inhibition task requiring rapid responses to face stimuli and
+    withholding on stop cues.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI (TE = 27.63 ms); 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002790 sub-*_task-stopsignal_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02763
+    flip_angle_deg: 76.1
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds002790
+  condition: workingmemory
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: workingmemory
+  task_description: null
+  instructions: null
+  protocol_summary: Visual working-memory change-detection task across encoding, retention, and retrieval
+    phases for oriented bar displays.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, sequential gradient-echo EPI; 496 Hz belt & PPU
+  source_locator: OpenNeuro ds002790 sub-*_task-workingmemory_bold.json & Snoek et al. (2021)
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.02763
+    flip_angle_deg: 76.1
+    phase_encoding_direction: j
+    multiband_factor: 1
+- dataset: ds003872
+  condition: rest
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state 3T fMRI recorded prior to reading task with scanner respiratory belt
+    and pulse oximeter (50 Hz).
+  co_modalities:
+  - fmri
+  - ppg
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, FA = 90 deg (Siemens 3T Prisma); 50 Hz scanner physio
+  source_locator: OpenNeuro ds003872 task-rest_bold.json & README
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.03
+    flip_angle_deg: 90
+- dataset: ds003974
+  condition: rest
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state 3T fMRI recorded prior to reading task with scanner respiratory belt
+    and pulse oximeter (50 Hz).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, TE = 30 ms, FA = 90 deg (Siemens 3T Prisma); 50 Hz scanner physio
+  source_locator: OpenNeuro ds003974 task-rest_bold.json & README
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.03
+    flip_angle_deg: 90
+- dataset: ds005418
+  condition: gas
+  distribution: public
+  breathing_regime: gas_challenge
+  task_domain: respiratory_challenge
+  task_name: gas
+  task_description: null
+  instructions: null
+  protocol_summary: Hypercapnic CO2-inhalation block challenge during 3T fMRI with 100 Hz capnography
+    (%) and uncalibrated airflow (L/min).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - capnography
+  mri_tr_s: 3.0
+  acquisition_params: TR = 3.0 s, TE = 34 ms, FA = 90 deg (GE 3T SIGNA PET/MR); 100 Hz CO2 (%) & rawflow
+  source_locator: OpenNeuro ds005418 sub-*_task-gas_{bold,physio}.json & README
+  evidence_tier: bids_sidecar
+  details:
+    echo_time_s: 0.034
+    flip_angle_deg: 90
+    erratum_ref: HARP-E0002
+- dataset: grip
+  condition: handgrasp
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: motor
+  task_name: handgrasp
+  task_description: null
+  instructions: null
+  protocol_summary: Unilateral/bilateral isometric hand-grasp motor task during 5-echo MB4 3T fMRI with
+    continuous 20 Hz nasal-cannula CO2 and grip force.
+  co_modalities:
+  - fmri
+  - capnography
+  - grip_force
+  mri_tr_s: 2.0
+  acquisition_params: TR = 2.0 s, 5-echo MB4 EPI (TEs 10.8–79.72 ms, Siemens 3T Prisma_fit); 20 Hz CO2
+    (mmHg) & grip force
+  source_locator: Reddy et al. (2024) Section 2.1.1 & ds004662 sub-01_task-handgrasp_run-1_physio.json
+  evidence_tier: primary_fulltext
+  details:
+    multiband_factor: 4
+    n_echoes: 5
+- dataset: peep
+  condition: PEEP and expiratory occlusion protocol
+  distribution: public
+  breathing_regime: mechanical_load
+  task_domain: respiratory_challenge
+  task_name: PEEP ramp and expiratory occlusion
+  task_description: null
+  instructions: null
+  protocol_summary: Continuous stepped PEEP ramp (4 to 12 cmH2O in 0.5 cmH2O steps, 30 s/step) bracketed
+    by 60 s ZEEP with rapid expiratory shutter occlusions.
+  co_modalities:
+  - airway_pressure
+  - eit
+  mri_tr_s: null
+  acquisition_params: 100 Hz calibrated flow (L/s), pressure (cmH2O), volume (L), circumferences (mm);
+    50 Hz global EIT
+  source_locator: PhysioNet Respiratory dataset from PEEP study with expiratory occlusion v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    peep_min_cmh2o: 4.0
+    peep_max_cmh2o: 12.0
+    peep_step_cmh2o: 0.5
+    step_duration_s: 30
+    zeep_baseline_s: 60
+- dataset: perl2019
+  condition: exp1 self-initiated math
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp1 self-initiated math
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 1 self-initiated math cognitive trials with continuous 100 Hz nasal airflow
+    recording.
+  co_modalities:
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 100 Hz nasal cannula airflow (ML141 / PowerLab 16SP)
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp1
+    breathing_route: nasal
+- dataset: perl2019
+  condition: exp1 self-initiated shapes
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp1 self-initiated shapes
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 1 self-initiated shapes cognitive trials with continuous 100 Hz nasal airflow
+    recording.
+  co_modalities:
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 100 Hz nasal cannula airflow (ML141 / PowerLab 16SP)
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp1
+    breathing_route: nasal
+- dataset: perl2019
+  condition: exp1 self-initiated words
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp1 self-initiated words
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 1 self-initiated words cognitive trials with continuous 100 Hz nasal airflow
+    recording.
+  co_modalities:
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 100 Hz nasal cannula airflow (ML141 / PowerLab 16SP)
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp1
+    breathing_route: nasal
+- dataset: perl2019
+  condition: exp2 respiration-triggered shapes eeg
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp2 respiration-triggered shapes eeg
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 2 respiration-triggered shapes cognitive trials with simultaneous 1,000
+    Hz nasal airflow and scalp EEG.
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 1,000 Hz nasal cannula airflow & EEG
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp2
+    breathing_route: nasal
+- dataset: perl2019
+  condition: exp2 respiration-triggered words eeg
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp2 respiration-triggered words eeg
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 2 respiration-triggered words cognitive trials with simultaneous 1,000
+    Hz nasal airflow and scalp EEG.
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 1,000 Hz nasal cannula airflow & EEG
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp2
+    breathing_route: nasal
+- dataset: perl2019
+  condition: exp3 nasal-triggered visuospatial
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp3 nasal-triggered visuospatial
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 3 inhalation- vs exhalation-triggered visuospatial cognitive trials during
+    nasal breathing (100 Hz).
+  co_modalities:
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 100 Hz nasal airflow; nasal breathing route
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp3
+    breathing_route: nasal
+- dataset: perl2019
+  condition: exp4 oral-triggered visuospatial
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: exp4 oral-triggered visuospatial
+  task_description: null
+  instructions: null
+  protocol_summary: Experiment 4 inhalation- vs exhalation-triggered visuospatial cognitive trials during
+    oral breathing (100 Hz).
+  co_modalities:
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 100 Hz oral airflow; oral breathing route
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiment: exp4
+    breathing_route: oral
+- dataset: psg_ipa
+  condition: overnight PSG
+  distribution: public
+  breathing_regime: sleep
+  task_domain: sleep
+  task_name: Overnight PSG
+  task_description: null
+  instructions: null
+  protocol_summary: Clinical overnight polysomnography rescored independently by 12 certified sleep technologists.
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - spo2
+  - sleep_staging
+  mri_tr_s: null
+  acquisition_params: 256 Hz nasal pressure, 32 Hz thoracic/abdominal effort belts, 4 Hz SpO2
+  source_locator: Alvarez-Estevez & Rijsman (2022) PLOS ONE (PMC9522290), PhysioNet PSG-IPA v1.0.0, &
+    EDF+ headers
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: schumann
+  condition: rest visit 1
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: Resting-state visit 1
+  task_description: null
+  instructions: null
+  protocol_summary: 15 min supine resting-state cardiorespiratory recording at visit 1 (visits spaced
+    1 week apart at matched time of day).
+  co_modalities:
+  - ecg
+  mri_tr_s: null
+  acquisition_params: 1,000 Hz BIOPAC MP150 RESP100C (10 Hz LP) & lead-II ECG
+  source_locator: Schumann et al. (2025) Scientific Data, Methods (Participants, Procedures, ECG, Respiration;
+    PMC11698850)
+  evidence_tier: primary_fulltext
+  details:
+    visit: 1
+    duration_s: 900
+- dataset: schumann
+  condition: rest visit 2
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: Resting-state visit 2
+  task_description: null
+  instructions: null
+  protocol_summary: 15 min supine resting-state cardiorespiratory recording at visit 2 (visits spaced
+    1 week apart at matched time of day).
+  co_modalities:
+  - ecg
+  mri_tr_s: null
+  acquisition_params: 1,000 Hz BIOPAC MP150 RESP100C (10 Hz LP) & lead-II ECG
+  source_locator: Schumann et al. (2025) Scientific Data, Methods (Participants, Procedures, ECG, Respiration;
+    PMC11698850)
+  evidence_tier: primary_fulltext
+  details:
+    visit: 2
+    duration_s: 900
+- dataset: shafiq
+  condition: hold
+  distribution: public
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: Hold
+  task_description: null
+  instructions: null
+  protocol_summary: Supine voluntary breath-hold trials with hand-switch markers, VICON trunk motion,
+    BIOPAC strain belt, nasal thermal sensor, and ECG.
+  co_modalities:
+  - ecg
+  - motion_capture
+  mri_tr_s: null
+  acquisition_params: 100 Hz BIOPAC MP36 (SS5LB strain belt, nasal thermal, lead-II ECG, switch)
+  source_locator: Shafiq & Veluvolu (2017) Scientific Data, Methods (Participants, Procedures, Reference
+    physiological signals; PMC5404625)
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: shafiq
+  condition: irregular
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: Irregular
+  task_description: null
+  instructions: null
+  protocol_summary: Supine voluntary irregular breathing trials with VICON trunk motion, BIOPAC strain
+    belt, nasal thermal sensor, and ECG.
+  co_modalities:
+  - ecg
+  - motion_capture
+  mri_tr_s: null
+  acquisition_params: 100 Hz BIOPAC MP36 (SS5LB strain belt, nasal thermal, lead-II ECG, switch)
+  source_locator: Shafiq & Veluvolu (2017) Scientific Data, Methods (Participants, Procedures, Reference
+    physiological signals; PMC5404625)
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: shafiq
+  condition: normal
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: Normal
+  task_description: null
+  instructions: null
+  protocol_summary: Supine normal tidal breathing (~3 min) with simultaneous VICON trunk motion, BIOPAC
+    strain belt, nasal thermal sensor, and ECG.
+  co_modalities:
+  - ecg
+  - motion_capture
+  mri_tr_s: null
+  acquisition_params: 100 Hz BIOPAC MP36 (SS5LB strain belt, nasal thermal, lead-II ECG, switch)
+  source_locator: Shafiq & Veluvolu (2017) Scientific Data, Methods (Participants, Procedures, Reference
+    physiological signals; PMC5404625)
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: shafiq
+  condition: post exercise
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: respiratory_challenge
+  task_name: Post Exercise
+  task_description: null
+  instructions: null
+  protocol_summary: Supine post-exercise recovery breathing with VICON trunk motion, BIOPAC strain belt,
+    nasal thermal sensor, and ECG.
+  co_modalities:
+  - ecg
+  - motion_capture
+  mri_tr_s: null
+  acquisition_params: 100 Hz BIOPAC MP36 (SS5LB strain belt, nasal thermal, lead-II ECG, switch)
+  source_locator: Shafiq & Veluvolu (2017) Scientific Data, Methods (Participants, Procedures, Reference
+    physiological signals; PMC5404625)
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: szymanski
+  condition: acc_cough
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: accelerometer — cough
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary repeated coughing artefacts during breathing. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: cough
+- dataset: szymanski
+  condition: acc_exhale_pause
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: accelerometer — exhale pause
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary post-expiratory pause between breaths. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: exhale_pause
+- dataset: szymanski
+  condition: acc_exhale_stop
+  distribution: public
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: accelerometer — exhale stop
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary breath-hold after exhalation. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: exhale_stop
+- dataset: szymanski
+  condition: acc_hyper
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: accelerometer — hyper
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary hyperventilation. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: hyper
+- dataset: szymanski
+  condition: acc_inhale_pause
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: accelerometer — inhale pause
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary post-inspiratory pause between breaths. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: inhale_pause
+- dataset: szymanski
+  condition: acc_inhale_stop
+  distribution: public
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: accelerometer — inhale stop
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary breath-hold after inhalation. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: inhale_stop
+- dataset: szymanski
+  condition: acc_normal
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: accelerometer — normal
+  task_description: null
+  instructions: null
+  protocol_summary: Spontaneous normal tidal breathing. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: normal
+- dataset: szymanski
+  condition: acc_second_subject
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: accelerometer — second subject
+  task_description: null
+  instructions: null
+  protocol_summary: Validation recording from second participant across respiratory rhythm patterns. Recorded
+    via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: second_subject
+- dataset: szymanski
+  condition: acc_shallow
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: accelerometer — shallow
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary shallow rapid breathing. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: shallow
+- dataset: szymanski
+  condition: acc_slow
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: accelerometer — slow
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary slow deep breathing. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: slow
+- dataset: szymanski
+  condition: acc_test
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: accelerometer — test
+  task_description: null
+  instructions: null
+  protocol_summary: Composite benchmark sequence stepping through normal, shallow, inhale/exhale stops,
+    slow, hyperventilation, cough, and pauses. Recorded via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: test
+- dataset: szymanski
+  condition: acc_third_subject
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: accelerometer — third subject
+  task_description: null
+  instructions: null
+  protocol_summary: Validation recording from third participant across respiratory rhythm patterns. Recorded
+    via accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: third_subject
+- dataset: szymanski
+  condition: acc_yellow
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: accelerometer — yellow
+  task_description: null
+  instructions: null
+  protocol_summary: Extended continuous validation recording across respiratory patterns. Recorded via
+    accelerometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 25 Hz / 10 Hz accelerometer with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: acc
+    pattern_label: yellow
+- dataset: szymanski
+  condition: tens_cough
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — cough
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary repeated coughing artefacts during breathing. Recorded via HX711 diaphragm
+    tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: cough
+- dataset: szymanski
+  condition: tens_exhale_pause
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — exhale pause
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary post-expiratory pause between breaths. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: exhale_pause
+- dataset: szymanski
+  condition: tens_exhale_stop
+  distribution: public
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — exhale stop
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary breath-hold after exhalation. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: exhale_stop
+- dataset: szymanski
+  condition: tens_hyper
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — hyper
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary hyperventilation. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: hyper
+- dataset: szymanski
+  condition: tens_inhale_pause
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — inhale pause
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary post-inspiratory pause between breaths. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: inhale_pause
+- dataset: szymanski
+  condition: tens_inhale_stop
+  distribution: public
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — inhale stop
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary breath-hold after inhalation. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: inhale_stop
+- dataset: szymanski
+  condition: tens_normal
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: HX711 diaphragm tensometer — normal
+  task_description: null
+  instructions: null
+  protocol_summary: Spontaneous normal tidal breathing. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: normal
+- dataset: szymanski
+  condition: tens_second_subject
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — second subject
+  task_description: null
+  instructions: null
+  protocol_summary: Validation recording from second participant across respiratory rhythm patterns. Recorded
+    via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: second_subject
+- dataset: szymanski
+  condition: tens_shallow
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — shallow
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary shallow rapid breathing. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: shallow
+- dataset: szymanski
+  condition: tens_slow
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — slow
+  task_description: null
+  instructions: null
+  protocol_summary: Voluntary slow deep breathing. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: slow
+- dataset: szymanski
+  condition: tens_test
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — test
+  task_description: null
+  instructions: null
+  protocol_summary: Composite benchmark sequence stepping through normal, shallow, inhale/exhale stops,
+    slow, hyperventilation, cough, and pauses. Recorded via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: test
+- dataset: szymanski
+  condition: tens_third_subject
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — third subject
+  task_description: null
+  instructions: null
+  protocol_summary: Validation recording from third participant across respiratory rhythm patterns. Recorded
+    via HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: third_subject
+- dataset: szymanski
+  condition: tens_yellow
+  distribution: public
+  breathing_regime: mixed
+  task_domain: respiratory_challenge
+  task_name: HX711 diaphragm tensometer — yellow
+  task_description: null
+  instructions: null
+  protocol_summary: Extended continuous validation recording across respiratory patterns. Recorded via
+    HX711 diaphragm tensometer.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz HX711/ESP32 strain gauge with 4-class respiratory phase labels
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    sensor_stream: tens
+    pattern_label: yellow
+- dataset: ucddb
+  condition: overnight PSG
+  distribution: public
+  breathing_regime: sleep
+  task_domain: sleep
+  task_name: Overnight PSG
+  task_description: null
+  instructions: null
+  protocol_summary: Overnight sleep-clinic polysomnography with simultaneous 3-channel Holter ECG, R&K
+    sleep staging, and apnoea/hypopnoea events.
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - spo2
+  - sleep_staging
+  - tracheal_sound
+  - body_position
+  mri_tr_s: null
+  acquisition_params: 8 Hz respiratory channels (thermistor flow, ribcage, abdomen, sum)
+  source_locator: PhysioNet UCDDB v1.0.0 (Subjects, Signals, Annotations)
+  evidence_tier: source_documentation
+  details: {}
+- dataset: wearable
+  condition: ' Controlled_Breathing '
+  distribution: public
+  breathing_regime: paced
+  task_domain: respiratory_challenge
+  task_name: Controlled Breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Two-minute controlled/paced breathing wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Controlled_Breathing
+    raw_label_has_whitespace: true
+- dataset: wearable
+  condition: Breathing_While_Walking
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: speech_and_movement
+  task_name: Breathing While Walking
+  task_description: null
+  instructions: null
+  protocol_summary: Two-minute breathing while walking wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Breathing_While_Walking
+    raw_label_has_whitespace: false
+- dataset: wearable
+  condition: Controlled_Breathing
+  distribution: public
+  breathing_regime: paced
+  task_domain: respiratory_challenge
+  task_name: Controlled Breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Two-minute controlled/paced breathing wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Controlled_Breathing
+    raw_label_has_whitespace: false
+- dataset: wearable
+  condition: 'Controlled_Breathing '
+  distribution: public
+  breathing_regime: paced
+  task_domain: respiratory_challenge
+  task_name: Controlled Breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Two-minute controlled/paced breathing wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Controlled_Breathing
+    raw_label_has_whitespace: true
+- dataset: wearable
+  condition: Normal_Breathing
+  distribution: public
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: Normal Breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Two-minute normal spontaneous breathing wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Normal_Breathing
+    raw_label_has_whitespace: false
+- dataset: wearable
+  condition: Speech_Breathing
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: speech_and_movement
+  task_name: Speech Breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Two-minute breathing during speech wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Speech_Breathing
+    raw_label_has_whitespace: false
+- dataset: wearable
+  condition: Spirometry_Test
+  distribution: public
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: Spirometry Test
+  task_description: null
+  instructions: null
+  protocol_summary: Forced/clinical spirometry testing while wearing three simultaneous torso belts.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 10 Hz simultaneous RIP inductance, piezoelectric, and force belts
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    canonical_task: Spirometry_Test
+    raw_label_has_whitespace: false
+- dataset: aabc
+  condition: rfMRI_REST1_AP
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST1_AP
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI run 1 (anterior-to-posterior phase encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (AP phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: AP
+    multiband_factor: 8
+    scan_class: rest
+- dataset: aabc
+  condition: rfMRI_REST1_PA
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST1_PA
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI run 1 (posterior-to-anterior phase encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (PA phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: PA
+    multiband_factor: 8
+    scan_class: rest
+- dataset: aabc
+  condition: rfMRI_REST2_AP
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST2_AP
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI run 2 (anterior-to-posterior phase encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (AP phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: AP
+    multiband_factor: 8
+    scan_class: rest
+- dataset: aabc
+  condition: rfMRI_REST2_PA
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST2_PA
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI run 2 (posterior-to-anterior phase encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (PA phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: PA
+    multiband_factor: 8
+    scan_class: rest
+- dataset: aabc
+  condition: tfMRI_CARIT_PA
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_CARIT_PA
+  task_description: null
+  instructions: null
+  protocol_summary: Conditioned Approach Response Inhibition Task (Go/No-Go inhibitory control; PA phase
+    encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (PA phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: PA
+    multiband_factor: 8
+    scan_class: task
+- dataset: aabc
+  condition: tfMRI_FACENAME_PA
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_FACENAME_PA
+  task_description: null
+  instructions: null
+  protocol_summary: Associative episodic memory task pairing faces with names across encoding, distractor,
+    and recall blocks (PA phase encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (PA phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: PA
+    multiband_factor: 8
+    scan_class: task
+- dataset: aabc
+  condition: tfMRI_VISMOTOR_PA
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: motor
+  task_name: tfMRI_VISMOTOR_PA
+  task_description: null
+  instructions: null
+  protocol_summary: Visuomotor 4 Hz flickering checkerboard task with cued button responses (PA phase
+    encoding).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.8
+  acquisition_params: TR = 0.80 s, MB8 EPI (PA phase encoding, Siemens 3T Prisma); 400 Hz belt & pulse;
+    1.25 Hz motion
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    phase_encoding: PA
+    multiband_factor: 8
+    scan_class: task
+- dataset: capnobase
+  condition: anaesthesia assisted ventilation
+  distribution: local_completion
+  breathing_regime: perioperative_ventilation
+  task_domain: clinical_monitoring
+  task_name: Anaesthesia Assisted Ventilation
+  task_description: null
+  instructions: null
+  protocol_summary: Eight-minute intraoperative/anaesthesia recording under assisted ventilation with
+    300 Hz CO2, PPG, ECG, and expert breath/pulse labels.
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  mri_tr_s: null
+  acquisition_params: 300 Hz capnogram, PPG, ECG; ventilation mode = assisted
+  source_locator: Borealis doi:10.5683/SP2/NLB8IT metadata & README.txt; Karlen et al. (2013) IEEE TBME
+  evidence_tier: source_documentation
+  details:
+    ventilation_mode: assisted
+    duration_s: 480
+- dataset: capnobase
+  condition: anaesthesia controlled ventilation
+  distribution: local_completion
+  breathing_regime: perioperative_ventilation
+  task_domain: clinical_monitoring
+  task_name: Anaesthesia Controlled Ventilation
+  task_description: null
+  instructions: null
+  protocol_summary: Eight-minute intraoperative/anaesthesia recording under controlled ventilation with
+    300 Hz CO2, PPG, ECG, and expert breath/pulse labels.
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  mri_tr_s: null
+  acquisition_params: 300 Hz capnogram, PPG, ECG; ventilation mode = controlled
+  source_locator: Borealis doi:10.5683/SP2/NLB8IT metadata & README.txt; Karlen et al. (2013) IEEE TBME
+  evidence_tier: source_documentation
+  details:
+    ventilation_mode: controlled
+    duration_s: 480
+- dataset: capnobase
+  condition: anaesthesia spontaneous ventilation
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: clinical_monitoring
+  task_name: Anaesthesia Spontaneous Ventilation
+  task_description: null
+  instructions: null
+  protocol_summary: Eight-minute intraoperative/anaesthesia recording under spontaneous ventilation with
+    300 Hz CO2, PPG, ECG, and expert breath/pulse labels.
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  mri_tr_s: null
+  acquisition_params: 300 Hz capnogram, PPG, ECG; ventilation mode = spontaneous
+  source_locator: Borealis doi:10.5683/SP2/NLB8IT metadata & README.txt; Karlen et al. (2013) IEEE TBME
+  evidence_tier: source_documentation
+  details:
+    ventilation_mode: spontaneous
+    duration_s: 480
+- dataset: hcp
+  condition: DWI_dir95_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: DWI_dir95_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (DWI_dir95_LR) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI, LR PE; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: LR
+- dataset: hcp
+  condition: DWI_dir95_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: DWI_dir95_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (DWI_dir95_RL) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI, RL PE; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: RL
+- dataset: hcp
+  condition: DWI_dir96_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: DWI_dir96_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (DWI_dir96_LR) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI, LR PE; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: LR
+- dataset: hcp
+  condition: DWI_dir96_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: DWI_dir96_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (DWI_dir96_RL) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI, RL PE; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: RL
+- dataset: hcp
+  condition: DWI_dir97_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: DWI_dir97_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (DWI_dir97_LR) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI, LR PE; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: LR
+- dataset: hcp
+  condition: DWI_dir97_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: DWI_dir97_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (DWI_dir97_RL) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI, RL PE; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: RL
+- dataset: hcp
+  condition: Diffusion
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: Diffusion
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion MRI acquisition (Diffusion) with simultaneous 400 Hz Siemens abdominal respiratory
+    belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    scan_class: dwi
+    phase_encoding: null
+- dataset: hcp
+  condition: retest_Diffusion
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: retest_Diffusion
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Diffusion MRI acquisition (Diffusion) with simultaneous 400 Hz Siemens abdominal
+    respiratory belt and pulse oximeter.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 5.52
+  acquisition_params: TR = 5.52 s dMRI; 400 Hz Siemens belt & pulse
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    scan_class: dwi
+    phase_encoding: null
+- dataset: hcp
+  condition: retest_rfMRI_REST1_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: retest_rfMRI_REST1_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Resting-state fMRI (session 1, eyes open fixating cross-hair). Phase encoding
+    LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: REST1
+    phase_encoding: LR
+    scan_class: rest
+- dataset: hcp
+  condition: retest_rfMRI_REST1_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: retest_rfMRI_REST1_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Resting-state fMRI (session 1, eyes open fixating cross-hair). Phase encoding
+    RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: REST1
+    phase_encoding: RL
+    scan_class: rest
+- dataset: hcp
+  condition: retest_rfMRI_REST2_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: retest_rfMRI_REST2_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Resting-state fMRI (session 2, eyes open fixating cross-hair). Phase encoding
+    LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: REST2
+    phase_encoding: LR
+    scan_class: rest
+- dataset: hcp
+  condition: retest_rfMRI_REST2_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: retest_rfMRI_REST2_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Resting-state fMRI (session 2, eyes open fixating cross-hair). Phase encoding
+    RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: REST2
+    phase_encoding: RL
+    scan_class: rest
+- dataset: hcp
+  condition: retest_tfMRI_EMOTION_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_EMOTION_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Emotional face-matching vs shape-matching block task (Hariri paradigm). Phase
+    encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: EMOTION
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_EMOTION_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_EMOTION_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Emotional face-matching vs shape-matching block task (Hariri paradigm). Phase
+    encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: EMOTION
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_GAMBLING_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_GAMBLING_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Incentive card-guessing task with mostly reward and mostly punishment blocks.
+    Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: GAMBLING
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_GAMBLING_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_GAMBLING_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Incentive card-guessing task with mostly reward and mostly punishment blocks.
+    Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: GAMBLING
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_LANGUAGE_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_LANGUAGE_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Auditory Aesop's fable story comprehension alternated with adaptive arithmetic
+    blocks. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: LANGUAGE
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_LANGUAGE_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_LANGUAGE_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Auditory Aesop's fable story comprehension alternated with adaptive arithmetic
+    blocks. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: LANGUAGE
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_MOTOR_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: motor
+  task_name: retest_tfMRI_MOTOR_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Cued left/right finger tapping, left/right toe squeezing, and tongue movement
+    blocks. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: MOTOR
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_MOTOR_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: motor
+  task_name: retest_tfMRI_MOTOR_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Cued left/right finger tapping, left/right toe squeezing, and tongue movement
+    blocks. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: MOTOR
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_RELATIONAL_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_RELATIONAL_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Visual relational reasoning matching shape/texture dimensions vs single-dimension
+    control. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: RELATIONAL
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_RELATIONAL_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_RELATIONAL_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Visual relational reasoning matching shape/texture dimensions vs single-dimension
+    control. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: RELATIONAL
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_SOCIAL_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_SOCIAL_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Theory-of-mind video clips contrasting socially interacting vs randomly moving
+    geometric shapes. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: SOCIAL
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_SOCIAL_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_SOCIAL_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest Theory-of-mind video clips contrasting socially interacting vs randomly moving
+    geometric shapes. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: SOCIAL
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_WM_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_WM_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Retest N-back working memory (0-back and 2-back) across body, face, place, and tool
+    categories. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: WM
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: retest_tfMRI_WM_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: retest_tfMRI_WM_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Retest N-back working memory (0-back and 2-back) across body, face, place, and tool
+    categories. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: true
+    task_code: WM
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: rfMRI_REST1_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST1_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI (session 1, eyes open fixating cross-hair). Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: REST1
+    phase_encoding: LR
+    scan_class: rest
+- dataset: hcp
+  condition: rfMRI_REST1_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST1_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI (session 1, eyes open fixating cross-hair). Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: REST1
+    phase_encoding: RL
+    scan_class: rest
+- dataset: hcp
+  condition: rfMRI_REST2_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST2_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI (session 2, eyes open fixating cross-hair). Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: REST2
+    phase_encoding: LR
+    scan_class: rest
+- dataset: hcp
+  condition: rfMRI_REST2_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rfMRI_REST2_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state fMRI (session 2, eyes open fixating cross-hair). Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: REST2
+    phase_encoding: RL
+    scan_class: rest
+- dataset: hcp
+  condition: tfMRI_EMOTION_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_EMOTION_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Emotional face-matching vs shape-matching block task (Hariri paradigm). Phase encoding
+    LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: EMOTION
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_EMOTION_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_EMOTION_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Emotional face-matching vs shape-matching block task (Hariri paradigm). Phase encoding
+    RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: EMOTION
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_GAMBLING_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_GAMBLING_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Incentive card-guessing task with mostly reward and mostly punishment blocks. Phase
+    encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: GAMBLING
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_GAMBLING_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_GAMBLING_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Incentive card-guessing task with mostly reward and mostly punishment blocks. Phase
+    encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: GAMBLING
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_LANGUAGE_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_LANGUAGE_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Auditory Aesop's fable story comprehension alternated with adaptive arithmetic blocks.
+    Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: LANGUAGE
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_LANGUAGE_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_LANGUAGE_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Auditory Aesop's fable story comprehension alternated with adaptive arithmetic blocks.
+    Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: LANGUAGE
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_MOTOR_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: motor
+  task_name: tfMRI_MOTOR_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Cued left/right finger tapping, left/right toe squeezing, and tongue movement blocks.
+    Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: MOTOR
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_MOTOR_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: motor
+  task_name: tfMRI_MOTOR_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Cued left/right finger tapping, left/right toe squeezing, and tongue movement blocks.
+    Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: MOTOR
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_RELATIONAL_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_RELATIONAL_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Visual relational reasoning matching shape/texture dimensions vs single-dimension
+    control. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: RELATIONAL
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_RELATIONAL_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_RELATIONAL_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Visual relational reasoning matching shape/texture dimensions vs single-dimension
+    control. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: RELATIONAL
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_SOCIAL_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_SOCIAL_LR
+  task_description: null
+  instructions: null
+  protocol_summary: Theory-of-mind video clips contrasting socially interacting vs randomly moving geometric
+    shapes. Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: SOCIAL
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_SOCIAL_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_SOCIAL_RL
+  task_description: null
+  instructions: null
+  protocol_summary: Theory-of-mind video clips contrasting socially interacting vs randomly moving geometric
+    shapes. Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: SOCIAL
+    phase_encoding: RL
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_WM_LR
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_WM_LR
+  task_description: null
+  instructions: null
+  protocol_summary: N-back working memory (0-back and 2-back) across body, face, place, and tool categories.
+    Phase encoding LR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; LR PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: WM
+    phase_encoding: LR
+    scan_class: task
+- dataset: hcp
+  condition: tfMRI_WM_RL
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: tfMRI_WM_RL
+  task_description: null
+  instructions: null
+  protocol_summary: N-back working memory (0-back and 2-back) across body, face, place, and tool categories.
+    Phase encoding RL.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_tr_s: 0.72
+  acquisition_params: TR = 0.72 s, MB8 EPI; 400 Hz Siemens belt & pulse; RL PE
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    is_retest: false
+    task_code: WM
+    phase_encoding: RL
+    scan_class: task
+- dataset: lemon
+  condition: rest
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: 15 min 30 s eyes-open resting-state 3T fMRI with simultaneous 1,000 Hz BIOPAC respiratory
+    belt, PPG, ECG, and blood pressure.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - ecg
+  - blood_pressure
+  mri_tr_s: 1.4
+  acquisition_params: TR = 1.4 s multiband EPI (Siemens 3T MAGNETOM Verio); 1,000 Hz BIOPAC respiration
+  source_locator: Babayan et al. (2019) Scientific Data, Methods (Participants, MRI, Continuous Peripheral
+    Physiological Recordings; PMC6371893)
+  evidence_tier: primary_fulltext
+  details: {}
+- dataset: lmu_eeg
+  condition: obj_loc
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Object day — loc
+  task_description: null
+  instructions: null
+  protocol_summary: Visual category localiser block on the object-memory experimental day. Monopolar Resp1/Resp2
+    channels require bipolar derivation (Resp1 - Resp2).
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 200 Hz FieldTrip (decimated from 1,000 Hz Brain Products + Embla thermistor)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    day_stimulus_category: object
+    block: loc
+    erratum_ref: HARP-E0010
+- dataset: lmu_eeg
+  condition: obj_ret1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Object day — ret1
+  task_description: null
+  instructions: null
+  protocol_summary: Episodic memory retrieval block 1 on the object-memory experimental day. Monopolar
+    Resp1/Resp2 channels require bipolar derivation (Resp1 - Resp2).
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 200 Hz FieldTrip (decimated from 1,000 Hz Brain Products + Embla thermistor)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    day_stimulus_category: object
+    block: ret1
+    erratum_ref: HARP-E0010
+- dataset: lmu_eeg
+  condition: obj_ret2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Object day — ret2
+  task_description: null
+  instructions: null
+  protocol_summary: Episodic memory retrieval block 2 on the object-memory experimental day. Monopolar
+    Resp1/Resp2 channels require bipolar derivation (Resp1 - Resp2).
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 200 Hz FieldTrip (decimated from 1,000 Hz Brain Products + Embla thermistor)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    day_stimulus_category: object
+    block: ret2
+    erratum_ref: HARP-E0010
+- dataset: lmu_eeg
+  condition: sce_loc
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Scene day — loc
+  task_description: null
+  instructions: null
+  protocol_summary: Visual category localiser block on the scene-memory experimental day. Monopolar Resp1/Resp2
+    channels require bipolar derivation (Resp1 - Resp2).
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 200 Hz FieldTrip (decimated from 1,000 Hz Brain Products + Embla thermistor)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    day_stimulus_category: scene
+    block: loc
+    erratum_ref: HARP-E0010
+- dataset: lmu_eeg
+  condition: sce_ret1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Scene day — ret1
+  task_description: null
+  instructions: null
+  protocol_summary: Episodic memory retrieval block 1 on the scene-memory experimental day. Monopolar
+    Resp1/Resp2 channels require bipolar derivation (Resp1 - Resp2).
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 200 Hz FieldTrip (decimated from 1,000 Hz Brain Products + Embla thermistor)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    day_stimulus_category: scene
+    block: ret1
+    erratum_ref: HARP-E0010
+- dataset: lmu_eeg
+  condition: sce_ret2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Scene day — ret2
+  task_description: null
+  instructions: null
+  protocol_summary: Episodic memory retrieval block 2 on the scene-memory experimental day. Monopolar
+    Resp1/Resp2 channels require bipolar derivation (Resp1 - Resp2).
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 200 Hz FieldTrip (decimated from 1,000 Hz Brain Products + Embla thermistor)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    day_stimulus_category: scene
+    block: ret2
+    erratum_ref: HARP-E0010
+- dataset: nki_rockland
+  condition: breathhold acq-1400
+  distribution: local_completion
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: BREATHHOLD
+  task_description: null
+  instructions: null
+  protocol_summary: Cued breath-hold fMRI paradigm (TR = 1.4 s, MB4) with simultaneous 62.5 Hz respiratory
+    belt, cardiac PPG, and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: 1.4
+  acquisition_params: TR = 1.4 s, MB4 EPI (TE = 30 ms, FA = 65 deg, Siemens 3T TrioTim); 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest task-BREATHHOLD_acq-1400_bold.json & _physio.json
+  evidence_tier: bids_sidecar
+  details:
+    acq_variant: acq-1400
+    multiband_factor: 4
+- dataset: nki_rockland
+  condition: breathhold acq-1400rr
+  distribution: local_completion
+  breathing_regime: breath_hold
+  task_domain: respiratory_challenge
+  task_name: BREATHHOLD
+  task_description: null
+  instructions: null
+  protocol_summary: Cued breath-hold fMRI paradigm (TR = 1.4 s, MB4) with simultaneous 62.5 Hz respiratory
+    belt, cardiac PPG, and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: 1.4
+  acquisition_params: TR = 1.4 s, MB4 EPI (TE = 30 ms, FA = 65 deg, Siemens 3T TrioTim); 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest task-BREATHHOLD_acq-1400_bold.json & _physio.json
+  evidence_tier: bids_sidecar
+  details:
+    acq_variant: acq-1400rr
+    multiband_factor: 4
+- dataset: nki_rockland
+  condition: dwi
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: diffusion_mri
+  task_name: dwi
+  task_description: null
+  instructions: null
+  protocol_summary: Diffusion-weighted MRI scan with simultaneous 62.5 Hz respiratory belt, cardiac PPG,
+    and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: null
+  acquisition_params: Siemens 3T TrioTim DWI; 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest *_dwi_physio.json
+  evidence_tier: bids_sidecar
+  details: {}
+- dataset: nki_rockland
+  condition: rest
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state 3T fMRI (rest) with simultaneous 62.5 Hz respiratory belt, cardiac PPG,
+    and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: null
+  acquisition_params: Resting-state fMRI without acq entity tag in source filename; 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest *_task-rest_physio.json
+  evidence_tier: bids_sidecar
+  details:
+    multiband_factor: null
+    erratum_ref: HARP-E0012
+- dataset: nki_rockland
+  condition: rest acq-1400
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state 3T fMRI (rest acq-1400) with simultaneous 62.5 Hz respiratory belt,
+    cardiac PPG, and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: 1.4
+  acquisition_params: TR = 1.4 s, MB4 EPI (FA = 65 deg, 2 mm slices); 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest sub-A00062416_ses-BAS1_task-rest_acq-1400_bold.json
+  evidence_tier: bids_sidecar
+  details:
+    multiband_factor: 4
+    erratum_ref: HARP-E0012
+- dataset: nki_rockland
+  condition: rest acq-645
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state 3T fMRI (rest acq-645) with simultaneous 62.5 Hz respiratory belt, cardiac
+    PPG, and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: 0.645
+  acquisition_params: TR = 0.645 s, MB4 EPI (FA = 60 deg, 3 mm slices); 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest sub-A00062416_ses-BAS1_task-rest_acq-645_bold.json
+  evidence_tier: bids_sidecar
+  details:
+    multiband_factor: 4
+    erratum_ref: HARP-E0012
+- dataset: nki_rockland
+  condition: rest acq-cap
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: rest
+  task_description: null
+  instructions: null
+  protocol_summary: Resting-state 3T fMRI (rest acq-cap) with simultaneous 62.5 Hz respiratory belt, cardiac
+    PPG, and GSR.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_tr_s: 2.5
+  acquisition_params: TR = 2.5 s standard CAP EPI (FA = 80 deg, 3 mm slices); 62.5 Hz physio
+  source_locator: INDI NKI-RS RawDataBIDSLatest sub-A00062416_ses-BAS1_task-rest_acq-CAP_bold.json
+  evidence_tier: bids_sidecar
+  details:
+    multiband_factor: null
+    erratum_ref: HARP-E0012
+- dataset: perez
+  condition: story 1 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 1 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 1 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 1
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 1 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 1 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 1 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 1
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 2 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 2 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 2 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 2
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 2 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 2 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 2 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 2
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 3 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 3 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 3 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 3
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 3 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 3 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 3 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 3
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 4 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 4 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 4 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 4
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 4 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 4 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 4 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 4
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 5 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 5 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 5 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 5
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 5 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 5 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 5 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 5
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 6 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 6 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 6 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 6
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 6 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 6 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 6 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 6
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 7 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 7 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 7 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 7
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 7 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 7 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 7 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 7
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: perez
+  condition: story 8 condition 1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 8 — Attentive listening
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 8 under attentive listening with 25 Hz respiration
+    and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 8
+    attention_condition: 1
+    attention_label: Attentive listening
+- dataset: perez
+  condition: story 8 condition 2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: naturalistic
+  task_name: Story 8 — Distracted listening (counting)
+  task_description: null
+  instructions: null
+  protocol_summary: Listening to French audio narrative story 8 under distracted listening (counting)
+    with 25 Hz respiration and 250 Hz ECG.
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: 25 Hz respiration (RAW_RESP_Paris.mat) and 250 Hz ECG (RAW_ECG_Paris.mat)
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    story_number: 8
+    attention_condition: 2
+    attention_label: Distracted listening (counting)
+- dataset: soroka
+  condition: ambulatory
+  distribution: local_completion
+  breathing_regime: mixed
+  task_domain: ambulatory
+  task_name: 24-hour ambulatory nasal airflow
+  task_description: null
+  instructions: null
+  protocol_summary: Continuous 24-hour everyday ambulatory recording (wakefulness and overnight sleep)
+    using a 6 Hz bilateral nasal airflow logger.
+  co_modalities: []
+  mri_tr_s: null
+  acquisition_params: 6 Hz dual Sensirion SDP31 bilateral nasal cannula; sleep window stored as reconstructed_sleep_interval
+    event
+  source_locator: Soroka et al. (2025) Current Biology (DOI 10.1016/j.cub.2025.05.008), author GitHub
+    repository, & harp_adapters/soroka.py
+  evidence_tier: source_documentation
+  details: {}
+- dataset: vitaldb
+  condition: zero recorded NMB bolus; ventilation unconfirmed
+  distribution: local_completion
+  breathing_regime: perioperative_ventilation
+  task_domain: clinical_monitoring
+  task_name: Intraoperative monitoring (zero recorded NMB bolus)
+  task_description: null
+  instructions: null
+  protocol_summary: Perioperative surgical monitoring with zero recorded neuromuscular-blocker bolus (ventilation
+    mode unconfirmed); 62.5 Hz sidestream CO2 paired with 500 Hz ECG and PPG.
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  - clinical_vitals
+  mri_tr_s: null
+  acquisition_params: 500 Hz GE TramRac-4A ECG/PPG + 62.5 Hz Dräger Primus CO2 (mmHg)
+  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) &
+    PhysioNet VitalDB v1.0.0
+  evidence_tier: primary_fulltext
+  details:
+    zero_nmb_bolus_filter: true
+    ventilation_confirmed: false
+    native_co2_present: true
+- dataset: vitaldb
+  condition: zero recorded NMB bolus; ventilation unconfirmed; native sidestream CO2 absent
+  distribution: local_completion
+  breathing_regime: perioperative_ventilation
+  task_domain: clinical_monitoring
+  task_name: Intraoperative monitoring (zero recorded NMB bolus) — CO2 absent
+  task_description: null
+  instructions: null
+  protocol_summary: Perioperative surgical monitoring with zero recorded neuromuscular-blocker bolus (ventilation
+    mode unconfirmed); native sidestream CO2 waveform absent, ECG/PPG retained.
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  - clinical_vitals
+  mri_tr_s: null
+  acquisition_params: 500 Hz GE TramRac-4A ECG/PPG
+  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) &
+    PhysioNet VitalDB v1.0.0
+  evidence_tier: primary_fulltext
+  details:
+    zero_nmb_bolus_filter: true
+    ventilation_confirmed: false
+    native_co2_present: false
+- dataset: wand
+  condition: 7T rest auxiliary block
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: 7T rest auxiliary block
+  task_description: null
+  instructions: null
+  protocol_summary: Short LabChart auxiliary/calibration block separated from main 7T scan due to restarting
+    block clocks (HARP-E0011).
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - capnography
+  - oximetry_o2
+  mri_tr_s: 1.5
+  acquisition_params: TR = 1.5 s (Siemens 7T Magnetom); 1,000 Hz PowerLab 16/35 + ML206 gas analyser +
+    belt
+  source_locator: McNabb et al. (2025) Scientific Data (PMC11803114) & G-Node GIN CUBRIC/WAND BIDS metadata
+  evidence_tier: primary_fulltext
+  details:
+    session: ses-06
+    is_auxiliary_block: true
+    erratum_ref: HARP-E0011
+- dataset: wand
+  condition: 7T rest scan
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: 7T rest scan
+  task_description: null
+  instructions: null
+  protocol_summary: 7T resting-state fMRI session 6 with 1,000 Hz respiratory belt, calibrated nasal-cannula
+    CO2 (%) and O2 (%), finger pulse, and paired 0.667 Hz MRI motion.
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - capnography
+  - oximetry_o2
+  mri_tr_s: 1.5
+  acquisition_params: TR = 1.5 s (Siemens 7T Magnetom); 1,000 Hz PowerLab 16/35 + ML206 gas analyser +
+    belt
+  source_locator: McNabb et al. (2025) Scientific Data (PMC11803114) & G-Node GIN CUBRIC/WAND BIDS metadata
+  evidence_tier: primary_fulltext
+  details:
+    session: ses-06
+    is_auxiliary_block: false
+    erratum_ref: HARP-E0011

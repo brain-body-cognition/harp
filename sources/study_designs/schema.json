@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harp/sources/study_designs/schema.json",
+  "title": "HARP study-design metadata register",
+  "description": "Structured study-level methods, condition-level protocols, variable dictionaries, and field-level provenance compiled into HARP's four design Parquet tables.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "studies",
+    "conditions",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "studies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/study"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/field_definition"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_tier": {
+      "enum": [
+        "primary_fulltext",
+        "bids_sidecar",
+        "source_documentation",
+        "adapter_observed"
+      ]
+    },
+    "distribution": {
+      "enum": [
+        "public",
+        "local_completion"
+      ]
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "field",
+        "value",
+        "source_locator",
+        "evidence_tier",
+        "source_url_or_path"
+      ],
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "field": {
+          "$ref": "#/$defs/text"
+        },
+        "value": {
+          "$ref": "#/$defs/text"
+        },
+        "source_locator": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/evidence_tier"
+        },
+        "source_url_or_path": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "distribution",
+        "title",
+        "citation_keys",
+        "primary_doi",
+        "dataset_doi",
+        "source_url",
+        "setting",
+        "population",
+        "clinical_status",
+        "coverage_scope",
+        "selection_rule",
+        "reported_n",
+        "age_summary",
+        "posture",
+        "respiratory_sensor_family",
+        "sensor_placement",
+        "hardware_model",
+        "airflow_calibrated",
+        "co_modalities",
+        "mri_scanner",
+        "mri_field_strength_t",
+        "mri_tr_s_summary",
+        "inclusion_exclusion",
+        "preprocessing_notes",
+        "source_locator",
+        "evidence_tier",
+        "details",
+        "evidence"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "citation_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "primary_doi": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "dataset_doi": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "source_url": {
+          "$ref": "#/$defs/text"
+        },
+        "setting": {
+          "enum": [
+            "laboratory",
+            "mri_scanner",
+            "sleep_laboratory",
+            "clinical_icu",
+            "operating_room",
+            "ambulatory",
+            "mixed"
+          ]
+        },
+        "population": {
+          "$ref": "#/$defs/text"
+        },
+        "clinical_status": {
+          "enum": [
+            "healthy",
+            "clinical",
+            "mixed_healthy_and_clinical"
+          ]
+        },
+        "coverage_scope": {
+          "enum": [
+            "complete_eligible",
+            "filtered_subset"
+          ]
+        },
+        "selection_rule": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "reported_n": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "age_summary": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "posture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "supine",
+            "seated",
+            "standing",
+            "recumbent_sleep",
+            "ambulatory",
+            "mixed",
+            null
+          ]
+        },
+        "respiratory_sensor_family": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "pneumotachograph_venturi",
+              "respiratory_belt_strain",
+              "respiratory_belt_inductance",
+              "respiratory_belt_piezo",
+              "respiratory_belt_pneumatic",
+              "respiratory_belt_rotary_encoder",
+              "respiratory_belt_force",
+              "respiratory_belt_unspecified",
+              "nasal_cannula_pressure",
+              "nasal_cannula_capnography",
+              "nasal_oronasal_thermistor",
+              "sidestream_capnography",
+              "thoracic_impedance",
+              "uncalibrated_airflow",
+              "bilateral_nasal_cannula",
+              "accelerometer"
+            ]
+          }
+        },
+        "sensor_placement": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "hardware_model": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "airflow_calibrated": {
+          "type": "boolean"
+        },
+        "co_modalities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fmri",
+              "mri_motion",
+              "eeg",
+              "eog",
+              "emg",
+              "ecg",
+              "ppg",
+              "spo2",
+              "blood_pressure",
+              "capnography",
+              "oximetry_o2",
+              "eit",
+              "eye_tracking",
+              "gsr",
+              "motion_capture",
+              "grip_force",
+              "behavioural_tasks",
+              "sleep_staging",
+              "tracheal_sound",
+              "body_position",
+              "airway_pressure",
+              "clinical_vitals"
+            ]
+          }
+        },
+        "mri_scanner": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "mri_field_strength_t": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mri_tr_s_summary": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "inclusion_exclusion": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "preprocessing_notes": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "source_locator": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/evidence_tier"
+        },
+        "details": {
+          "type": "object"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "condition",
+        "distribution",
+        "breathing_regime",
+        "task_domain",
+        "task_name",
+        "task_description",
+        "instructions",
+        "protocol_summary",
+        "co_modalities",
+        "mri_tr_s",
+        "acquisition_params",
+        "source_locator",
+        "evidence_tier",
+        "details"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "condition": {
+          "$ref": "#/$defs/text"
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        },
+        "breathing_regime": {
+          "enum": [
+            "spontaneous",
+            "breath_hold",
+            "paced",
+            "gas_challenge",
+            "mechanical_load",
+            "voluntary_pattern",
+            "sleep",
+            "perioperative_ventilation",
+            "mixed"
+          ]
+        },
+        "task_domain": {
+          "enum": [
+            "rest",
+            "cognitive",
+            "motor",
+            "naturalistic",
+            "sensory_localiser",
+            "sleep",
+            "clinical_monitoring",
+            "respiratory_challenge",
+            "speech_and_movement",
+            "ambulatory",
+            "diffusion_mri"
+          ]
+        },
+        "task_name": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "task_description": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "instructions": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "protocol_summary": {
+          "$ref": "#/$defs/text"
+        },
+        "co_modalities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "mri_tr_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "acquisition_params": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "source_locator": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/evidence_tier"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "field_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "target_table",
+        "json_container",
+        "field_name",
+        "long_name",
+        "description",
+        "units",
+        "levels",
+        "term_url",
+        "source_file",
+        "evidence_tier"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "target_table": {
+          "enum": [
+            "participants",
+            "events",
+            "trials",
+            "channels",
+            "sessions",
+            "phenotype_supplementary"
+          ]
+        },
+        "json_container": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "field_name": {
+          "$ref": "#/$defs/text"
+        },
+        "long_name": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "description": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "units": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "levels": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "term_url": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "source_file": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/evidence_tier"
+        }
+      }
+    }
+  }
+}

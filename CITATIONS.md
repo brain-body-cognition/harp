@@ -24,7 +24,7 @@ standard platform citation, as each PhysioNet record requests.
 | [ds002790](https://doi.org/10.18112/openneuro.ds002790.v2.0.0) | AOMIC-PIOP2 | CC0 | snoek2020piop2, snoek2021aomic | Records identified as minors excluded. |
 | [ds003872](https://openneuro.org/datasets/ds003872/versions/1.0.0) | Reading Brain L2 Adults | CC0 | li2021readingbrainl2, li2019readingcomprehension, follmer2018stem |  |
 | [ds003974](https://openneuro.org/datasets/ds003974/versions/3.0.0) | Reading Brain L1 Adults | CC0 | li2022readingbrainl1, li2019readingcomprehension, follmer2018stem |  |
-| [ds005418](https://doi.org/10.18112/openneuro.ds005418.v3.2.0) | CO2 cerebrovascular reactivity | CC0 | rovai2024cvrdata | rawflow relabelled from m3/s to L/min with samples unchanged. Measured co2_mask_arrival events added beside valve commands. |
+| [ds005418](https://doi.org/10.18112/openneuro.ds005418.v3.2.0) | CO₂ cerebrovascular reactivity | CC0 | rovai2024cvrdata | `rawflow` relabelled from m³/s to L/min with samples unchanged. Measured `co2_mask_arrival` events added beside valve commands. |
 | [grip](https://doi.org/10.18112/openneuro.ds004662.v1.1.0) | Grip task capnography (ds004662) | CC0 | reddy2023gripdata, reddy2024denoising |  |
 | [peep](https://doi.org/10.13026/d767-e709) | PEEP and expiratory occlusion | CC BY 4.0 | guy2023peepdata, pollard2026physionet |  |
 | [perl2019](https://doi.org/10.5281/zenodo.3871482) | Perl et al. nasal airflow | CC BY 4.0 | perl2019data, perl2019inhalation |  |

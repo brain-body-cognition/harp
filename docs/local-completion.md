@@ -22,7 +22,7 @@ layout shown.
 | Name | Cohort | Access |
 |---|---|---|
 | `hcp` | HCP Young Adult physiology logs | HCP Open Access Data Use Terms |
-| `aabc` | Ageing Adult Brain Connectome Release 2 | AABC Release 2 Data Use Terms |
+| `aabc` | Aging Adult Brain Connectome Release 2 | AABC Release 2 Data Use Terms |
 | `nki_rockland` | NKI-Rockland Sample open physiology | CC BY-NC 4.0 under the NKI-RS agreement |
 | `vitaldb` | VitalDB perioperative waveforms | CC BY-NC-SA 4.0 |
 | `wand` | Cardiff WAND 7T session 6 | CC BY-SA 4.0 |
@@ -110,7 +110,7 @@ the `datasets` table. Those terms govern any sharing of the expanded archive.
   artefact labels as events.
 - LMU `Resp1` and `Resp2` are monopolar channels dominated by shared drift.
   Both are stored unchanged without breath extraction. Derive breathing from
-  `Resp1 - Resp2` after checking its polarity.
+  `Resp1 − Resp2` after checking its polarity.
 - Soroka nasal signals are stored at their native 6 Hz with native polarity,
   and the sleep interval located in the full recording is stored as an event.
 
@@ -158,12 +158,30 @@ uv run python complete_harp.py --adapter my_lab.py \
   --dataset my_lab --source-dir /data/my_lab
 ```
 
+To build a standalone local HARP archive for your lab study without downloading
+the public edition first, pass `--standalone` (or call
+`complete_harp.build_local_archive`). The resulting folder uses the exact same
+tables, DuckDB catalogue and BIDS Physio export, and can be merged into a full
+archive later.
+
+```sh
+uv run python complete_harp.py --adapter my_lab.py --standalone \
+  --out data/my-lab-harp \
+  --dataset my_lab --source-dir /data/my_lab
+```
+
 `grids` maps each native sampling rate to its sample columns and per-column
 metadata. Give each rate its own entry when channels were recorded on
 different clocks. Pass `events=[(kind, onset_s, duration_s), ...]` for task
-markers, `phenotype={...}` for participant fields, `session=` for repeat
-visits and `flow=True` for calibrated airflow in litres per second. Add
-`scale` and `offset` to a channel's metadata to store digital counts with
-their physical conversion. The adapters in `harp_adapters/` show how
-published cohorts handle BIDS sidecars, EDF files, MATLAB files and multi-rate
-recordings.
+markers, `trials=df` for trial tables (core columns go into `trials.parquet`
+and any study-specific typed columns go automatically into
+`supplementary/<dataset>/trials_extra.parquet`, exposed in DuckDB as
+`trials_extra_<dataset>`), `phenotype={...}` for participant fields,
+`session=` for repeat visits, `polarity_known="true"` (with optional
+`polarity_evidence`) for calibrated belts so breath-shape metrics are computed,
+and `flow=True` for calibrated airflow in litres per second. Add `scale` and
+`offset` to a channel's metadata to store native integer ADC counts (`int16`
+or `int32`) with their physical conversion so lossless native-rate Parquet
+files stay compact. The
+adapters in `harp_adapters/` show how published cohorts handle BIDS sidecars,
+EDF files, MATLAB files and multi-rate recordings.

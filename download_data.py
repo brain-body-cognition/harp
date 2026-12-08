@@ -15,7 +15,7 @@ from pathlib import Path, PurePosixPath
 import duckdb
 from huggingface_hub import HfApi, get_token, hf_hub_download, snapshot_download
 
-from catalogue import connect_remote
+from catalogue import OPTIONAL_TABLES, connect_remote
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = ROOT / "devops" / "data-distributions.json"
@@ -143,6 +143,11 @@ def _selected_dataset_paths(
     }
     required.update(f"parquet/{table}.parquet" for table in PARQUET_TABLES)
     required.update(
+        f"parquet/{table}.parquet"
+        for table in OPTIONAL_TABLES
+        if f"parquet/{table}.parquet" in entries
+    )
+    required.update(
         name for name in entries if name.startswith(("notices/", "metadata/"))
     )
 
@@ -200,6 +205,7 @@ def _selected_dataset_paths(
         "resp_archive.duckdb",
         "supplementary/files.csv",
         *(f"parquet/{table}.parquet" for table in PARQUET_TABLES),
+        *(f"parquet/{table}.parquet" for table in OPTIONAL_TABLES),
     }
     selected_extra = {
         name

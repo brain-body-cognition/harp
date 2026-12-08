@@ -242,3 +242,130 @@ This single-row table identifies the installed release.
 Save the `_harp_release` row with your results. `SELECT * FROM _harp_release`
 gives the exact version, schema fingerprint and totals of the release you
 analysed.
+
+## `study_designs`
+
+Optional study-level methods table compiled from `sources/study_designs/`. Exposed automatically in DuckDB when present in a hosted or local edition.
+
+| Column | Arrow type | Meaning and unit |
+|---|---|---|
+| `dataset` | `large_string` | Stable HARP dataset key. |
+| `distribution` | `large_string` | Distribution scope (`public` or `local_completion`). |
+| `title` | `large_string` | Canonical study or deposit title. |
+| `citation_keys` | `large_string` | Comma-separated keys matching `references.bib`, when listed. |
+| `primary_doi` | `large_string` | Verified DOI of the primary publication or data descriptor. |
+| `dataset_doi` | `large_string` | Verified DOI of the upstream data deposit. |
+| `source_url` | `large_string` | Canonical upstream dataset URL. |
+| `setting` | `large_string` | Recording setting (`laboratory`, `mri_scanner`, `sleep_laboratory`, `clinical_icu`, `operating_room`, `ambulatory`, `mixed`). |
+| `population` | `large_string` | Concise participant population description. |
+| `clinical_status` | `large_string` | Cohort clinical status (`healthy`, `clinical`, `mixed_healthy_and_clinical`). |
+| `coverage_scope` | `large_string` | Whether HARP includes all eligible adult respiratory recordings from the source (`complete_eligible`) or a reproducible slice of a large clinical repository (`filtered_subset`). |
+| `selection_rule` | `large_string` | Exact inclusion filter and upstream denominator when `coverage_scope` is `filtered_subset`, otherwise null. |
+| `reported_n` | `large_string` | Sample size reported in source documentation alongside HARP staged coverage. |
+| `age_summary` | `large_string` | Source-reported or staged age distribution summary. |
+| `posture` | `large_string` | Primary recording posture (`supine`, `seated`, `standing`, `recumbent_sleep`, `ambulatory`, `mixed`), null when unreported. |
+| `respiratory_sensor_family` | `large_string` | Comma-separated controlled respiratory sensor categories. |
+| `sensor_placement` | `large_string` | Documented anatomical sensor placement, null when unreported. |
+| `hardware_model` | `large_string` | Documented acquisition hardware and transducer model, null when unreported. |
+| `airflow_calibrated` | `bool` | True where calibrated volumetric airflow or volume is recorded. |
+| `co_modalities` | `large_string` | Comma-separated co-recorded modalities across the study. |
+| `mri_scanner` | `large_string` | Documented MRI scanner manufacturer, model and coil, null for non-MRI studies. |
+| `mri_field_strength_t` | `double` | MRI magnetic field strength in tesla, null for non-MRI studies. |
+| `mri_tr_s_summary` | `large_string` | Summary of MRI repetition times in seconds across functional scans. |
+| `inclusion_exclusion` | `large_string` | Documented eligibility and exclusion criteria, null when unreported. |
+| `preprocessing_notes` | `large_string` | Documented upstream filtering, resampling, polarity or event-alignment notes. |
+| `source_locator` | `large_string` | Primary section, table or BIDS file locator for the study record. |
+| `evidence_tier` | `large_string` | Highest provenance tier (`primary_fulltext`, `bids_sidecar`, `source_documentation`, `adapter_observed`). |
+| `details` | `large_string` | JSON text holding study-specific apparatus, ethics or protocol metadata. |
+
+## `condition_designs`
+
+One row per observed `(dataset, condition)` pair, joining directly to `runs` via `USING (dataset, condition)`.
+
+| Column | Arrow type | Meaning and unit |
+|---|---|---|
+| `dataset` | `large_string` | Stable HARP dataset key. |
+| `condition` | `large_string` | Exact condition label matching `runs.condition`. |
+| `distribution` | `large_string` | Distribution scope (`public` or `local_completion`). |
+| `breathing_regime` | `large_string` | Controlled breathing regime (`spontaneous`, `breath_hold`, `paced`, `gas_challenge`, `mechanical_load`, `voluntary_pattern`, `sleep`, `perioperative_ventilation`, `mixed`). |
+| `task_domain` | `large_string` | Controlled task domain (`rest`, `cognitive`, `motor`, `naturalistic`, `sensory_localiser`, `sleep`, `clinical_monitoring`, `respiratory_challenge`, `speech_and_movement`, `ambulatory`, `diffusion_mri`). |
+| `task_name` | `large_string` | BIDS `TaskName` or canonical condition label. |
+| `task_description` | `large_string` | Verbatim BIDS `TaskDescription` when supplied by the source, otherwise null. |
+| `instructions` | `large_string` | Verbatim participant instructions from BIDS or source files only, otherwise null. |
+| `protocol_summary` | `large_string` | Concise curated summary of the recording condition. |
+| `co_modalities` | `large_string` | Comma-separated co-recorded modalities active in this condition. |
+| `mri_tr_s` | `double` | Functional or diffusion MRI repetition time in seconds, null when non-MRI or unreported. |
+| `acquisition_params` | `large_string` | Concise summary of sampling, sequence, gas or loading parameters. |
+| `source_locator` | `large_string` | Source file or paper section locator for the condition. |
+| `evidence_tier` | `large_string` | Provenance tier for the condition record. |
+| `details` | `large_string` | JSON text retaining condition-specific parameters such as PEEP level, phase encoding or ontology IDs. |
+
+## `field_definitions`
+
+Variable dictionary harvested from BIDS `participants.json`, `*_events.json`, `channels.json`, `phenotype/*.json` and source codebooks to document columns and JSON keys inside `phenotype_details` and `details`.
+
+| Column | Arrow type | Meaning and unit |
+|---|---|---|
+| `dataset` | `large_string` | Stable HARP dataset key. |
+| `target_table` | `large_string` | HARP table or supplementary scope described (`participants`, `events`, `trials`, `channels`, `sessions`, `phenotype_supplementary`). |
+| `json_container` | `large_string` | JSON column holding the key (`phenotype_details` or `details`), or null for a top-level column. |
+| `field_name` | `large_string` | Original source variable or column name. |
+| `long_name` | `large_string` | Source `LongName` when supplied. |
+| `description` | `large_string` | Source variable description. |
+| `units` | `large_string` | Source measurement units when supplied. |
+| `levels_json` | `large_string` | JSON map of coded categorical levels when supplied. |
+| `term_url` | `large_string` | Ontology or external `TermURL` when supplied. |
+| `source_file` | `large_string` | Upstream BIDS sidecar URL or codebook source. |
+| `evidence_tier` | `large_string` | Provenance tier for the variable definition. |
+
+## `study_evidence`
+
+Field-level provenance rows linking study-design, condition-design and field-dictionary entries to verifiable source locators.
+
+| Column | Arrow type | Meaning and unit |
+|---|---|---|
+| `dataset` | `large_string` | Stable HARP dataset key. |
+| `scope` | `large_string` | Record scope (`study`, `condition:<condition>`, or `field_dictionary`). |
+| `field` | `large_string` | Attested field name. |
+| `value` | `large_string` | Recorded value or verbatim excerpt attested by the source. |
+| `source_locator` | `large_string` | Exact paper section, table, BIDS file or repository locator. |
+| `evidence_tier` | `large_string` | Provenance tier (`primary_fulltext`, `bids_sidecar`, `source_documentation`, `adapter_observed`). |
+| `source_url_or_path` | `large_string` | Permanent DOI, PMC, OpenNeuro, PhysioNet or repository-relative path. |
+
+## `sensor_events`
+
+Optional channel-scoped table for time-resolved signal artefacts and hardware faults, complementing run-level `sensor_qc`. Exposed automatically in DuckDB when `parquet/sensor_events.parquet` is present in a hosted or local edition. Core `kind` values are `rail_clip`, `dropout`, `flatline`, `strap_loose`, `motion_spike`, `saturation` and `disconnect`.
+
+| Column | Arrow type | Meaning and unit |
+|---|---|---|
+| `run_id` | `large_string` | Run containing the artefact interval. |
+| `event_number` | `int64` | One-based event index within `(run_id, source_channel, detector, detector_version)`. |
+| `source_channel` | `large_string` | Stored channel column matching `channels.channel` (aligned with `sensor_qc.source_channel`). |
+| `kind` | `large_string` | Controlled artefact or signal-fault label. |
+| `onset_s` | `double` | Interval onset in seconds on `time_reference_id`. |
+| `duration_s` | `double` | Interval duration in seconds (`>= 0`). |
+| `severity` | `double` | Optional detector severity or confidence score. |
+| `detector` | `large_string` | Detector or package name that produced the row. |
+| `detector_version` | `large_string` | Detector version or source revision. |
+| `source_clock_id` | `large_string` | Optional `channels.clock_id` for the assessed signal. |
+| `time_reference_id` | `large_string` | Shared run time reference matching `runs.time_reference_id`. |
+| `details` | `large_string` | Optional JSON text retaining detector-specific diagnostics. |
+
+## `resp_events`
+
+Optional run-scoped table for detected physiological breathing events, complementing cycle-level `breaths` while keeping raw source annotations in `events` untouched. Exposed automatically in DuckDB when `parquet/resp_events.parquet` is present in a hosted or local edition. Core `kind` values are `sigh`, `breath_hold`, `pause`, `burst`, `periodic_breathing`, `cough`, `swallow`, `apnoea` and `hypopnoea`.
+
+| Column | Arrow type | Meaning and unit |
+|---|---|---|
+| `run_id` | `large_string` | Run containing the detected physiological event. |
+| `event_number` | `int64` | One-based event index within `(run_id, detector, detector_version)`. |
+| `kind` | `large_string` | Controlled physiological event label. |
+| `onset_s` | `double` | Event onset in seconds on `time_reference_id`. |
+| `duration_s` | `double` | Event duration in seconds (`>= 0`). |
+| `onset_sd_s` | `double` | Optional onset uncertainty in seconds (for example posterior SD). |
+| `score` | `double` | Optional detector confidence, probability or log-odds score. |
+| `evidence_channels` | `large_string` | Comma-separated channel names supporting the detection. |
+| `detector` | `large_string` | Detector or package name that produced the row. |
+| `detector_version` | `large_string` | Detector version or source revision. |
+| `time_reference_id` | `large_string` | Shared run time reference matching `runs.time_reference_id`. |
+| `details` | `large_string` | Optional JSON text retaining amplitude, z-score or posterior summary fields. |

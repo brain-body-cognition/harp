@@ -26,6 +26,7 @@ import duckdb
 import pandas as pd
 import pyarrow.parquet as pq
 
+from catalogue import DESIGN_TABLES
 from channel_layout import layout
 from harp_adapters.registry import COHORTS, load_adapter
 
@@ -35,6 +36,13 @@ TRIAL_COLUMNS = dict(
     dataset="VARCHAR", run_id="VARCHAR", trial_number="BIGINT", trial_type="VARCHAR", onset_s="DOUBLE",
     duration_s="DOUBLE", response_time_s="DOUBLE", response_accuracy="VARCHAR", details="VARCHAR",
     block_number="BIGINT", trial_source="VARCHAR",
+)
+EMPTY_SCHEMAS = dict(
+    participants=dict(participant_id="VARCHAR", dataset="VARCHAR", source_person="VARCHAR"),
+    sessions=dict(session_id="VARCHAR", participant_id="VARCHAR", session_basis="VARCHAR"),
+    events=dict(run_id="VARCHAR", event_number="BIGINT", kind="VARCHAR", onset_s="DOUBLE", duration_s="DOUBLE", time_reference_id="VARCHAR"),
+    breaths=dict(run_id="VARCHAR", breath_number="BIGINT", start_s="DOUBLE", end_s="DOUBLE", duration_s="DOUBLE", time_reference_id="VARCHAR"),
+    trials=TRIAL_COLUMNS,
 )
 PRIMARY_KEYS = dict(
     datasets="dataset",
@@ -128,7 +136,7 @@ def link_base(base: Path, archive: Path, replaced: set[str]) -> None:
 def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
     """Read staged records, link their waveforms into the archive and lay them out as BIDS paths."""
     frames = {"runs": [], "sensor_qc": [], "channels": [], "participants": {}, "sessions": {}}
-    tables = {"breaths": [], "events": []}
+    tables = {"breaths": [], "events": [], "trials": [], "trials_extra": {}}
     for name in names:
         for record_path in sorted((stage_root / name).glob("*/record.json")):
             folder = record_path.parent
@@ -142,8 +150,11 @@ def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
                 frames["sessions"][record["session"]["session_id"]] = record["session"]
             waveforms = {c["waveform"] for c in record["channels"]}
             for path in folder.iterdir():
-                if path.name in ("breaths.parquet", "events.parquet"):
+                if path.name in ("breaths.parquet", "events.parquet", "trials.parquet"):
                     tables[path.stem].append(str(path))
+                    continue
+                if path.name == "trials_extra.parquet":
+                    tables["trials_extra"].setdefault(name, []).append(str(path))
                     continue
                 rel = next((w for w in waveforms if Path(w).name == path.name), None)
                 target = archive / (rel or f"supplementary/{name}/{folder.name}/{path.name}")
@@ -165,23 +176,28 @@ def tidy(frame: pd.DataFrame) -> pd.DataFrame:
     return frame
 
 
-def merge_table(db, name: str, base: Path, new_files: list[str], keep: str) -> None:
+def merge_table(db, name: str, base: Path | None, new_files: list[str], keep: str) -> None:
     """Union the kept base rows with new rows by column name in one DuckDB table."""
     parts = []
-    base_path = base / "parquet" / f"{name}.parquet"
-    if base_path.exists():
-        parts.append(f"SELECT * FROM read_parquet('{base_path}') WHERE {keep}")
+    if base is not None:
+        base_path = base / "parquet" / f"{name}.parquet"
+        if base_path.exists():
+            parts.append(f"SELECT * FROM read_parquet('{base_path}') WHERE {keep}")
     if new_files:
         listed = ", ".join(f"'{path}'" for path in new_files)
         parts.append(f"SELECT * FROM read_parquet([{listed}], union_by_name = true)")
     if not parts:
-        # Older editions predate the trials table, so start it empty with its documented columns.
-        columns = ", ".join(f"NULL::{kind} AS {column}" for column, kind in TRIAL_COLUMNS.items())
+        schema = EMPTY_SCHEMAS[name]
+        columns = ", ".join(f"NULL::{kind} AS {column}" for column, kind in schema.items())
         parts.append(f"SELECT {columns} WHERE false")
+    elif name == "trials" and base is None:
+        # Ensure standalone builds include every canonical trials column.
+        columns = ", ".join(f"NULL::{kind} AS {column}" for column, kind in TRIAL_COLUMNS.items())
+        parts.insert(0, f"SELECT {columns} WHERE false")
     db.execute(f"CREATE TABLE {name} AS " + " UNION ALL BY NAME ".join(parts))
 
 
-def write_tables(db, base: Path, archive: Path, staged: dict, datasets: list[dict], replaced: set[str]) -> None:
+def write_tables(db, base: Path | None, archive: Path, staged: dict, datasets: list[dict], replaced: set[str]) -> None:
     work = archive / ".incoming"
     work.mkdir()
     new_files = {}
@@ -191,23 +207,38 @@ def write_tables(db, base: Path, archive: Path, staged: dict, datasets: list[dic
             path = work / f"{name}.parquet"
             tidy(pd.DataFrame(rows)).to_parquet(path, index=False)
             new_files[name] = [str(path)]
-    for name in ("breaths", "events"):
+    for name in ("breaths", "events", "trials"):
         new_files[name] = staged[name]
     dropped = ", ".join(f"'{d}'" for d in sorted(replaced)) or "NULL"
-    old_runs = f"(SELECT run_id FROM read_parquet('{base / 'parquet/runs.parquet'}') WHERE dataset IN ({dropped}))"
-    keep = dict(
-        datasets=f"dataset NOT IN ({dropped})",
-        participants=f"dataset NOT IN ({dropped})",
-        runs=f"dataset NOT IN ({dropped})",
-        sessions=f"session_id NOT IN (SELECT session_id FROM read_parquet('{base / 'parquet/runs.parquet'}') "
-        f"WHERE dataset IN ({dropped}) AND session_id IS NOT NULL)",
-    )
+    if base is not None:
+        old_runs = f"(SELECT run_id FROM read_parquet('{base / 'parquet/runs.parquet'}') WHERE dataset IN ({dropped}))"
+        keep = dict(
+            datasets=f"dataset NOT IN ({dropped})",
+            participants=f"dataset NOT IN ({dropped})",
+            runs=f"dataset NOT IN ({dropped})",
+            sessions=f"session_id NOT IN (SELECT session_id FROM read_parquet('{base / 'parquet/runs.parquet'}') "
+            f"WHERE dataset IN ({dropped}) AND session_id IS NOT NULL)",
+        )
+    else:
+        old_runs = "(SELECT NULL::VARCHAR)"
+        keep = {}
     for name in TABLES:
         merge_table(db, name, base, new_files.get(name, []), keep.get(name, f"run_id NOT IN {old_runs}"))
     for name in ("breaths", "events"):
         columns = [r[0] for r in db.execute(f"DESCRIBE {name}").fetchall()]
-        if "time_reference_id" in columns:
-            db.execute(f"UPDATE {name} SET time_reference_id = run_id WHERE time_reference_id IS NULL")
+        if "time_reference_id" not in columns:
+            db.execute(f"ALTER TABLE {name} ADD COLUMN time_reference_id VARCHAR")
+        db.execute(f"UPDATE {name} SET time_reference_id = run_id WHERE time_reference_id IS NULL")
+    for dataset, extra_paths in sorted(staged["trials_extra"].items()):
+        if not extra_paths:
+            continue
+        target = archive / "supplementary" / dataset / "trials_extra.parquet"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        listed = ", ".join(f"'{path}'" for path in extra_paths)
+        db.execute(
+            f"COPY (SELECT * FROM read_parquet([{listed}], union_by_name = true) ORDER BY run_id, trial_number) "
+            f"TO '{target}' (FORMAT PARQUET, COMPRESSION ZSTD)"
+        )
     shutil.rmtree(work)
 
 
@@ -243,6 +274,18 @@ def verify(db, archive: Path, new_runs: set[str]) -> dict:
     missing = [w for (w,) in db.execute("SELECT DISTINCT waveform FROM channels").fetchall() if not (archive / w).is_file()]
     if missing:
         raise ValueError(f"{len(missing)} waveform files are missing, for example {missing[:3]}")
+    dup_trials = db.execute(
+        "SELECT count(*) - count(DISTINCT (run_id, trial_number)) FROM trials JOIN new_runs USING (run_id)"
+    ).fetchone()[0]
+    if dup_trials:
+        raise ValueError(f"trials has {dup_trials} duplicate (run_id, trial_number) keys in new runs")
+    for extra_path in sorted(archive.glob("supplementary/*/trials_extra.parquet")):
+        orphans = db.execute(
+            f"SELECT count(*) FROM read_parquet('{extra_path}') e "
+            "ANTI JOIN trials t ON e.run_id = t.run_id AND e.trial_number = t.trial_number"
+        ).fetchone()[0]
+        if orphans:
+            raise ValueError(f"{extra_path.relative_to(archive)} has {orphans} rows without a matching trial")
     return counts
 
 
@@ -255,15 +298,15 @@ def schema_fingerprint(archive: Path) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def write_catalogue(db, base: Path, archive: Path, counts: dict) -> None:
+def write_catalogue(db, base: Path | None, archive: Path, counts: dict) -> None:
     (archive / "parquet").mkdir()
     for name in TABLES:
         db.execute(f"COPY {name} TO '{archive / 'parquet' / name}.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)")
     tables = list(TABLES)
-    release_path = base / "parquet" / "_harp_release.parquet"
-    if release_path.exists():
+    hours = db.execute("SELECT coalesce(round(sum(duration_s) / 3600.0, 2), 0.0) FROM runs").fetchone()[0]
+    release_path = (base / "parquet" / "_harp_release.parquet") if base is not None else None
+    if release_path is not None and release_path.exists():
         row = pd.read_parquet(release_path).iloc[0].to_dict()
-        hours = db.execute("SELECT round(sum(duration_s) / 3600.0, 2) FROM runs").fetchone()[0]
         row.update(
             version=f"{row['version']}+local",
             distribution="local-completion",
@@ -276,6 +319,30 @@ def write_catalogue(db, base: Path, archive: Path, counts: dict) -> None:
             archive / "parquet" / "_harp_release.parquet", index=False, compression="zstd"
         )
         tables.append("_harp_release")
+    elif base is None:
+        from harp_adapters.wave import REVISION
+
+        pd.DataFrame([dict(
+            version="local-standalone",
+            distribution="local-standalone",
+            repo_id="",
+            schema_fingerprint=schema_fingerprint(archive),
+            neuroresp_version=REVISION,
+            created_utc=datetime.now(timezone.utc).isoformat(),
+            n_datasets=int(counts["datasets"]),
+            n_runs=int(counts["runs"]),
+            n_hours=float(hours),
+            n_breaths=int(counts["breaths"]),
+            n_trials=int(counts["trials"]),
+        )]).to_parquet(archive / "parquet" / "_harp_release.parquet", index=False, compression="zstd")
+        tables.append("_harp_release")
+    if base is not None:
+        place = os.link if os.stat(base).st_dev == os.stat(archive).st_dev else shutil.copy2
+        for name in DESIGN_TABLES:
+            src = base / "parquet" / f"{name}.parquet"
+            if src.is_file():
+                place(src, archive / "parquet" / f"{name}.parquet")
+                tables.append(name)
     with duckdb.connect(str(archive / "resp_archive.duckdb")) as catalogue:
         # Views resolve against the archive root that catalogue.connect() sets on opening.
         catalogue.execute("SET VARIABLE resp_archive_root = ?", [str(archive)])
@@ -283,40 +350,53 @@ def write_catalogue(db, base: Path, archive: Path, counts: dict) -> None:
             catalogue.execute(
                 f"CREATE VIEW \"{name}\" AS SELECT * FROM read_parquet(getvariable('resp_archive_root') || '/parquet/{name}.parquet')"
             )
+        for extra_path in sorted(archive.glob("supplementary/*/trials_extra.parquet")):
+            dataset = extra_path.parent.name
+            rel = extra_path.relative_to(archive).as_posix()
+            catalogue.execute(
+                f"CREATE VIEW \"trials_extra_{dataset}\" AS SELECT * FROM read_parquet(getvariable('resp_archive_root') || '/{rel}')"
+            )
 
 
-def write_manifest(base: Path, archive: Path, added: list[str]) -> None:
-    base_manifest = json.loads((base / "manifest.json").read_text()) if (base / "manifest.json").exists() else {}
+def write_manifest(base: Path | None, archive: Path, added: list[str]) -> None:
+    base_manifest = (
+        json.loads((base / "manifest.json").read_text())
+        if base is not None and (base / "manifest.json").exists()
+        else {}
+    )
     known = base_manifest.get("sha256") or base_manifest.get("files") or {}
     known = {k: (v["sha256"] if isinstance(v, dict) else v) for k, v in known.items()}
     hashes = {}
     for path in sorted(p for p in archive.rglob("*") if p.is_file()):
         rel = path.relative_to(archive).as_posix()
-        same_file = rel in known and (base / rel).exists() and os.path.samefile(base / rel, path)
+        same_file = base is not None and rel in known and (base / rel).exists() and os.path.samefile(base / rel, path)
         hashes[rel] = known[rel] if same_file else sha256_file(path)
     manifest = dict(
-        edition="local-completion",
-        version=base_manifest.get("version"),
-        base_manifest_sha256=sha256_file(base / "manifest.json") if (base / "manifest.json").exists() else None,
+        edition="local-standalone" if base is None else "local-completion",
+        version="local-standalone" if base is None else base_manifest.get("version"),
+        base_manifest_sha256=(
+            sha256_file(base / "manifest.json") if base is not None and (base / "manifest.json").exists() else None
+        ),
         added_datasets=added,
         sha256=hashes,
     )
     (archive / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-def complete(sources: dict[str, Path], base: Path, out: Path, workers: int) -> int:
+def complete(sources: dict[str, Path], base: Path | None, out: Path, workers: int) -> int:
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"Output directory {out} is not empty; choose a fresh location")
-    if not (base / "parquet" / "runs.parquet").is_file():
-        raise FileNotFoundError(f"{base} is not a HARP edition (parquet/runs.parquet is missing)")
-    base_channels = pd.read_parquet(base / "parquet" / "channels.parquet", columns=["waveform"])
-    base_wfs = base_channels["waveform"].dropna().unique().tolist()
-    missing_base = [w for w in base_wfs if not (base / w).is_file()]
-    if missing_base:
-        raise ValueError(
-            f"{base} is a partial HARP download ({len(missing_base)} of {len(base_wfs)} base waveform files are absent). "
-            "Download the full public edition with 'python download_data.py --out <dir>' (without --dataset) before running complete_harp.py."
-        )
+    if base is not None:
+        if not (base / "parquet" / "runs.parquet").is_file():
+            raise FileNotFoundError(f"{base} is not a HARP edition (parquet/runs.parquet is missing)")
+        base_channels = pd.read_parquet(base / "parquet" / "channels.parquet", columns=["waveform"])
+        base_wfs = base_channels["waveform"].dropna().unique().tolist()
+        missing_base = [w for w in base_wfs if not (base / w).is_file()]
+        if missing_base:
+            raise ValueError(
+                f"{base} is a partial HARP download ({len(missing_base)} of {len(base_wfs)} base waveform files are absent). "
+                "Download the full public edition with 'python download_data.py --out <dir>' (without --dataset) before running complete_harp.py."
+            )
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".harp-complete-", dir=out.parent) as temporary:
         stage_root = Path(temporary) / "stage"
@@ -325,7 +405,8 @@ def complete(sources: dict[str, Path], base: Path, out: Path, workers: int) -> i
         added = [name for name, outcome in outcomes.items() if outcome["status"] == "staged"]
         report = dict(
             created_utc=datetime.now(timezone.utc).isoformat(),
-            base=str(base),
+            base=str(base) if base is not None else None,
+            standalone=base is None,
             output=str(out),
             datasets=outcomes,
         )
@@ -333,7 +414,8 @@ def complete(sources: dict[str, Path], base: Path, out: Path, workers: int) -> i
             print(json.dumps(report, indent=2))
             raise SystemExit("No selected dataset staged successfully; the base edition is unchanged")
         archive.mkdir()
-        link_base(base, archive, set(added))
+        if base is not None:
+            link_base(base, archive, set(added))
         staged = collect_staged(stage_root, archive, added)
         db = duckdb.connect()
         write_tables(db, base, archive, staged, [COHORTS[n].dataset_row() for n in added], set(added))
@@ -346,8 +428,23 @@ def complete(sources: dict[str, Path], base: Path, out: Path, workers: int) -> i
             out.rmdir()
         archive.rename(out)
     print(json.dumps({name: o["status"] for name, o in outcomes.items()}))
-    print(f"Expanded archive written to {out}")
+    label = "Standalone archive" if base is None else "Expanded archive"
+    print(f"{label} written to {out}")
     return int(len(added) != len(outcomes))
+
+
+def build_local_archive(
+    sources: dict[str, Path | str],
+    out: Path | str,
+    *,
+    workers: int = 1,
+    adapters: tuple[Path | str, ...] = (),
+) -> int:
+    """Build a standalone HARP archive directly from local adapters without a base download."""
+    for path in adapters:
+        load_custom_adapter(Path(path).expanduser().resolve())
+    resolved = {name: Path(path).expanduser().resolve() for name, path in sources.items()}
+    return complete(resolved, None, Path(out).expanduser().resolve(), workers)
 
 
 def main() -> None:
@@ -358,6 +455,7 @@ def main() -> None:
     parser.add_argument("--source-dir", action="append", type=Path, default=[], help="Original files for each --dataset, in order")
     parser.add_argument("--sources-json", type=Path, help='JSON mapping such as {"hcp": "/data/hcp"}')
     parser.add_argument("--base", type=Path, default=Path("data/v0.5/public"), help="Downloaded HARP edition")
+    parser.add_argument("--standalone", action="store_true", help="Build a standalone local HARP archive with no --base edition")
     parser.add_argument("--out", type=Path, default=Path("data/v0.5/expanded"), help="New expanded archive")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
@@ -375,7 +473,8 @@ def main() -> None:
     if unknown or not sources:
         parser.error(f"Choose datasets from --plan (unknown: {unknown})" if unknown else "Select at least one --dataset")
     resolved = {name: Path(path).expanduser().resolve() for name, path in sources.items()}
-    sys.exit(complete(resolved, args.base.expanduser().resolve(), args.out.expanduser().resolve(), args.workers))
+    base = None if args.standalone else args.base.expanduser().resolve()
+    sys.exit(complete(resolved, base, args.out.expanduser().resolve(), args.workers))
 
 
 if __name__ == "__main__":

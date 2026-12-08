@@ -2,9 +2,10 @@
 
 A staged record is a directory named after its run identifier. It holds one
 Parquet file per native sampling rate, `record.json` with the run, channel,
-sensor-QC, participant and session rows, and optional `breaths.parquet` and
-`events.parquet` tables. Any other file in the directory is carried into
-`supplementary/<dataset>/<run_id>/` of the expanded archive.
+sensor-QC, participant and session rows, and optional `breaths.parquet`,
+`events.parquet`, `trials.parquet` and `trials_extra.parquet` tables. Any other
+file in the directory is carried into `supplementary/<dataset>/<run_id>/` of
+the expanded archive.
 """
 
 from __future__ import annotations
@@ -26,6 +27,20 @@ from neuroresp.airflow import analyse_airflow
 from neuroresp.belt import clean_belt
 
 BATCH_ROWS = 131072
+CORE_TRIAL_COLUMNS = (
+    "dataset",
+    "run_id",
+    "trial_number",
+    "trial_type",
+    "onset_s",
+    "duration_s",
+    "response_time_s",
+    "response_accuracy",
+    "details",
+    "block_number",
+    "trial_source",
+)
+_POLARITY_VALUES = {"true", "false", "assumed"}
 
 
 def extractor_revision() -> str:
@@ -54,7 +69,44 @@ def write_verified_grid(path: Path, waves: dict) -> int:
     return table.num_rows
 
 
-def detect_breaths(signal, fs, start, clock, flow):
+def _normalise_polarity(polarity_known) -> str:
+    if isinstance(polarity_known, bool):
+        return "true" if polarity_known else "false"
+    value = str(polarity_known).strip().lower()
+    if value not in _POLARITY_VALUES:
+        raise ValueError(f"polarity_known must be one of {sorted(_POLARITY_VALUES)}, got {polarity_known!r}")
+    return value
+
+
+def _write_trials(base: Path, dataset: str, rid: str, trials) -> None:
+    frame = trials.copy() if isinstance(trials, pd.DataFrame) else pd.DataFrame(list(trials))
+    if frame.empty:
+        return
+    frame["dataset"] = dataset
+    frame["run_id"] = rid
+    if "trial_number" not in frame.columns or frame["trial_number"].isna().all():
+        frame["trial_number"] = np.arange(1, len(frame) + 1, dtype=np.int64)
+    else:
+        if frame["trial_number"].isna().any():
+            raise ValueError(f"{rid}: trials.trial_number contains missing values")
+        frame["trial_number"] = frame["trial_number"].astype(np.int64)
+    if frame["trial_number"].duplicated().any():
+        raise ValueError(f"{rid}: trials contains duplicate trial_number values")
+    if "details" in frame.columns:
+        frame["details"] = frame["details"].map(
+            lambda v: None if v is None or (isinstance(v, float) and np.isnan(v))
+            else (v if isinstance(v, str) else json.dumps(v, sort_keys=True, ensure_ascii=False, allow_nan=False))
+        )
+    core_cols = [col for col in CORE_TRIAL_COLUMNS if col in frame.columns]
+    frame[core_cols].to_parquet(base / "trials.parquet", index=False, compression="zstd")
+    extra_cols = [col for col in frame.columns if col not in CORE_TRIAL_COLUMNS]
+    if extra_cols:
+        frame[["run_id", "trial_number", *extra_cols]].to_parquet(
+            base / "trials_extra.parquet", index=False, compression="zstd"
+        )
+
+
+def detect_breaths(signal, fs, start, clock, flow, polarity_known="false"):
     """Return breaths, observed fraction, flags and detector rate for the timing channel."""
     finite = np.isfinite(signal)
     regular = clock is None or np.allclose(np.diff(clock), 1 / fs, atol=1e-5, rtol=1e-3)
@@ -72,7 +124,14 @@ def detect_breaths(signal, fs, start, clock, flow):
     if flow:
         result = analyse_airflow(detector, detect_fs, start_time=start, calibrated=True)
         return result["breaths"], result["qc"]["coverage_frac"], ",".join(result["qc"]["flags"]), detect_fs
-    _, breaths, summary, _ = clean_belt(detector, detect_fs, start_time=start, polarity_known="false")
+    pol = _normalise_polarity(polarity_known)
+    _, breaths, summary, _ = clean_belt(
+        detector,
+        detect_fs,
+        start_time=start,
+        polarity_known=pol,
+        compute_shape=(pol == "true"),
+    )
     return breaths, summary["coverage_frac"], "", detect_fs
 
 
@@ -93,6 +152,9 @@ def save_record(
     quality="source recording",
     extract_breaths=True,
     run_fields=None,
+    polarity_known="false",
+    polarity_evidence=None,
+    trials=None,
 ):
     """Stage one recording as `out/<dataset>_<key>/` and return its run identifier.
 
@@ -101,7 +163,12 @@ def save_record(
     channel fields such as `unit`, `scale`, `offset` or `measurement`. A
     `time_s` column supplies an explicit source clock. `channel` names the
     column used for breath timing. `events` holds `(kind, onset_s, duration_s)`.
+    Pass `polarity_known="true"` (with optional `polarity_evidence`) for
+    calibrated belts to enable inhale/exhale shape metrics in `clean_belt`.
+    Pass `trials` as a DataFrame or sequence of dicts; core trial columns go
+    into `trials.parquet` and extra typed columns go into `trials_extra.parquet`.
     """
+    pol = _normalise_polarity(polarity_known)
     rid = f"{dataset}_{key}"
     base = Path(out) / rid
     base.mkdir()
@@ -129,7 +196,9 @@ def save_record(
     last = start + (len(values) - 1) / fs if clock is None else float(clock[-1])
     breaths, observed, flags, detect_fs = pd.DataFrame(), None, "breath extraction not run", fs
     if extract_breaths:
-        breaths, observed, flags, detect_fs = detect_breaths(signal, fs, start, clock, flow)
+        breaths, observed, flags, detect_fs = detect_breaths(
+            signal, fs, start, clock, flow, polarity_known=pol
+        )
     if not breaths.empty:
         breaths = breaths[breaths.end_s <= last + 1e-8].copy()
         breaths.insert(0, "run_id", rid)
@@ -143,6 +212,8 @@ def save_record(
     ]
     if event_rows:
         pd.DataFrame(event_rows).to_parquet(base / "events.parquet", index=False, compression="zstd")
+    if trials is not None:
+        _write_trials(base, dataset, rid, trials)
     pid = f"{dataset}_{person}" if person is not None else None
     sid = f"{dataset}_{session}" if session else None
     run = dict(
@@ -165,13 +236,21 @@ def save_record(
         **(run_fields or {}),
     )
     rails = [info[k] for k in ("digital_min", "digital_max") if k in info]
+    if polarity_evidence is not None:
+        pol_evidence = polarity_evidence
+    elif flow:
+        pol_evidence = "source calibrated flow, inspiration positive"
+    elif pol == "true":
+        pol_evidence = "source calibrated belt, inspiration positive"
+    else:
+        pol_evidence = "unverified; timing only"
     sensor_qc = dict(
         run_id=rid,
         source_channel=channel,
         hardware_passband=info.get("prefilter", "undocumented"),
         nonfinite_fraction=float(np.mean(~np.isfinite(signal))),
         source_quality=quality,
-        polarity_evidence="source calibrated flow, inspiration positive" if flow else "unverified; timing only",
+        polarity_evidence=pol_evidence,
         observed_fraction=observed,
         detector_flags=flags,
         detector_fs_hz=detect_fs,

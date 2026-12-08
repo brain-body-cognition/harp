@@ -1,0 +1,2295 @@
+schema_version: 1
+studies:
+- dataset: apnea_ecg
+  distribution: public
+  title: Apnea-ECG Database
+  citation_keys:
+  - penzel2000apneaecgdb
+  - penzel2000apneaecg
+  - pollard2026physionet
+  primary_doi: 10.1109/CIC.2000.898505
+  dataset_doi: 10.13026/C23W2R
+  source_url: https://physionet.org/content/apnea-ecg/1.0.0/
+  setting: sleep_laboratory
+  population: Adults with obstructive sleep apnoea, borderline sleep-disordered breathing, and healthy
+    sleep controls
+  clinical_status: mixed_healthy_and_clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 70 overnight recordings overall (35 learning, 35 test); 8 recordings (a01–a04, b01, c01–c03)
+    include respiratory waveforms and are staged in HARP
+  age_summary: null
+  posture: recumbent_sleep
+  respiratory_sensor_family:
+  - respiratory_belt_inductance
+  - nasal_oronasal_thermistor
+  sensor_placement: Chest and abdomen (inductance plethysmography belts) and oronasal airflow (nasal thermistor)
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - spo2
+  - sleep_staging
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Digitised at 100 Hz (16-bit, nominally 200 A/D units per mV); expert minute-by-minute
+    apnoea annotations accompany learning-set recordings
+  source_locator: PhysioNet Apnea-ECG Database v1.0.0, Data Description
+  evidence_tier: source_documentation
+  details:
+    recording_duration_range_h: 7–10
+    respiratory_subset_records:
+    - a01
+    - a02
+    - a03
+    - a04
+    - b01
+    - c01
+    - c02
+    - c03
+    annotation_granularity: 1-minute binary apnoea epochs
+  evidence:
+  - scope: study
+    field: respiratory_sensor_family
+    value: Resp C and Resp A inductance plethysmography belts plus Resp N nasal thermistor
+    source_locator: PhysioNet Data Description
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/apnea-ecg/1.0.0/
+  - scope: study
+    field: reported_n
+    value: 70 total records; 8 records (a01–a04, b01, c01–c03) carry respiratory and SpO2 signals
+    source_locator: PhysioNet Data Description
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/apnea-ecg/1.0.0/
+  - scope: study
+    field: posture
+    value: Overnight sleep polysomnography
+    source_locator: PhysioNet Data Description
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/apnea-ecg/1.0.0/
+  - scope: study
+    field: preprocessing_notes
+    value: 100 Hz digitisation with expert apnoea annotations
+    source_locator: PhysioNet Data Description
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/apnea-ecg/1.0.0/
+- dataset: bbbd
+  distribution: public
+  title: 'The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos'
+  citation_keys:
+  - madsen2026bbbddata
+  - madsen2026bbbd
+  primary_doi: 10.1038/s41597-026-07215-1
+  dataset_doi: 10.5281/zenodo.24024314
+  source_url: https://doi.org/10.5281/zenodo.24024314
+  setting: laboratory
+  population: Healthy adults recruited from New York City and the City College of New York student body
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 178 analysed across 5 experiments (8 excluded prior to analysis); HARP stages Experiments
+    4 and 5 (91 participants with respiratory recordings)
+  age_summary: 18–49 years (mean 25.4 years across 91 participants in Experiments 4 and 5)
+  posture: seated
+  respiratory_sensor_family:
+  - respiratory_belt_strain
+  sensor_placement: Chest belt measuring thoracic tension
+  hardware_model: BioSemi ActiveTwo (ActiView v8.0) with SleepSense 1387 Respiratory Effort Sensor
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - eog
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Recruited via New York City Craigslist and CCNY student mailing lists; 8 participants
+    excluded prior to analysis for incomplete sessions or poor data quality
+  preprocessing_notes: Recorded at 2,048 Hz on BioSemi ActiveTwo, polarity-corrected by peak detection,
+    aligned to common flash/beep StimTracker triggers, and resampled to 128 Hz
+  source_locator: Madsen et al. (2026) Scientific Data, Methods (Procedure, Signal acquisition, Recording
+    and preprocessing of respiration)
+  evidence_tier: primary_fulltext
+  details:
+    experiments_with_respiration:
+    - 4
+    - 5
+    bids_version: 1.10.0
+    institution: City College of New York (CUNY)
+    ethics: CUNY University Integrated IRB (2017-1175-CCNY)
+    viewing_distance_cm: 60
+  evidence:
+  - scope: study
+    field: posture
+    value: Participants were seated comfortably in a sound-attenuated booth viewing a 27-inch monitor
+      at ~60 cm
+    source_locator: Madsen et al. 2026, Methods (Procedure)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC13284221/
+  - scope: study
+    field: hardware_model
+    value: BioSemi ActiveTwo system with SleepSense 1387 Respiratory Effort Sensors
+    source_locator: Madsen et al. 2026, Methods (Recording and preprocessing of respiration)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC13284221/
+  - scope: study
+    field: sensor_placement
+    value: Belt worn around the chest to measure tension
+    source_locator: Madsen et al. 2026 & BIDS recording-respiration_physio.json
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC13284221/
+  - scope: study
+    field: preprocessing_notes
+    value: Acquired at 2,048 Hz, polarity-corrected, trigger-aligned, and resampled to 128 Hz
+    source_locator: Madsen et al. 2026, Methods (Signal acquisition)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC13284221/
+  - scope: study
+    field: reported_n
+    value: 178 participants across 5 experiments (Exp 4–5 carry respiration, 91 staged in HARP)
+    source_locator: Zenodo 24024314 & Madsen et al. 2026
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://doi.org/10.5281/zenodo.24024314
+- dataset: bidmc
+  distribution: public
+  title: BIDMC PPG and Respiration Dataset
+  citation_keys:
+  - pimentel2018bidmcdata
+  - pimentel2017respiratoryrate
+  - pollard2026physionet
+  primary_doi: 10.1109/TBME.2016.2613124
+  dataset_doi: 10.13026/C2208R
+  source_url: https://physionet.org/content/bidmc/1.0.0/
+  setting: clinical_icu
+  population: Critically ill adult intensive-care patients from the MIMIC-II matched waveform database
+  clinical_status: clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 53 eight-minute recordings from 46 unique hospitalised ICU patients
+  age_summary: 19–88 years (mean 63.9 years in HARP; patients >= 90 years top-coded upstream in MIMIC-II)
+  posture: null
+  respiratory_sensor_family:
+  - thoracic_impedance
+  sensor_placement: Thorax via bedside ICU ECG/impedance leads
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - ppg
+  - blood_pressure
+  - clinical_vitals
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Randomly selected adult ICU patient recordings extracted from MIMIC-II at Beth
+    Israel Deaconess Medical Center (Boston, USA) with concurrent PPG, ECG, and thoracic impedance signals
+  preprocessing_notes: Waveforms sampled at 125 Hz; individual breaths manually annotated by two independent
+    annotators from the impedance respiration signal
+  source_locator: PhysioNet BIDMC v1.0.0 & Pimentel et al. (2017) IEEE TBME
+  evidence_tier: primary_fulltext
+  details:
+    source_database: MIMIC-II Matched Waveform Database
+    hospital: Beth Israel Deaconess Medical Center, Boston, MA, USA
+    recording_length_s: 480
+    manual_breath_annotators: 2
+  evidence:
+  - scope: study
+    field: respiratory_sensor_family
+    value: Thoracic impedance respiratory signal with manual breath annotations from two annotators
+    source_locator: PhysioNet BIDMC v1.0.0
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/bidmc/1.0.0/
+  - scope: study
+    field: reported_n
+    value: 53 recordings extracted from MIMIC-II (46 unique patients in HARP)
+    source_locator: PhysioNet BIDMC v1.0.0 & Pimentel et al. 2017
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC6051482/
+  - scope: study
+    field: preprocessing_notes
+    value: 125 Hz bedside waveforms with dual manual breath annotations
+    source_locator: PhysioNet BIDMC v1.0.0
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/bidmc/1.0.0/
+- dataset: boas
+  distribution: public
+  title: The Bitbrain Open Access Sleep (BOAS) dataset
+  citation_keys:
+  - lopezlarraz2026boasopenneuro
+  - lopezlarraz2026boasnemar
+  primary_doi: null
+  dataset_doi: 10.18112/openneuro.ds005555.v1.1.3
+  source_url: https://openneuro.org/datasets/ds005555/versions/1.1.3
+  setting: sleep_laboratory
+  population: Healthy adult volunteers monitored overnight in a sleep laboratory
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 128 overnight dual-device sessions overall; 62 nights from 40 participants carry respiratory
+    channels and are staged in HARP (see HARP-E0004)
+  age_summary: 21–82 years (mean 42.5 years across 40 respiratory participants in HARP)
+  posture: recumbent_sleep
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  - nasal_oronasal_thermistor
+  - nasal_cannula_pressure
+  sensor_placement: Thoracic and abdominal breathing belts, nasal airflow thermistor, and nasal cannula
+    pressure (subset of 19 nights)
+  hardware_model: Micromed Brain Quick Plus Evolution PSG system (recorded alongside Bitbrain IKON Sleep
+    headband)
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ppg
+  - spo2
+  - sleep_staging
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: PSG channels sampled at 256 Hz; EDF headers document HP 0.15 Hz on respiratory,
+    EEG, EOG, and EMG channels; 30 s sleep epochs scored by consensus of three AASM scorers
+  source_locator: OpenNeuro ds005555 v1.1.3 README, dataset_description.json, channels.json, and participants.json
+  evidence_tier: bids_sidecar
+  details:
+    openneuro_id: ds005555
+    bids_version: 1.8.0
+    institution: Bitbrain Technologies, Zaragoza, Spain
+    ethics: Comité de Ética de la Investigación de la Comunidad Autónoma de Aragón
+    sleep_scoring: Consensus of 3 independent AASM scorers (4th tie-breaker) plus Bitbrain AI scoring
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: Brain Quick Plus Evolution PSG system by Micromed recorded simultaneously with Bitbrain IKON
+      Sleep headband
+    source_locator: ds005555 README & task-Sleep_acq-headband_eeg.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005555/README
+  - scope: study
+    field: respiratory_sensor_family
+    value: Thoracic and abdominal breathing belts, nasal thermistor, and nasal cannula pressure (19 nights)
+    source_locator: ds005555 channels.json & EDF headers
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  - scope: study
+    field: reported_n
+    value: 128 total nights; 62 respiratory nights from 40 participants in HARP (HARP-E0004)
+    source_locator: ds005555 README & HARP-E0004
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005555/README
+  - scope: study
+    field: preprocessing_notes
+    value: 256 Hz PSG with HP 0.15 Hz filter on respiratory channels and 3-scorer AASM consensus staging
+    source_locator: ds005555 README & EDF headers
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005555/README
+- dataset: canterbury
+  distribution: public
+  title: Simulated Obstructive Disease Respiratory Pressure and Flow
+  citation_keys:
+  - clifton2023obstructivedata
+  - pollard2026physionet
+  primary_doi: null
+  dataset_doi: 10.13026/xczc-3662
+  source_url: https://physionet.org/content/simulated-obstructive-disease/1.0.0/
+  setting: laboratory
+  population: Healthy adults at the University of Canterbury
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 20 healthy adults (240 recordings across 12 PEEP × dead-space conditions)
+  age_summary: null
+  posture: null
+  respiratory_sensor_family:
+  - pneumotachograph_venturi
+  sensor_placement: Mouthpiece via y-split Venturi with modular expiratory obstruction device at exhalatory
+    outlet
+  hardware_model: Y-split Venturi flow/pressure meter, CPAP ventilator, and modular simulated expiratory-collapse
+    obstruction device
+  airflow_calibrated: true
+  co_modalities:
+  - airway_pressure
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Healthy adult volunteers tested under University of Canterbury Human Research Ethics
+    Committee approval
+  preprocessing_notes: 100 Hz calibrated volumetric airflow (L/s, inspiration positive), gauge airway
+    pressure (cmH2O), and integrated tidal volume (L) across 45 s trials with recovery rest between trials
+  source_locator: PhysioNet Simulated Obstructive Disease Respiratory Pressure and Flow v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    institution: University of Canterbury, New Zealand
+    peep_levels_cmh2o:
+    - 0
+    - 4
+    - 8
+    simulated_dead_space_ml:
+    - 0
+    - 200
+    - 250
+    - 300
+    trial_duration_s: 45
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 20 healthy adults completing 12 PEEP × obstruction conditions (240 recordings)
+    source_locator: PhysioNet Abstract
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/simulated-obstructive-disease/1.0.0/
+  - scope: study
+    field: hardware_model
+    value: Y-split Venturi flow/pressure sensor with modular COPD expiratory-obstruction device and CPAP
+    source_locator: PhysioNet Abstract
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/simulated-obstructive-disease/1.0.0/
+  - scope: study
+    field: airflow_calibrated
+    value: Calibrated volumetric flow in L/s (inspiration positive) and tidal volume in L at 100 Hz
+    source_locator: PhysioNet Abstract & HARP channels
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/simulated-obstructive-disease/1.0.0/
+- dataset: capslpdb
+  distribution: public
+  title: CAP Sleep Database
+  citation_keys:
+  - terzano2001capslpdbdata
+  - terzano2001capatlas
+  - pollard2026physionet
+  primary_doi: 10.1016/S1389-9457(01)00149-6
+  dataset_doi: 10.13026/C2VC79
+  source_url: https://physionet.org/content/capslpdb/1.0.0/
+  setting: sleep_laboratory
+  population: Clinical sleep-centre patients across seven sleep pathology groups plus healthy sleepers
+  clinical_status: mixed_healthy_and_clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 108 overnight PSG recordings overall; 34 adult recordings include respiratory waveforms
+    and are staged in HARP (see HARP-E0005)
+  age_summary: 25–82 years (mean 59.9 years across 34 staged adult recordings in HARP)
+  posture: recumbent_sleep
+  respiratory_sensor_family:
+  - nasal_cannula_pressure
+  - nasal_oronasal_thermistor
+  - respiratory_belt_piezo
+  - respiratory_belt_unspecified
+  sensor_placement: Thorax, abdomen, and nasal airflow (montage varies across recordings; EDF transducer
+    headers document piezo abdominal belt and nasal pressure/flow cannula)
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - ppg
+  - spo2
+  - sleep_staging
+  - tracheal_sound
+  - body_position
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Contributed by the Sleep Disorders Center of Ospedale Maggiore of Parma, Italy
+    across healthy controls and sleep pathologies (insomnia, narcolepsy, NFLE, PLM, RBD, SDB, bruxism);
+    HARP excludes recordings without respiratory channels and minors (< 18)
+  preprocessing_notes: EDF headers document heterogeneous per-channel sampling rates (8–64 Hz respiratory,
+    100–512 Hz EEG) and hardware filters (for example LP 3.0 Hz / HP 0.05 Hz / 50 Hz notch on abdominal
+    effort); CAP and sleep stages scored per Terzano et al. (2001)
+  source_locator: PhysioNet CAP Sleep Database v1.0.0 & EDF channel headers
+  evidence_tier: source_documentation
+  details:
+    institution: Sleep Disorders Center, Ospedale Maggiore of Parma, Italy
+    clinical_groups:
+    - healthy
+    - insomnia
+    - narcolepsy
+    - nfle
+    - plm
+    - rbd
+    - sdb
+    - bruxism
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 108 overnight PSG recordings overall; 34 adult recordings carry respiratory waveforms (HARP-E0005)
+    source_locator: PhysioNet CAP Sleep Database & HARP-E0005
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/capslpdb/1.0.0/
+  - scope: study
+    field: respiratory_sensor_family
+    value: Airflow (nasal cannula pressure/flow) and thoracic/abdominal respiratory effort (including
+      piezo belt)
+    source_locator: PhysioNet description & EDF transducer headers
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/capslpdb/1.0.0/
+  - scope: study
+    field: posture
+    value: Overnight sleep polysomnography with body-position channel on subset
+    source_locator: PhysioNet description & EDF headers
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/capslpdb/1.0.0/
+- dataset: challenge
+  distribution: public
+  title: 'You Snooze You Win: The PhysioNet/Computing in Cardiology Challenge 2018'
+  citation_keys:
+  - ghassemi2022challengedata
+  - ghassemi2018snooze
+  - pollard2026physionet
+  primary_doi: 10.22489/CinC.2018.049
+  dataset_doi: 10.13026/6phb-r450
+  source_url: https://physionet.org/content/challenge-2018/1.0.0/
+  setting: sleep_laboratory
+  population: Clinical patients undergoing diagnostic polysomnography for suspected sleep disorders at
+    Massachusetts General Hospital
+  clinical_status: clinical
+  coverage_scope: filtered_subset
+  selection_rule: 31-night training subset carrying direct respiratory waveforms from the 994 labelled training recordings in PhysioNet/CinC Challenge 2018 (1,983 recordings overall).
+  reported_n: 1,983 PSG recordings overall (994 labelled training, 989 test); HARP stages a 31-night training
+    subset
+  age_summary: null
+  posture: recumbent_sleep
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  - nasal_oronasal_thermistor
+  sensor_placement: Thorax, abdomen, and nasal/oronasal airflow
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - spo2
+  - sleep_staging
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: All physiological signals uniformly sampled at 200 Hz with expert-scored AASM sleep
+    stages, non-apnoea arousals, and respiratory events
+  source_locator: PhysioNet Challenge 2018 v1.0.0 & Ghassemi et al. (2018) CinC (PMC8596964)
+  evidence_tier: source_documentation
+  details:
+    institution: Massachusetts General Hospital Computational Clinical Neurophysiology Laboratory / Clinical
+      Data Animation Laboratory
+    sampling_rate_hz: 200
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 1,983 total PSG recordings (994 public training); 31 training nights staged in HARP
+    source_locator: Ghassemi et al. 2018 Abstract (PMC8596964) & HARP catalogue
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/challenge-2018/1.0.0/
+  - scope: study
+    field: respiratory_sensor_family
+    value: Thoracic effort (Chest), abdominal effort (ABD), and Airflow sampled at 200 Hz
+    source_locator: PhysioNet Challenge 2018 & HARP channels
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/challenge-2018/1.0.0/
+  - scope: study
+    field: posture
+    value: Overnight sleep polysomnography
+    source_locator: PhysioNet Challenge 2018
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/challenge-2018/1.0.0/
+- dataset: cpap
+  distribution: public
+  title: Pressure, flow, and dynamic thoraco-abdominal circumferences data for adults breathing under
+    CPAP therapy
+  citation_keys:
+  - guy2023cpapdata
+  - pollard2026physionet
+  primary_doi: null
+  dataset_doi: 10.13026/25q9-y416
+  source_url: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  setting: laboratory
+  population: Healthy adults at the University of Canterbury
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 30 healthy adults (269 recordings across 3 PEEP levels × 3 breath types)
+  age_summary: 19–37 years (mean 23.1 years across 30 participants in HARP)
+  posture: null
+  respiratory_sensor_family:
+  - pneumotachograph_venturi
+  - respiratory_belt_rotary_encoder
+  sensor_placement: Airway circuit (bi-directional Venturi) plus inelastic chest and abdominal circumference
+    bands
+  hardware_model: Bi-directional Venturi flow/pressure meter, CPAP ventilator, and inelastic tape measures
+    coupled to rotary encoders
+  airflow_calibrated: true
+  co_modalities:
+  - airway_pressure
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Healthy adults tested under University of Canterbury HREC approval; demographic
+    questionnaire records age, sex, height, weight, smoking/vaping, and asthma history
+  preprocessing_notes: Bi-directional Venturi signals combined in post-collection processing at 100 Hz;
+    calibrated flow (L/s, inspiration positive), tidal volume (L), airway pressure (cmH2O), and chest/abdominal
+    circumference (mm)
+  source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    institution: University of Canterbury, New Zealand
+    peep_levels_cmh2o:
+    - 0
+    - 4
+    - 8
+    breath_types:
+    - norm
+    - deep
+    - pant
+    trial_durations_s:
+      norm: 65
+      deep: 65
+      pant: 35
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 30 healthy adults completing ZEEP, 4, and 8 cmH2O across normal, deep, and panting breathing
+      (269 staged trials)
+    source_locator: PhysioNet Abstract
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  - scope: study
+    field: hardware_model
+    value: Bi-directional Venturi flow/pressure meter plus inelastic band tape measures attached to rotary
+      encoders under CPAP
+    source_locator: PhysioNet Abstract
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  - scope: study
+    field: airflow_calibrated
+    value: Calibrated volumetric flow in L/s (publisher positive inspiration) and tidal volume in L at
+      100 Hz
+    source_locator: PhysioNet Abstract & HARP channels
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+- dataset: ds000030
+  distribution: public
+  title: UCLA Consortium for Neuropsychiatric Phenomics LA5c Study
+  citation_keys:
+  - bilder2020ucla
+  - poldrack2016phenome
+  primary_doi: 10.1038/sdata.2016.110
+  dataset_doi: 10.18112/openneuro.ds000030.v1.0.0
+  source_url: https://doi.org/10.18112/openneuro.ds000030.v1.0.0
+  setting: mri_scanner
+  population: Healthy adult controls and adults diagnosed with schizophrenia, bipolar disorder, or ADHD
+  clinical_status: mixed_healthy_and_clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 272 scanned participants overall; 264 adults with resting-state and/or breath-hold physiology
+    staged in HARP (519 runs)
+  age_summary: 21–50 years (mean 33.3 years across 264 participants in HARP)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  sensor_placement: null
+  hardware_model: BIOPAC MP150 with Respiration and Pulse Oximeter modules (AcqKnowledge software)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - ppg
+  - spo2
+  - gsr
+  - behavioural_tasks
+  mri_scanner: Siemens 3T TrioTim (syngo MR B15 / B17, HeadMatrix receive coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 2.0 s (rest and breath-hold task)
+  inclusion_exclusion: Adults aged 21–50 years, English or Spanish primary language, >= 8 years formal
+    education, no significant medical illness, visual acuity >= 20/60, negative drug urinalysis; healthy
+    controls excluded for lifetime psychosis, bipolar disorder, or substance dependence, or current MDD,
+    anxiety disorder, or ADHD
+  preprocessing_notes: Physiological traces sampled at 1,000 Hz (38 runs at 2,000 Hz) and converted from
+    BIOPAC AcqKnowledge via Bioread; HARP corrects the raw BIDS breath-hold event clock offset (HARP-E0001)
+  source_locator: Poldrack et al. (2016) Scientific Data, Methods (Participants, Imaging acquisition,
+    Breath holding task, Physiological recording) & OpenNeuro ds000030 BIDS sidecars
+  evidence_tier: primary_fulltext
+  details:
+    openneuro_id: ds000030
+    scanners_sites:
+    - Ahmanson-Lovelace Brain Mapping Center (syngo MR B15)
+    - Staglin Center for Cognitive Neuroscience (syngo MR B17)
+    patient_position_dicom: HFS
+    phenotype_instruments_count: 52
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: BIOPAC MP150 with Pulse Oximeter and Respiration modules recorded with AcqKnowledge at 1,000
+      Hz
+    source_locator: Poldrack et al. 2016, Methods (Physiological recording)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5139672/
+  - scope: study
+    field: mri_scanner
+    value: Two 3T Siemens TrioTim scanners (syngo MR B15 / B17), TR = 2.0 s, TE = 30 ms, PatientPosition
+      HFS
+    source_locator: Poldrack et al. 2016 & ds000030 sub-*_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds000030/sub-10171/func/sub-10171_task-bht_bold.json
+  - scope: study
+    field: inclusion_exclusion
+    value: Ages 21–50, >= 8 years education, negative drug urinalysis, and structured psychiatric screening
+    source_locator: Poldrack et al. 2016, Methods (Participants)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5139672/
+  - scope: study
+    field: posture
+    value: Supine head-first MRI scanning (PatientPosition HFS)
+    source_locator: ds000030 sub-*_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds000030/sub-10159/func/sub-10159_task-rest_bold.json
+- dataset: ds000113
+  distribution: public
+  title: StudyForrest (Forrest Gump multimodal fMRI dataset)
+  citation_keys:
+  - hanke2018forrestdata
+  - hanke2014forrest
+  primary_doi: 10.1038/sdata.2014.3
+  dataset_doi: 10.18112/openneuro.ds000113.v1.3.0
+  source_url: https://openneuro.org/datasets/ds000113
+  setting: mri_scanner
+  population: Healthy right-handed native German-speaking adults
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 20 in 7T audio-movie cohort; 15 in 3T audiovisual movie and visual localiser extension (14–15
+    participants with respiratory recordings across 238 runs in HARP)
+  age_summary: 21–38 years (mean 26.6 years in audio-movie cohort; 5-year age bands reported in BIDS participants.tsv)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: Siemens respiratory belt with Honeywell 40PC001B1A pressure sensor and Nonin 8600 FO
+    pulse oximeter (500 Hz in 3T BIDS cardresp recordings)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - ppg
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: Philips 3T Achieva dStream (3T audiovisual movie, localiser, and retinotopy sessions staged
+    with BIDS cardresp physio; 7T Siemens Magnetom used for separate audio-movie sessions)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 2.0 s across all seven 3T tasks with staged BIDS cardresp physiology
+  inclusion_exclusion: Right-handed native German-speaking adult volunteers recruited via bulletin posting;
+    no participant excluded in the 3T audiovisual extension
+  preprocessing_notes: BIDS recording-cardresp_physio streams sampled at 500 Hz with volume trigger, cardiac
+    pulse oximeter, and respiratory belt columns; original 7T setup digitised at 200 Hz via NI USB-6008
+  source_locator: Hanke et al. (2014) Scientific Data (PMC4322572), Hanke et al. (2016) Scientific Data
+    (PMC5079121), & OpenNeuro ds000113 BIDS sidecars
+  evidence_tier: primary_fulltext
+  details:
+    openneuro_id: ds000113
+    bids_version: 1.1.0
+    companion_av_doi: 10.1038/sdata.2016.92
+    staged_physio_field_strength_t: 3.0
+    audio_cohort_field_strength_t: 7.0
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: Siemens respiratory belt connected to Honeywell 40PC001B1A pressure sensor and Nonin 8600 FO
+      pulse oximeter
+    source_locator: Hanke et al. 2014, Methods (Physiological recordings) & Hanke et al. 2016
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC4322572/
+  - scope: study
+    field: mri_scanner
+    value: Philips Medical Systems 3.0 T Achieva dStream, TR = 2.0 s, TE = 30 ms, SENSE factor 2 for all
+      seven staged tasks
+    source_locator: ds000113 task-*_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds000113/task-movie_bold.json
+  - scope: study
+    field: reported_n
+    value: 20 audio-movie participants (age 21–38, mean 26.6); 15 in 3T audiovisual/localiser cohort
+    source_locator: 'Hanke et al. 2014 & Hanke et al. 2016 (Methods: Participants)'
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5079121/
+  - scope: study
+    field: preprocessing_notes
+    value: 500 Hz cardresp physio with trigger, cardiac, and respiratory columns
+    source_locator: ds000113 recording-cardresp_physio.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds000113/recording-cardresp_physio.json
+- dataset: ds002785
+  distribution: public
+  title: AOMIC-PIOP1 (Amsterdam Open MRI Collection)
+  citation_keys:
+  - snoek2020piop1
+  - snoek2021aomic
+  primary_doi: 10.1038/s41597-021-00870-6
+  dataset_doi: 10.18112/openneuro.ds002785.v2.0.0
+  source_url: https://doi.org/10.18112/openneuro.ds002785.v2.0.0
+  setting: mri_scanner
+  population: Healthy young adult university students (Amsterdam, Netherlands)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 216 participants in BIDS release; 203 adult participants with respiratory recordings staged
+    in HARP (1,153 runs; documented minors < 18 excluded)
+  age_summary: 18.3–26.3 years (mean 22.2 years across 203 HARP participants)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: Philips 3T Achieva scanner integrated respiratory bellows belt and peripheral pulse
+    unit (496 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_scanner: Philips 3T Achieva (32-channel head coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 0.75 s (restingstate, faces MB3); 2.0 s (anticipation, emomatching, gstroop, workingmemory)
+  inclusion_exclusion: University students screened against standard MRI safety contraindications; HARP
+    excludes documented minors (< 18 years) while retaining missing-age university participants (HARP-E0003)
+  preprocessing_notes: Respiratory and cardiac traces sampled at 496 Hz with negative StartTime pre-scan
+    lead-in; paired fMRIPrep head-motion traces staged at 1/TR Hz (0.5 Hz and 1.333 Hz)
+  source_locator: Snoek et al. (2021) Scientific Data (PMC7979787) & OpenNeuro ds002785 BIDS sidecars
+  evidence_tier: primary_fulltext
+  details:
+    openneuro_id: ds002785
+    bids_version: 1.2.0
+    institution: University of Amsterdam, Netherlands
+    fmriprep_motion_paired: true
+  evidence:
+  - scope: study
+    field: mri_scanner
+    value: Philips 3T Achieva scanner (Best, Netherlands), TE = 27.62 ms, TR = 0.75 s (MB3) or 2.0 s (seq)
+    source_locator: Snoek et al. 2021, Methods (Scanner details) & ds002785 sub-*_bold.json
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979787/
+  - scope: study
+    field: hardware_model
+    value: Scanner-integrated Philips respiratory belt and cardiac PPU sampled at 496 Hz
+    source_locator: ds002785 sub-*_physio.json & Snoek et al. 2021
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds002785/dataset_description.json
+  - scope: study
+    field: inclusion_exclusion
+    value: Healthy university students passing MRI contraindication screening; minors < 18 excluded in
+      HARP
+    source_locator: Snoek et al. 2021 & HARP-E0003
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979787/
+  - scope: study
+    field: posture
+    value: Supine MRI scanning
+    source_locator: Snoek et al. 2021, Methods
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979787/
+- dataset: ds002790
+  distribution: public
+  title: AOMIC-PIOP2 (Amsterdam Open MRI Collection)
+  citation_keys:
+  - snoek2020piop2
+  - snoek2021aomic
+  primary_doi: 10.1038/s41597-021-00870-6
+  dataset_doi: 10.18112/openneuro.ds002790.v2.0.0
+  source_url: https://doi.org/10.18112/openneuro.ds002790.v2.0.0
+  setting: mri_scanner
+  population: Healthy young adult university students (Amsterdam, Netherlands)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 226 participants in BIDS release; 221 adult participants with respiratory recordings staged
+    in HARP (860 runs; documented minors < 18 excluded)
+  age_summary: 18.3–25.8 years (mean 22.0 years across 221 HARP participants)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: Philips 3T Achieva dStream scanner integrated respiratory bellows belt and peripheral
+    pulse unit (496 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_scanner: Philips 3T Achieva dStream (32-channel head coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 2.0 s across all four tasks (restingstate, emomatching, stopsignal, workingmemory)
+  inclusion_exclusion: University students screened against standard MRI safety contraindications; HARP
+    excludes documented minors (< 18 years) while retaining missing-age university participants (HARP-E0003)
+  preprocessing_notes: Respiratory and cardiac traces sampled at 496 Hz with negative StartTime pre-scan
+    lead-in; paired fMRIPrep head-motion traces staged at 0.5 Hz (1/TR)
+  source_locator: Snoek et al. (2021) Scientific Data (PMC7979787) & OpenNeuro ds002790 BIDS sidecars
+  evidence_tier: primary_fulltext
+  details:
+    openneuro_id: ds002790
+    bids_version: 1.0.2
+    institution: University of Amsterdam, Netherlands
+    fmriprep_motion_paired: true
+  evidence:
+  - scope: study
+    field: mri_scanner
+    value: Philips 3T Achieva dStream scanner, TR = 2.0 s, TE = 27.63 ms, FA = 76.1 deg across all four
+      functional tasks
+    source_locator: Snoek et al. 2021, Methods (Scanner details) & ds002790 sub-*_bold.json
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979787/
+  - scope: study
+    field: hardware_model
+    value: Scanner-integrated Philips respiratory belt and cardiac PPU sampled at 496 Hz
+    source_locator: ds002790 sub-*_physio.json & Snoek et al. 2021
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds002790/dataset_description.json
+  - scope: study
+    field: inclusion_exclusion
+    value: Healthy university students passing MRI contraindication screening; minors < 18 excluded in
+      HARP
+    source_locator: Snoek et al. 2021 & HARP-E0003
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979787/
+  - scope: study
+    field: posture
+    value: Supine MRI scanning
+    source_locator: Snoek et al. 2021, Methods
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979787/
+- dataset: ds003872
+  distribution: public
+  title: The Reading Brain Project L2 Adults
+  citation_keys:
+  - li2021readingbrainl2
+  - li2019readingcomprehension
+  - follmer2018stem
+  primary_doi: 10.1016/j.jneuroling.2018.03.005
+  dataset_doi: 10.18112/openneuro.ds003872.v1.0.0
+  source_url: https://openneuro.org/datasets/ds003872/versions/1.0.0
+  setting: mri_scanner
+  population: Healthy bilingual (L2 English) adult readers
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 56 scanned participants in OpenNeuro deposit; only 1 participant includes an uploaded resting-state
+    physiology file (staged in HARP)
+  age_summary: Mean 25.14 ± 4.74 years across the full 56-person L2 cohort (PMC12246224); individual age
+    not supplied in the single staged physio run
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: Siemens 3T Prisma scanner physiological monitoring (50 Hz pulse and respiration)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - ppg
+  mri_scanner: Siemens 3T Prisma (64-channel HeadNeck coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 2.0 s (resting-state fMRI with staged physiology); 0.4 s MB6 (reading task, no physiology
+    uploaded)
+  inclusion_exclusion: Healthy Chinese-speaking L2 learners of English completing MRI and behavioural
+    sessions 2–3 days apart
+  preprocessing_notes: 50 Hz scanner respiration, pulse, and trigger signals during resting-state scan
+    only
+  source_locator: OpenNeuro ds003872 v1.0.0 README & task-rest_bold.json; companion analysis PMC12246224
+  evidence_tier: bids_sidecar
+  details:
+    openneuro_id: ds003872
+    prior_accession: ds002317
+    physio_coverage_note: Only 1 of 56 participants has an uploaded *_physio file on OpenNeuro
+  evidence:
+  - scope: study
+    field: mri_scanner
+    value: Siemens 3T Prisma, 64-channel HeadNeck coil, TR = 2.0 s, TE = 30 ms, FA = 90 deg, PatientPosition
+      HFS
+    source_locator: ds003872 task-rest_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds003872/task-rest_bold.json
+  - scope: study
+    field: reported_n
+    value: 56 L2 adult participants in Reading Brain Project L2 deposit; 1 resting-state physiology run
+      uploaded
+    source_locator: ds003872 README & HARP catalogue
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds003872/README
+  - scope: study
+    field: posture
+    value: Supine head-first MRI scanning (PatientPosition HFS)
+    source_locator: ds003872 task-rest_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds003872/task-rest_bold.json
+- dataset: ds003974
+  distribution: public
+  title: The Reading Brain Project L1 Adults
+  citation_keys:
+  - li2022readingbrainl1
+  - li2019readingcomprehension
+  - follmer2018stem
+  primary_doi: 10.1016/j.jneuroling.2018.03.005
+  dataset_doi: 10.18112/openneuro.ds003974.v3.0.0
+  source_url: https://openneuro.org/datasets/ds003974/versions/3.0.0
+  setting: mri_scanner
+  population: Healthy native English-speaking (L1) adult readers
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 52 recruited L1 adults; 50 participants have resting-state physiology recordings staged
+    in HARP (see HARP-E0013)
+  age_summary: 18–40 years (mean 23.0 years across 50 HARP participants; 22.85 ± 4.66 years across all
+    52 recruited)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: Siemens 3T Prisma scanner physiological monitoring (50 Hz pulse and respiration)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  mri_scanner: Siemens 3T Prisma (64-channel HeadNeck coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 2.0 s (resting-state fMRI with staged physiology); 0.4 s MB6 (reading task, no physiology
+    uploaded)
+  inclusion_exclusion: Native English-speaking adult readers completing MRI and behavioural testing sessions
+    2–3 days apart
+  preprocessing_notes: 50 Hz scanner respiration, pulse, and trigger traces during resting-state scan
+    only (HARP-E0013); paired 0.5 Hz MRI motion traces available for 4 runs
+  source_locator: OpenNeuro ds003974 v3.0.0 README & task-rest_bold.json; companion analysis PMC12246224
+  evidence_tier: bids_sidecar
+  details:
+    openneuro_id: ds003974
+    reading_task_physio_absent: true
+    erratum_ref: HARP-E0013
+  evidence:
+  - scope: study
+    field: mri_scanner
+    value: Siemens 3T Prisma, 64-channel HeadNeck coil, TR = 2.0 s, TE = 30 ms, FA = 90 deg, PatientPosition
+      HFS
+    source_locator: ds003974 task-rest_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds003974/task-rest_bold.json
+  - scope: study
+    field: reported_n
+    value: 52 L1 adults in Reading Brain Project deposit; 50 resting-state physiology recordings staged
+      (HARP-E0013)
+    source_locator: ds003974 README & HARP-E0013
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds003974/README
+  - scope: study
+    field: posture
+    value: Supine head-first MRI scanning (PatientPosition HFS)
+    source_locator: ds003974 task-rest_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds003974/task-rest_bold.json
+- dataset: ds005418
+  distribution: public
+  title: 'Cerebrovascular Reactivity: CO2 inhalation and resting state comparisons'
+  citation_keys:
+  - rovai2024cvrdata
+  primary_doi: 10.1038/s41598-024-57572-3
+  dataset_doi: 10.18112/openneuro.ds005418.v3.2.0
+  source_url: https://doi.org/10.18112/openneuro.ds005418.v3.2.0
+  setting: mri_scanner
+  population: Healthy adults with no prior history of neurological or psychiatric disorder (ULB Erasme,
+    Brussels)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 35 healthy adult participants (35 CO2-inhalation runs with physiology staged in HARP)
+  age_summary: 23–67 years (mean 35.2 years across 35 participants in HARP)
+  posture: supine
+  respiratory_sensor_family:
+  - sidestream_capnography
+  - uncalibrated_airflow
+  sensor_placement: Breathing mask and gas-delivery circuit
+  hardware_model: Capnograph and airflow sensor recorded at 100 Hz during GE 3T SIGNA PET/MR acquisition
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - capnography
+  mri_scanner: GE 3T SIGNA PET/MR
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 3.0 s (task-gas hypercapnia fMRI)
+  inclusion_exclusion: Thirty-five healthy adults with no prior history of neurological or psychiatric
+    disorder
+  preprocessing_notes: 100 Hz CO2 (%) and uncalibrated rawflow (corrected from m3/s to L/min in HARP;
+    inspiration negative inferred from flow–CO2 cross-correlation); HARP adds empirical co2_mask_arrival
+    events capturing ~15.8 s median gas transit lag (HARP-E0002); paired fMRIPrep motion at 0.333 Hz
+  source_locator: OpenNeuro ds005418 v3.2.0 README & sub-*_task-gas_{bold,physio}.json; Rovai et al. (2024)
+    Scientific Reports (PMC10973431)
+  evidence_tier: bids_sidecar
+  details:
+    openneuro_id: ds005418
+    bids_version: 1.2.0
+    institution: ULB Erasme, Brussels, Belgium
+    erratum_ref: HARP-E0002
+    fmriprep_motion_paired: true
+  evidence:
+  - scope: study
+    field: mri_scanner
+    value: GE 3T SIGNA PET/MR, TR = 3.0 s, TE = 34 ms, FA = 90 deg, PatientPosition HFS
+    source_locator: ds005418 sub-001_task-gas_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005418/sub-001/func/sub-001_task-gas_bold.json
+  - scope: study
+    field: reported_n
+    value: 35 healthy adult subjects with no prior history of neurological or psychiatric disorder
+    source_locator: ds005418 README
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005418/README
+  - scope: study
+    field: respiratory_sensor_family
+    value: 100 Hz CO2 (%) capnograph and uncalibrated rawflow (corrected to L/min; HARP-E0002)
+    source_locator: ds005418 sub-001_task-gas_physio.json & HARP-E0002
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005418/sub-001/func/sub-001_task-gas_physio.json
+  - scope: study
+    field: posture
+    value: Supine head-first MRI scanning (PatientPosition HFS)
+    source_locator: ds005418 sub-001_task-gas_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds005418/sub-001/func/sub-001_task-gas_bold.json
+- dataset: grip
+  distribution: public
+  title: Denoising task-correlated head motion from motor-task fMRI data with multi-echo ICA
+  citation_keys:
+  - reddy2023gripdata
+  - reddy2024denoising
+  primary_doi: 10.1162/imag_a_00057
+  dataset_doi: 10.18112/openneuro.ds004662.v1.1.0
+  source_url: https://doi.org/10.18112/openneuro.ds004662.v1.1.0
+  setting: mri_scanner
+  population: Healthy right-handed adults with no history of neurological or vascular disorders
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 8 healthy right-handed adults (4 M, 4 F; 2 runs per participant = 16 runs in HARP)
+  age_summary: 26 ± 2 years (reported in Reddy et al. 2024)
+  posture: supine
+  respiratory_sensor_family:
+  - nasal_cannula_capnography
+  sensor_placement: Nasal cannula
+  hardware_model: ADInstruments PowerLab with nasal cannula gas analyser (20 Hz) and Interface Inc. dual-hand
+    load cells
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - capnography
+  - grip_force
+  mri_scanner: Siemens 3T Prisma_fit (64-channel head coil, CMRR 5-echo MB4 EPI)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 2.0 s (5-echo MB4 handgrasp fMRI, 210 volumes)
+  inclusion_exclusion: Right-handed healthy adults with no history of neurological or vascular disorders;
+    approved by Northwestern University IRB
+  preprocessing_notes: 20 Hz CO2 (mmHg), bilateral grip force (lbf), and scanner trigger recorded via
+    PowerLab
+  source_locator: Reddy et al. (2024) Imaging Neuroscience, Section 2.1 (PMC11426116) & OpenNeuro ds004662
+    BIDS sidecars
+  evidence_tier: primary_fulltext
+  details:
+    openneuro_id: ds004662
+    bids_version: 1.9.0-dev
+    institution: Northwestern University, Chicago, IL, USA
+    multi_echo_tes_ms:
+    - 10.8
+    - 28.03
+    - 45.26
+    - 62.49
+    - 79.72
+    multiband_factor: 4
+    grappa_factor: 2
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: CO2 measured via nasal cannula and gas analyser at 20 Hz on PowerLab (ADInstruments) with Interface
+      Inc. load cells
+    source_locator: Reddy et al. 2024, Section 2.1
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11426116/
+  - scope: study
+    field: mri_scanner
+    value: Siemens 3T Prisma_fit, 64-channel head coil, TR = 2.0 s, 5-echo MB4 EPI, PatientPosition HFS
+    source_locator: Reddy et al. 2024 & ds004662 sub-01_task-handgrasp_run-1_echo-1_bold.json
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11426116/
+  - scope: study
+    field: reported_n
+    value: 8 right-handed healthy participants (4 M, 26 ± 2 years), 2 runs each
+    source_locator: Reddy et al. 2024, Section 2.1
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11426116/
+  - scope: study
+    field: sensor_placement
+    value: Nasal cannula measuring continuous CO2 in mmHg
+    source_locator: ds004662 sub-01_task-handgrasp_run-1_physio.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://s3.amazonaws.com/openneuro.org/ds004662/sub-01/func/sub-01_task-handgrasp_run-1_physio.json
+- dataset: peep
+  distribution: public
+  title: Respiratory dataset from PEEP study with expiratory occlusion
+  citation_keys:
+  - guy2023peepdata
+  - pollard2026physionet
+  primary_doi: null
+  dataset_doi: 10.13026/d767-e709
+  source_url: https://physionet.org/content/respiratory-dataset/1.0.0/
+  setting: laboratory
+  population: Healthy adults at the University of Canterbury
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 80 adult participants (80 continuous step-PEEP recordings staged in HARP)
+  age_summary: 21–58 years (mean 24.0 years across 80 participants in HARP)
+  posture: null
+  respiratory_sensor_family:
+  - pneumotachograph_venturi
+  - respiratory_belt_rotary_encoder
+  sensor_placement: Full-face mask with filter (Venturi flow meter, CPAP circuit, expiratory shutter occluder),
+    thoracic and abdominal rotary-encoder tape bands, and chest EIT belt
+  hardware_model: Venturi-based flow meter, CPAP ventilator, camera-shutter expiratory occluder, rotary-encoder
+    inelastic tape bands, and electrical impedance tomography (EIT)
+  airflow_calibrated: true
+  co_modalities:
+  - airway_pressure
+  - eit
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: 80 adult volunteers under University of Canterbury HREC 2023/04/LR-PS; self-reported
+    questionnaire records sex, age, height, weight, chest width/depth, asthma, smoking, and vaping history
+  preprocessing_notes: 100 Hz calibrated flow (L/s, inspiration positive), gauge pressure (cmH2O), tidal
+    volume (L), and chest/abdominal displacement (mm) plus 50 Hz global EIT aeration
+  source_locator: PhysioNet Respiratory dataset from PEEP study with expiratory occlusion v1.0.0, Abstract
+  evidence_tier: source_documentation
+  details:
+    institution: University of Canterbury, New Zealand
+    ethics: University of Canterbury HREC 2023/04/LR-PS
+    peep_ramp_cmh2o: 4.0 to 12.0 in 0.5 cmH2O steps (30 s/step), bracketed by 60 s ZEEP
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 80 adults completing stepped PEEP (4–12 cmH2O) with expiratory occlusion
+    source_locator: PhysioNet Abstract
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/respiratory-dataset/1.0.0/
+  - scope: study
+    field: hardware_model
+    value: Venturi flow-meter, full-face mask CPAP circuitry, camera-shutter expiratory occluder, rotary-encoder
+      tape measures, and EIT
+    source_locator: PhysioNet Abstract
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/respiratory-dataset/1.0.0/
+  - scope: study
+    field: airflow_calibrated
+    value: Calibrated volumetric airflow in L/s (inspiration positive) and tidal volume in L at 100 Hz
+    source_locator: PhysioNet Abstract & HARP channels
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/respiratory-dataset/1.0.0/
+- dataset: perl2019
+  distribution: public
+  title: Human non-olfactory cognition phase-locked with inhalation
+  citation_keys:
+  - perl2019data
+  - perl2019inhalation
+  primary_doi: 10.1038/s41562-019-0556-z
+  dataset_doi: 10.5281/zenodo.3871482
+  source_url: https://doi.org/10.5281/zenodo.3871482
+  setting: laboratory
+  population: Healthy adults performing cognitive tasks (visuospatial, lexical, mathematical) with respiratory
+    monitoring
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 176 staged runs across Experiments 1–4 (69 linked participants in Experiments 2–4 plus unlinked
+    Experiment 1 files in Zenodo 3871482)
+  age_summary: null
+  posture: null
+  respiratory_sensor_family:
+  - nasal_cannula_pressure
+  sensor_placement: Nasal cannula (Experiments 1–3) or oral breathing route (Experiment 4)
+  hardware_model: ADInstruments PowerLab 16SP with ML141 spirometer pod and nasal cannula (100 Hz; 1,000
+    Hz in Experiment 2 EEG)
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Deposited LabChart/MATLAB multi-channel files in uncalibrated source units at 100
+    Hz (Exp 1, 3, 4) and 1,000 Hz (Exp 2); PsyScope trial logs staged in trials and supplementary tables
+  source_locator: Perl et al. (2019) Nature Human Behaviour & Zenodo 3871482
+  evidence_tier: source_documentation
+  details:
+    experiments:
+    - Exp 1 self-initiated math/shapes/words
+    - Exp 2 respiration-triggered EEG shapes/words
+    - Exp 3 nasal-triggered visuospatial
+    - Exp 4 oral-triggered visuospatial
+    zenodo_record: '3871482'
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: Nasal cannula connected to ML141 spirometer and PowerLab 16SP (ADInstruments)
+    source_locator: Perl et al. 2019 Methods & Zenodo 3871482
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.1038/s41562-019-0556-z
+  - scope: study
+    field: reported_n
+    value: 176 runs across 4 experiments in Zenodo 3871482 (69 linked participants in Exp 2–4)
+    source_locator: Zenodo 3871482 & HARP catalogue
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.3871482
+  - scope: study
+    field: airflow_calibrated
+    value: Source LabChart channels stored in uncalibrated source units (polarity unverified)
+    source_locator: HARP adapter inspection
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.3871482
+- dataset: psg_ipa
+  distribution: public
+  title: 'PSG-IPA: A PolySomnoGraphic Inter-scorer Performance Assessment database'
+  citation_keys:
+  - alvarezestevez2026psgipadata
+  - alvarezestevez2022scoring
+  - pollard2026physionet
+  primary_doi: 10.1371/journal.pone.0275530
+  dataset_doi: 10.13026/esx0-nw71
+  source_url: https://physionet.org/content/psg-ipa/1.0.0/
+  setting: sleep_laboratory
+  population: Clinical sleep-centre patients from Haaglanden Medisch Centrum (The Hague, Netherlands)
+  clinical_status: clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: '20 overnight PSG recordings (5 selected per scoring task: sleep staging, EEG arousals,
+    respiration, leg movements; all 20 staged in HARP)'
+  age_summary: Median 57.0 years [IQR 51.8–61.5], 12 male (60%) from source subject-info.txt
+  posture: recumbent_sleep
+  respiratory_sensor_family:
+  - nasal_cannula_pressure
+  - respiratory_belt_unspecified
+  sensor_placement: Nasal pressure cannula plus thoracic and abdominal effort belts
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - spo2
+  - sleep_staging
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Retrospectively selected from HMC Sleep Center clinical database via automated
+    unbiased selection across four scoring tasks; 12 certified sleep technologists performed both manual
+    and computer-assisted rescoring
+  preprocessing_notes: EDF+ headers record 256 Hz nasal pressure (HP 0.0 Hz / LP 1,000 Hz), 32 Hz thoracic
+    and abdominal effort belts (abdomen HP 0.1 Hz / LP 1.6 Hz), and 4 Hz SpO2; scored under AASM guidelines
+  source_locator: Alvarez-Estevez & Rijsman (2022) PLOS ONE (PMC9522290), PhysioNet PSG-IPA v1.0.0, &
+    EDF+ headers
+  evidence_tier: primary_fulltext
+  details:
+    institution: Haaglanden Medisch Centrum (HMC) Sleep Center, The Hague, Netherlands
+    independent_scorers: 12
+    median_tib_hours: 7.3 [IQR 7.0–8.0]
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 20 PSG recordings (5 per review task), median age 57.0 [IQR 51.8–61.5], 60% male
+    source_locator: Alvarez-Estevez & Rijsman 2022, Methods & subject-info.txt
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9522290/
+  - scope: study
+    field: respiratory_sensor_family
+    value: 256 Hz nasal pressure cannula and 32 Hz thoracic/abdominal effort belts
+    source_locator: EDF+ transducer headers & PhysioNet PSG-IPA
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/psg-ipa/1.0.0/
+  - scope: study
+    field: posture
+    value: Overnight sleep polysomnography
+    source_locator: PhysioNet PSG-IPA v1.0.0
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/psg-ipa/1.0.0/
+- dataset: schumann
+  distribution: public
+  title: One-week test-retest recordings of resting cardiorespiratory data for reliability analysis
+  citation_keys:
+  - schumann2024retestdata
+  - schumann2025retest
+  primary_doi: 10.1038/s41597-024-04303-y
+  dataset_doi: 10.6084/m9.figshare.26359453.v1
+  source_url: https://doi.org/10.6084/m9.figshare.26359453.v1
+  setting: laboratory
+  population: Healthy adult community volunteers (Jena, Germany)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 51 healthy volunteers (35 F, 16 M; 50 completed both visits one week apart = 101 runs in
+    HARP)
+  age_summary: 37.7 ± 16.1 years (range 19–73 years; BMI 22.9 ± 3.3 kg/m²)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_strain
+  sensor_placement: Chest at the level of the lower end of the sternum
+  hardware_model: BIOPAC MP150 with RESP100C strain-gauge belt and ECG100C (Ambu BlueSensor VL electrodes)
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Healthy community volunteers approved by Friedrich-Schiller-Universität Jena ethics
+    (#5423-02/18); abstained from excessive exercise, smoking, and heavy meals for 2 h before each visit
+  preprocessing_notes: Respiratory belt low-pass filtered at 10 Hz and sampled synchronously with lead-II
+    ECG at 1,000 Hz for 15 min per visit
+  source_locator: Schumann et al. (2025) Scientific Data, Methods (Participants, Procedures, ECG, Respiration;
+    PMC11698850)
+  evidence_tier: primary_fulltext
+  details:
+    institution: Friedrich-Schiller-Universität Jena, Germany
+    ethics: 'Jena Medical Faculty #5423-02/18'
+    retest_interval_days: 7
+    recording_duration_min: 15
+  evidence:
+  - scope: study
+    field: posture
+    value: The resting state recordings were made in the supine position
+    source_locator: Schumann et al. 2025, Methods (Procedures)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11698850/
+  - scope: study
+    field: sensor_placement
+    value: Strain-gauge belt secured around the chest at the level of the lower end of the sternum
+    source_locator: Schumann et al. 2025, Methods (Respiration)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11698850/
+  - scope: study
+    field: hardware_model
+    value: BIOPAC MP150 with RESP100C strain-gauge belt and ECG100C sampled at 1,000 Hz (10 Hz LP filter)
+    source_locator: Schumann et al. 2025, Methods (Respiration)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11698850/
+  - scope: study
+    field: reported_n
+    value: 51 healthy volunteers (35 F, 16 M, 37.7 ± 16.1 years, range 19–73); 1 withdrew after visit
+      1
+    source_locator: Schumann et al. 2025, Methods (Participants, Table 1)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11698850/
+- dataset: shafiq
+  distribution: public
+  title: Multimodal chest surface motion data for respiratory and cardiovascular monitoring applications
+  citation_keys:
+  - veluvolu2017chestdata
+  - shafiq2017chest
+  primary_doi: 10.1038/sdata.2017.52
+  dataset_doi: 10.6084/m9.figshare.c.3258022.v1
+  source_url: https://doi.org/10.6084/m9.figshare.c.3258022.v1
+  setting: laboratory
+  population: Healthy young adult male campus volunteers
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 11 male participants completing 72 trials (~215 min total, all 72 staged in HARP)
+  age_summary: 25.36 ± 2.93 years (BMI 22.39 ± 2.33 kg/m²)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_strain
+  - nasal_oronasal_thermistor
+  sensor_placement: Chest just above the midsternal line (SS5LB strain belt), nose (thermal airflow sensor),
+    and 16 optical markers on anterior trunk
+  hardware_model: BIOPAC MP36 with SS5LB strain-gauge belt, nasal thermistor, SS2LA lead-II ECG, and 6-camera
+    VICON IR motion capture
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - motion_capture
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: 11 healthy male campus volunteers recruited via on-campus announcement
+  preprocessing_notes: BIOPAC reference channels (strain belt, nasal thermal, ECG, hand switch) sampled
+    at 100 Hz; VICON 3D trunk motion retained in supplementary archives
+  source_locator: Shafiq & Veluvolu (2017) Scientific Data, Methods (Participants, Procedures, Reference
+    physiological signals; PMC5404625)
+  evidence_tier: primary_fulltext
+  details:
+    vicon_cameras: 6
+    trunk_markers: 16
+    conditions:
+    - normal
+    - hold
+    - irregular
+    - post exercise
+  evidence:
+  - scope: study
+    field: posture
+    value: Subject lying supine on the table surrounded by six VICON IR cameras
+    source_locator: Shafiq & Veluvolu 2017, Methods (Surface trunk motion)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5404625/
+  - scope: study
+    field: hardware_model
+    value: BIOPAC MP36 (100 Hz) with SS5LB nylon respiratory strain belt, nasal thermal sensor, and SS2LA
+      ECG
+    source_locator: Shafiq & Veluvolu 2017, Methods (Reference physiological signals)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5404625/
+  - scope: study
+    field: sensor_placement
+    value: SS5LB belt attached to chest just above the midsternal line, adjusted slightly tight at maximal
+      expiration
+    source_locator: Shafiq & Veluvolu 2017, Methods (Chest motion)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5404625/
+  - scope: study
+    field: reported_n
+    value: 11 male participants (25.36 ± 2.93 years, BMI 22.39 ± 2.33 kg/m²), 72 trials
+    source_locator: Shafiq & Veluvolu 2017, Methods (Participants)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC5404625/
+- dataset: szymanski
+  distribution: public
+  title: Parallel datasets for classification of respiratory rhythm phases
+  citation_keys:
+  - szymanski2025rhythmdata
+  - szymanski2025rhythm
+  primary_doi: 10.1038/s41597-025-04625-5
+  dataset_doi: 10.34808/ray2-4g53
+  source_url: https://doi.org/10.34808/ray2-4g53
+  setting: laboratory
+  population: Healthy adult volunteers (Gdańsk University of Technology)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 46 raw and labelled recordings across tensometer and accelerometer streams (primary participant
+    plus second and third validation subjects)
+  age_summary: null
+  posture: null
+  respiratory_sensor_family:
+  - respiratory_belt_strain
+  - accelerometer
+  sensor_placement: Mounted around the diaphragm on a rubber strap
+  hardware_model: HX711 strain-gauge amplifier + ESP32 microcontroller (10 Hz tensometer) and wearable
+    accelerometer (25 Hz / 10 Hz)
+  airflow_calibrated: false
+  co_modalities: []
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Volunteers providing informed consent under Gdańsk University of Technology Ethics
+    Commission approval RN 2/2025
+  preprocessing_notes: Deposited traces carry 4-class respiratory phase labels (0 = inhalation, 1 = retention
+    after exhale, 2 = exhalation, 3 = retention after inhale); raw unnormalised CSVs staged in HARP
+  source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
+  evidence_tier: primary_fulltext
+  details:
+    institution: Gdańsk University of Technology, Poland
+    ethics: Ethics Commission of Gdańsk University of Technology RN 2/2025
+    phase_code_map:
+      '0': inhalation
+      '1': post_exhale_retention
+      '2': exhalation
+      '3': post_inhale_retention
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: HX711 strain-gauge beam amplifier connected to ESP32 at 10 Hz plus parallel accelerometer sensor
+    source_locator: Szymański et al. 2025, Methods (Tensometer)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11865572/
+  - scope: study
+    field: sensor_placement
+    value: Attached to ESP32 with rubber strap mounted around the diaphragm
+    source_locator: Szymański et al. 2025, Methods (Tensometer)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11865572/
+  - scope: study
+    field: preprocessing_notes
+    value: 'Phase labels: 0 inhalation, 1 retention after exhale, 2 exhalation, 3 retention after inhale'
+    source_locator: Szymański et al. 2025, Data Records
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11865572/
+- dataset: ucddb
+  distribution: public
+  title: St. Vincent's University Hospital / University College Dublin Sleep Apnea Database
+  citation_keys:
+  - mcnicholas2004ucddbdata
+  - pollard2026physionet
+  primary_doi: null
+  dataset_doi: 10.13026/C26C7D
+  source_url: https://physionet.org/content/ucddb/1.0.0/
+  setting: sleep_laboratory
+  population: Adult patients referred for suspected obstructive sleep apnoea, central sleep apnoea, or
+    primary snoring
+  clinical_status: clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 25 adult patients (21 M, 4 F; all 25 overnight PSG recordings staged in HARP)
+  age_summary: 50 ± 10 years (range 28–68 years; BMI 31.6 ± 4.0 kg/m², AHI 24.1 ± 20.3)
+  posture: recumbent_sleep
+  respiratory_sensor_family:
+  - nasal_oronasal_thermistor
+  - respiratory_belt_strain
+  sensor_placement: Oronasal airflow (thermistor), ribcage and abdomen (uncalibrated strain gauges)
+  hardware_model: Jaeger-Toennies PSG system (Erich Jaeger GmbH, Germany) plus Reynolds Lifecard CF 3-channel
+    Holter ECG
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - eog
+  - emg
+  - ecg
+  - spo2
+  - sleep_staging
+  - tracheal_sound
+  - body_position
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Adults > 18 years randomly selected over 6 months (Sep 2002–Feb 2003) from St.
+    Vincent's University Hospital Sleep Disorders Clinic referrals; excluded for known cardiac disease,
+    autonomic dysfunction, or medications interfering with heart rate
+  preprocessing_notes: 8 Hz respiratory channels (thermistor flow, ribcage, abdomen, sum); Rechtschaffen
+    & Kales sleep staging and apnoea/hypopnoea annotations; unusual EDF header units and sound labels
+    retained verbatim (HARP-E0008)
+  source_locator: PhysioNet UCDDB v1.0.0 (Subjects, Signals, Annotations)
+  evidence_tier: source_documentation
+  details:
+    institution: St. Vincent's University Hospital / University College Dublin, Ireland
+    sleep_scoring_rules: Rechtschaffen & Kales
+    erratum_ref: HARP-E0008
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: Jaeger-Toennies PSG system (Erich Jaeger GmbH) plus Reynolds Lifecard CF Holter ECG
+    source_locator: PhysioNet UCDDB v1.0.0, Signals
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/ucddb/1.0.0/
+  - scope: study
+    field: respiratory_sensor_family
+    value: Oronasal thermistor airflow plus uncalibrated ribcage and abdominal strain gauges (8 Hz)
+    source_locator: PhysioNet UCDDB v1.0.0, Signals
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/ucddb/1.0.0/
+  - scope: study
+    field: reported_n
+    value: 25 adults (21 M, 4 F; age 50 ± 10, range 28–68; BMI 31.6 ± 4.0; AHI 24.1 ± 20.3)
+    source_locator: PhysioNet UCDDB v1.0.0, Subjects
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/ucddb/1.0.0/
+  - scope: study
+    field: inclusion_exclusion
+    value: Adults > 18 years referred for SDB; excluded for cardiac disease, autonomic dysfunction, or
+      heart-rate medications
+    source_locator: PhysioNet UCDDB v1.0.0, Subjects
+    evidence_tier: source_documentation
+    source_url_or_path: https://physionet.org/content/ucddb/1.0.0/
+- dataset: wearable
+  distribution: public
+  title: Respiratory dataset from three different wearable belt sensors across five breathing activities
+  citation_keys:
+  - alsagri2026wearabledata
+  primary_doi: 10.1038/s41597-026-08572-7
+  dataset_doi: 10.5281/zenodo.22101287
+  source_url: https://doi.org/10.5281/zenodo.22101287
+  setting: mixed
+  population: Asymptomatic adult volunteers (University of Southampton) and adult clinical spirometry
+    patients (Southampton General Hospital)
+  clinical_status: mixed_healthy_and_clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 104 adults (53 asymptomatic volunteers, 51 clinical spirometry patients; 515 task-segmented
+    recordings in HARP)
+  age_summary: 19–85 years (mean 46.8 years across 104 participants in HARP)
+  posture: mixed
+  respiratory_sensor_family:
+  - respiratory_belt_inductance
+  - respiratory_belt_piezo
+  - respiratory_belt_force
+  sensor_placement: Three simultaneous torso wearable belts (respiratory inductance plethysmography, piezoelectric,
+    and force-sensing belts)
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities: []
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: English-speaking adults recruited across asymptomatic university volunteers and
+    hospital spirometry clinic patients
+  preprocessing_notes: Three simultaneous belt channels sampled at 10 Hz across five tasks (Normal_Breathing,
+    Controlled_Breathing, Speech_Breathing, Breathing_While_Walking, Spirometry_Test); raw workbook task
+    label spacing preserved verbatim in HARP
+  source_locator: Zenodo 22101287 & Alsagri et al. (2026) Scientific Data
+  evidence_tier: source_documentation
+  details:
+    sites:
+    - University of Southampton
+    - Southampton General Hospital
+    cohorts:
+      asymptomatic: 53
+      patient: 51
+    sampling_rate_hz: 10
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 104 adults (53 asymptomatic volunteers and 51 clinical spirometry patients; 515 runs)
+    source_locator: Zenodo 22101287 & Alsagri et al. 2026
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.5281/zenodo.22101287
+  - scope: study
+    field: respiratory_sensor_family
+    value: Simultaneous RIP inductance belt, piezoelectric belt, and force-sensing belt at 10 Hz
+    source_locator: Zenodo 22101287 & HARP channels
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.5281/zenodo.22101287
+  - scope: study
+    field: posture
+    value: Mixed stationary breathing, spirometry, and walking activities (Breathing_While_Walking)
+    source_locator: Zenodo 22101287 task labels
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.22101287
+- dataset: hcp
+  distribution: local_completion
+  title: Human Connectome Project Young Adult (WU-Minn HCP-YA)
+  citation_keys: []
+  primary_doi: 10.1016/j.neuroimage.2013.05.041
+  dataset_doi: null
+  source_url: https://www.humanconnectome.org/study/hcp-young-adult
+  setting: mri_scanner
+  population: Healthy young adult twins and their non-twin siblings born in Missouri, USA
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: Target 1,200 subjects (1,044 participants with 24,573 physiological runs across rest, 7
+    fMRI tasks, diffusion, and retest sessions in local completion)
+  age_summary: 22–35 years (study inclusion range; restricted exact ages not distributed in open access)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: Abdomen (Siemens respiratory belt)
+  hardware_model: Customized Siemens 3T Connectome Skyra integrated respiratory bellows belt and digit
+    pulse oximeter (400 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_scanner: Customized Siemens 3T Connectome Skyra (100 mT/m gradients, 32-channel head coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 0.72 s (rfMRI REST1/REST2 and all 7 tfMRI tasks, MB8); 5.52 s (dMRI)
+  inclusion_exclusion: Healthy adult twins and siblings aged 22–35 years broadly representative of the
+    general population; excluded for severe neurodevelopmental, neuropsychiatric, or neurological disorders,
+    diabetes, high blood pressure, or MRI contraindications
+  preprocessing_notes: 400 Hz digital counts (trigger, respiratory belt, pulse) linked to scan onset via
+    sequence trigger pulses; LR and RL phase-encoding runs plus 40-participant retest subset
+  source_locator: Van Essen et al. (2013) NeuroImage (PMC3724347) & Barch et al. (2013) NeuroImage (PMC4011498)
+  evidence_tier: primary_fulltext
+  details:
+    access_terms: HCP Open Access Data Use Terms via ConnectomeDB
+    adapter_module: harp_adapters/hcp.py
+    tfmri_tasks:
+    - EMOTION
+    - GAMBLING
+    - LANGUAGE
+    - MOTOR
+    - RELATIONAL
+    - SOCIAL
+    - WM
+    phase_encoding:
+    - LR
+    - RL
+  evidence:
+  - scope: study
+    field: sensor_placement
+    value: Standard Siemens pulse oximeter placed on a digit and a respiratory belt placed on the abdomen
+    source_locator: Van Essen et al. 2013, Head motion and physiological monitoring
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC3724347/
+  - scope: study
+    field: mri_scanner
+    value: Customized Siemens 3T Connectome Skyra (100 mT/m gradients, 32-channel receive head coil)
+    source_locator: Van Essen et al. 2013, 3T Connectome scanner
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC3724347/
+  - scope: study
+    field: reported_n
+    value: Target 1,200 young adult twins and siblings aged 22–35 years
+    source_locator: Van Essen et al. 2013, Subjects
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC3724347/
+  - scope: study
+    field: posture
+    value: Supine MRI scanning
+    source_locator: Van Essen et al. 2013
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC3724347/
+- dataset: aabc
+  distribution: local_completion
+  title: Aging Adult Brain Connectome (AABC / HCP-Aging Release 2)
+  citation_keys: []
+  primary_doi: 10.1016/j.neuroimage.2018.10.009
+  dataset_doi: null
+  source_url: https://balsa.wustl.edu/project?project=AABC2
+  setting: mri_scanner
+  population: Typical-ageing adults across the middle-to-late adult lifespan (four US sites)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 1,371 adult participants across longitudinal visits V1–V4 (18,461 physiological runs in
+    local completion)
+  age_summary: 36–90+ years (mean 61.5 years; ages > 90 top-coded to 90 per HARP-E0009)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: Siemens 3T Magnetom Prisma integrated respiratory bellows belt and pulse oximeter (400
+    Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - behavioural_tasks
+  mri_scanner: Siemens 3T Magnetom Prisma (32-channel head coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 0.80 s (rfMRI REST1/REST2 AP/PA and tfMRI CARIT, FACENAME, VISMOTOR, MB8)
+  inclusion_exclusion: Typical-ageing adults >= 36 years; excluded for major psychiatric disorders (schizophrenia,
+    bipolar), neurological disorders (stroke, brain tumours, Parkinson's), severe depression requiring
+    >= 12 months treatment in past 5 years, age-tiered cognitive screen failures (TICS-M / MoCA), or MRI
+    contraindications; routine medications permitted and logged
+  preprocessing_notes: 400 Hz digital counts (respiratory belt, pulse, volume trigger) paired with 1.25
+    Hz (1/0.8 s) MRI head-motion traces; FACENAME behavioural accuracy requires external grading (HARP-E0009)
+  source_locator: Bookheimer et al. (2019) NeuroImage (PMC6649668) & harp_adapters/aabc.py
+  evidence_tier: primary_fulltext
+  details:
+    access_terms: AABC Release 2 Data Use Terms via BALSA
+    adapter_module: harp_adapters/aabc.py
+    tfmri_tasks:
+    - CARIT
+    - FACENAME
+    - VISMOTOR
+    erratum_ref: HARP-E0009
+  evidence:
+  - scope: study
+    field: inclusion_exclusion
+    value: Phone screen + TICS-M (>= 60 y) + age-tiered MoCA cutoffs; excludes major psychiatric/neurological
+      illness while permitting typical-ageing medication use
+    source_locator: Bookheimer et al. 2019, Section 2.6
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC6649668/
+  - scope: study
+    field: mri_scanner
+    value: Siemens 3T Magnetom Prisma, TR = 0.80 s (1.25 Hz motion grid)
+    source_locator: Bookheimer et al. 2019 & HARP AABC channels
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC6649668/
+  - scope: study
+    field: reported_n
+    value: 1,371 adults across V1–V4 longitudinal visits (18,461 runs; ages > 90 top-coded to 90)
+    source_locator: HARP-E0009 & local-completion adapter
+    evidence_tier: adapter_observed
+    source_url_or_path: https://balsa.wustl.edu/project?project=AABC2
+- dataset: nki_rockland
+  distribution: local_completion
+  title: Enhanced Nathan Kline Institute-Rockland Sample (NKI-RS)
+  citation_keys: []
+  primary_doi: 10.3389/fnins.2012.00152
+  dataset_doi: null
+  source_url: https://fcp-indi.s3.amazonaws.com/index.html?prefix=data/Projects/RocklandSample/
+  setting: mri_scanner
+  population: Community-ascertained lifespan sample from Rockland County, New York (HARP retains adults
+    >= 18 years)
+  clinical_status: mixed_healthy_and_clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: Community lifespan cohort (ages 6–85); HARP local completion retains 1,005 adult participants
+    (7,223 runs; documented minors < 18 excluded across sessions)
+  age_summary: 18–85 years (mean 46.7 years across retained adult participants in HARP)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: BIOPAC / MRI-compatible physiological monitoring (respiration, cardiac PPG, GSR, trigger
+    at 62.5 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - gsr
+  mri_scanner: Siemens 3T TrioTim
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 0.645 s (rest acq-645 MB4); 1.4 s (rest acq-1400 and breathhold acq-1400 MB4); 2.5
+    s (rest acq-cap)
+  inclusion_exclusion: Community-ascertained Rockland County residents; HARP adapter enforces adult-only
+    inclusion by excluding any participant with documented age < 18 at any session (HARP-E0003, HARP-E0012)
+  preprocessing_notes: 62.5 Hz physiological traces in BIDS RawDataBIDSLatest; duplicate files, malformed
+    gzip/JSON inputs, and rest event labels handled per HARP-E0012
+  source_locator: Nooner et al. (2012) Frontiers in Neuroscience (PMC3472598) & INDI RawDataBIDSLatest
+    BIDS sidecars
+  evidence_tier: bids_sidecar
+  details:
+    access_terms: CC BY-NC 4.0 under INDI NKI-RS data usage agreement
+    adapter_module: harp_adapters/nki_rockland.py
+    erratum_ref: HARP-E0012
+  evidence:
+  - scope: study
+    field: mri_scanner
+    value: Siemens 3T TrioTim; TR = 0.645 s (MB4), 1.4 s (MB4 rest and breathhold), 2.5 s (CAP rest)
+    source_locator: INDI NKI-RS RawDataBIDSLatest sub-*_bold.json
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://fcp-indi.s3.amazonaws.com/data/Projects/RocklandSample/RawDataBIDSLatest/sub-A00062416/ses-BAS1/func/sub-A00062416_ses-BAS1_task-BREATHHOLD_acq-1400_bold.json
+  - scope: study
+    field: hardware_model
+    value: 62.5 Hz respiratory, cardiac, GSR, and trigger traces (BIOPAC/scanner physio)
+    source_locator: INDI NKI-RS *_physio.json & HARP channels
+    evidence_tier: bids_sidecar
+    source_url_or_path: https://fcp-indi.s3.amazonaws.com/index.html?prefix=data/Projects/RocklandSample/
+  - scope: study
+    field: population
+    value: Community-ascertained lifespan cohort (Rockland County, NY); adults >= 18 retained in HARP
+    source_locator: Nooner et al. 2012 & HARP-E0012
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC3472598/
+- dataset: vitaldb
+  distribution: local_completion
+  title: VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients
+  citation_keys: []
+  primary_doi: 10.1038/s41597-022-01411-5
+  dataset_doi: 10.13026/czw8-9p62
+  source_url: https://doi.org/10.13026/czw8-9p62
+  setting: operating_room
+  population: Non-cardiac (general, thoracic, urological, gynaecological) surgical patients at Seoul National
+    University Hospital
+  clinical_status: clinical
+  coverage_scope: filtered_subset
+  selection_rule: 441 surgical cases (422 adult patients) with 62.5 Hz capnography, 500 Hz ECG/PPG and zero recorded neuromuscular-blocker bolus from the 6,388 cases in full VitalDB.
+  reported_n: 6,388 surgical cases in full VitalDB (7,051 screened); HARP local completion selects 441
+    cases (422 patients) with zero recorded neuromuscular-blocker bolus
+  age_summary: Full VitalDB median 59 years [IQR 48–68]; HARP zero-NMB subset mean 54.7 years (range 0.7–90.0)
+  posture: null
+  respiratory_sensor_family:
+  - sidestream_capnography
+  sensor_placement: Anaesthesia breathing circuit sidestream capnography
+  hardware_model: Dräger Primus anaesthesia machine (62.5 Hz CO2 waveform) and GE Healthcare TramRac-4A
+    / Solar 8000M patient monitor (500 Hz ECG and PPG)
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  - clinical_vitals
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Prospective non-cardiac surgical cases under general anaesthesia, spinal anaesthesia,
+    or sedation/analgesia (Aug 2016–Jun 2017); excluded local anaesthesia (239), incomplete recordings
+    (279), and essential track loss (145); HARP adapter filters to zero recorded NMB bolus (mechanical
+    vs spontaneous ventilation remains unconfirmed)
+  preprocessing_notes: 'Multi-rate intraoperative waveforms: 62.5 Hz CO2 (mmHg) from Dräger Primus and
+    500 Hz ECG/PPG from GE TramRac-4A; 73 perioperative clinical metadata fields retained in phenotype_details'
+  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) &
+    PhysioNet VitalDB v1.0.0
+  evidence_tier: primary_fulltext
+  details:
+    access_terms: CC BY-NC-SA 4.0
+    adapter_module: harp_adapters/vitaldb.py
+    institution: Seoul National University Hospital, Seoul, Korea
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: Dräger Primus anaesthesia machine (62.5 Hz gas waves) + GE Healthcare TramRac-4A / Solar 8000M
+      (500 Hz ECG/PPG)
+    source_locator: Lee et al. 2022, Data Records Table 2
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9178032/
+  - scope: study
+    field: reported_n
+    value: 6,388 included surgical cases from 7,051 eligible; HARP filters to 441 zero-NMB-bolus cases
+    source_locator: Lee et al. 2022, Methods (Study population) & harp_adapters/vitaldb.py
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9178032/
+  - scope: study
+    field: inclusion_exclusion
+    value: General, thoracic, urological, and gynaecological surgeries; excluded local anaesthesia (239),
+      incomplete (279), essential track loss (145)
+    source_locator: Lee et al. 2022, Methods (Study population)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9178032/
+- dataset: wand
+  distribution: local_completion
+  title: Welsh Advanced Neuroimaging Database (WAND, 7T session 6)
+  citation_keys: []
+  primary_doi: 10.1038/s41597-024-04154-7
+  dataset_doi: 10.12751/g-node.5mv3bf
+  source_url: https://doi.org/10.12751/g-node.5mv3bf
+  setting: mri_scanner
+  population: Healthy adult volunteers recruited across Cardiff University and the local community
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 717 screened, 178 enrolled (108 F), 170 scanned; 129 adults in 7T session 6 physiology (402
+    runs including auxiliary blocks in local completion)
+  age_summary: 18–63 years (median 25 years across enrolled cohort; 18.3–63.7 years, mean 30.3 in HARP
+    ses-06)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  - nasal_cannula_capnography
+  sensor_placement: Nasal cannula (CO2/O2 respiratory gas analyser) and torso respiratory belt
+  hardware_model: ADInstruments PowerLab 16/35 + LabChart + ML206 respiratory gas analyser + Salter Labs
+    nasal cannula + in-house respiratory belt + modified ADInstruments finger pulse transducer (1,000
+    Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - capnography
+  - oximetry_o2
+  mri_scanner: Siemens 7T Magnetom investigational system (Nova Medical 32-channel receive, volume transmit
+    head coil)
+  mri_field_strength_t: 7.0
+  mri_tr_s_summary: 1.5 s (7T session 6 resting-state BOLD; 0.667 Hz paired motion grid)
+  inclusion_exclusion: Healthy adults >= 18 years passing CUBRIC MRI safety and study eligibility screening;
+    approved by Cardiff University School of Psychology Ethics Committee
+  preprocessing_notes: 1,000 Hz LabChart exports containing belt, calibrated CO2 (%), calibrated O2 (%),
+    finger pulse, and volume triggers; multi-block exports with restarting clocks split into scan and
+    auxiliary runs (HARP-E0011)
+  source_locator: McNabb et al. (2025) Scientific Data (PMC11803114) & G-Node GIN CUBRIC/WAND BIDS metadata
+  evidence_tier: primary_fulltext
+  details:
+    access_terms: CC BY-SA 4.0 / CC BY 4.0 upstream conflict held as ShareAlike (HARP-E0011)
+    adapter_module: harp_adapters/wand.py
+    institution: CUBRIC, Cardiff University, UK
+    erratum_ref: HARP-E0011
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: ADInstruments PowerLab 16/35, LabChart, ML206 gas analyser, Salter Labs nasal cannula, in-house
+      belt, modified finger pulse transducer
+    source_locator: McNabb et al. 2025, Physiological monitoring equipment (ses-03, ses-06, ses-07)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11803114/
+  - scope: study
+    field: mri_scanner
+    value: Siemens 7T Magnetom investigational system with Nova Medical 32-channel receive, volume transmit
+      head coil
+    source_locator: McNabb et al. 2025, 7 T MRI (ses-04, ses-06)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11803114/
+  - scope: study
+    field: reported_n
+    value: 717 screened, 178 enrolled (108 F, ages 18–63, median 25), 170 scanned; 129 in ses-06 physiology
+    source_locator: McNabb et al. 2025, Methods (Participants) & HARP ses-06
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC11803114/
+- dataset: capnobase
+  distribution: local_completion
+  title: CapnoBase IEEE TBME Respiratory Rate Benchmark
+  citation_keys: []
+  primary_doi: 10.1109/TBME.2013.2246160
+  dataset_doi: 10.5683/SP2/NLB8IT
+  source_url: https://doi.org/10.5683/SP2/NLB8IT
+  setting: operating_room
+  population: Paediatric and adult patients undergoing elective surgery and routine anaesthesia
+  clinical_status: clinical
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 42 eight-minute cases (29 paediatric, 13 adult; 20 spontaneous, 21 controlled, 1 assisted
+    ventilation)
+  age_summary: 1.0–63.0 years (mean 20.9 years across 42 cases in Borealis v1.1 metadata)
+  posture: null
+  respiratory_sensor_family:
+  - sidestream_capnography
+  sensor_placement: Anaesthesia breathing circuit capnograph
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - ppg
+  - capnography
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: 42 eight-minute cases selected from CapnoBase recordings (elective surgery and
+    routine anaesthesia) with expert-validated breath and pulse labels
+  preprocessing_notes: CO2, PPG, and ECG waveforms uniformly stored at 300 Hz in uncalibrated source units
+    alongside human-rater inspiration/expiration starts, pulse peaks, and artefact intervals
+  source_locator: Borealis doi:10.5683/SP2/NLB8IT metadata & README.txt; Karlen et al. (2013) IEEE TBME
+  evidence_tier: source_documentation
+  details:
+    access_terms: Borealis Terms of Use (no redistribution grant)
+    adapter_module: harp_adapters/capnobase.py
+    recording_length_s: 480
+    ventilation_breakdown:
+      spontaneous: 20
+      controlled: 21
+      assisted: 1
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 42 eight-minute cases of raw CO2, PPG, and ECG with expert rater breath/pulse/artefact labels
+    source_locator: Borealis dataset metadata & README.txt
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.5683/SP2/NLB8IT
+  - scope: study
+    field: preprocessing_notes
+    value: 300 Hz resampled MATLAB v7.3 cases without stated physical units; rater labels mapped at index
+      / fs
+    source_locator: README.txt & harp_adapters/capnobase.py
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.5683/SP2/NLB8IT
+- dataset: lemon
+  distribution: local_completion
+  title: MPI-Leipzig Mind-Brain-Body (LEMON) resting MRI physiology
+  citation_keys: []
+  primary_doi: 10.1038/sdata.2018.308
+  dataset_doi: null
+  source_url: https://fcp-indi.s3.amazonaws.com/index.html?prefix=data/Projects/INDI/MPI-LEMON/
+  setting: mri_scanner
+  population: Healthy young (20–35 years) and older (59–77 years) adults in Leipzig, Germany
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 227 total participants (153 young, 74 older); 197 participants with continuous MRI respiration
+    (542 runs) staged in local completion
+  age_summary: Young cohort 20–35 years (mean 25.1 ± 3.1, N = 153); older cohort 59–77 years (mean 67.6
+    ± 4.7, N = 74)
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_pneumatic
+  sensor_placement: null
+  hardware_model: BIOPAC MP150 (AcqKnowledge 4.0) with MR-compatible respiration, OXY100C pulse oximeter,
+    and NIBP-MRI CareTaker blood pressure (1,000 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - mri_motion
+  - ppg
+  - ecg
+  - blood_pressure
+  mri_scanner: Siemens 3T MAGNETOM Verio (32-channel head coil)
+  mri_field_strength_t: 3.0
+  mri_tr_s_summary: 1.4 s (15 min 30 s multiband rs-fMRI; 0.714 Hz paired motion grid)
+  inclusion_exclusion: Healthy adults recruited via public advertisements and University of Leipzig information
+    events; prescreened against psychiatric, neurological, cardiovascular, substance, and MRI contraindication
+    criteria (Babayan et al. 2019, Table 1)
+  preprocessing_notes: 1,000 Hz respiratory and scanner-trigger traces from the MRI_PERPHYS continuous
+    peripheral physiology release
+  source_locator: Babayan et al. (2019) Scientific Data, Methods (Participants, MRI, Continuous Peripheral
+    Physiological Recordings; PMC6371893)
+  evidence_tier: primary_fulltext
+  details:
+    access_terms: INDI MPI-LEMON terms; physiology redistribution awaiting verification
+    adapter_module: harp_adapters/lemon.py
+    institution: Max Planck Institute for Human Cognitive and Brain Sciences, Leipzig, Germany
+    rsfmri_duration_s: 930
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: BIOPAC MP150 + AcqKnowledge 4.0 (1,000 Hz) with MR-compatible respiration, ECG, OXY100C PPG,
+      and NIBP-MRI
+    source_locator: Babayan et al. 2019, Continuous Peripheral Physiological Recordings During rs-fMRI
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC6371893/
+  - scope: study
+    field: mri_scanner
+    value: Siemens 3T MAGNETOM Verio with 32-channel head coil (15 min 30 s multiband rs-fMRI, TR = 1.4
+      s)
+    source_locator: Babayan et al. 2019, Physiological data / MRI
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC6371893/
+  - scope: study
+    field: reported_n
+    value: 227 participants in two age groups (20–35 y, N = 153; 59–77 y, N = 74); 197 with staged MRI
+      respiration
+    source_locator: Babayan et al. 2019, Methods (Participants)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC6371893/
+- dataset: lmu_eeg
+  distribution: local_completion
+  title: Respiration shapes the neural dynamics of successful remembering in humans
+  citation_keys: []
+  primary_doi: 10.1523/JNEUROSCI.1221-25.2025
+  dataset_doi: 10.5282/ubm/data.596
+  source_url: https://doi.org/10.5282/ubm/data.596
+  setting: laboratory
+  population: Healthy young adults performing an episodic memory localiser and retrieval task
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 18 participants (15 F; 6 sessions per person across 2 experimental days = 108 runs in local
+    completion)
+  age_summary: null
+  posture: null
+  respiratory_sensor_family:
+  - nasal_oronasal_thermistor
+  sensor_placement: Nasal/oronasal airflow thermistor (recorded via two monopolar channels Resp1 and Resp2)
+  hardware_model: Embla respiratory airflow thermistor recorded on 64-channel Brain Products EEG system
+    (1,000 Hz acquisition, decimated to 200 Hz in deposited FieldTrip files)
+  airflow_calibrated: false
+  co_modalities:
+  - eeg
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Deposited FieldTrip .mat files are decimated to 200 Hz from 1,000 Hz acquisition
+    with BrainVision .vmrk markers on the 1,000 Hz clock; Resp1 and Resp2 are monopolar and require bipolar
+    subtraction Resp1 - Resp2 (HARP-E0010)
+  source_locator: Bullón Tarrasó & Schreiner (2025) J Neurosci (PMC12828881), Open Data LMU 596, & harp_adapters/lmu_eeg.py
+  evidence_tier: primary_fulltext
+  details:
+    access_terms: CC BY-NC-SA 4.0
+    adapter_module: harp_adapters/lmu_eeg.py
+    institution: LMU Munich, Germany
+    erratum_ref: HARP-E0010
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 18 participants (15 female) performing episodic memory localiser and retrieval across two days
+      (108 runs)
+    source_locator: Bullón Tarrasó & Schreiner 2025 Abstract (PMC12828881) & Open Data LMU 596
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://doi.org/10.1523/JNEUROSCI.1221-25.2025
+  - scope: study
+    field: hardware_model
+    value: Embla thermistor airflow sensor recorded via Brain Products EEG at 1,000 Hz (decimated to 200
+      Hz)
+    source_locator: Bullón Tarrasó & Schreiner 2025 & harp_adapters/lmu_eeg.py
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.5282/ubm/data.596
+  - scope: study
+    field: preprocessing_notes
+    value: Monopolar Resp1 and Resp2 share common-mode drift; derive breathing from Resp1 - Resp2 (HARP-E0010)
+    source_locator: HARP-E0010 & harp_adapters/lmu_eeg.py
+    evidence_tier: adapter_observed
+    source_url_or_path: harp_adapters/lmu_eeg.py
+- dataset: perez
+  distribution: local_completion
+  title: Conscious processing of narrative stimuli (Paris audio-story cohort)
+  citation_keys: []
+  primary_doi: 10.1016/j.celrep.2021.109692
+  dataset_doi: null
+  source_url: https://osf.io/mhvy7/
+  setting: laboratory
+  population: Healthy French-speaking adults listening to audio narrative stories (Paris Experiment 3)
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 25 participants in the Paris narrative cohort (8 stories × 2 attention conditions = 400
+    runs in local completion)
+  age_summary: null
+  posture: null
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  sensor_placement: null
+  hardware_model: null
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Paris source matrices provide respiration at 25 Hz (RAW_RESP_Paris.mat) and ECG
+    at 250 Hz (RAW_ECG_Paris.mat, split into attentive ECG_A and distracted ECG_D) on independent clocks
+  source_locator: Pérez et al. (2021) Cell Reports (PMID 34525363), OSF mhvy7, & harp_adapters/perez.py
+  evidence_tier: source_documentation
+  details:
+    access_terms: OSF terms; redistribution unconfirmed
+    adapter_module: harp_adapters/perez.py
+    n_stories: 8
+    n_attention_conditions: 2
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 25 participants × 8 stories × 2 conditions (attentive vs distracted) = 400 runs in Paris matrices
+    source_locator: OSF mhvy7 & harp_adapters/perez.py
+    evidence_tier: adapter_observed
+    source_url_or_path: https://osf.io/mhvy7/
+  - scope: study
+    field: preprocessing_notes
+    value: 25 Hz respiration and 250 Hz ECG stored on separate clocks in RAW_RESP_Paris.mat and RAW_ECG_Paris.mat
+    source_locator: harp_adapters/perez.py
+    evidence_tier: adapter_observed
+    source_url_or_path: harp_adapters/perez.py
+  - scope: study
+    field: population
+    value: Healthy adults listening to auditory narratives under attentive and distracted conditions
+    source_locator: Pérez et al. 2021 Abstract (PMID 34525363)
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://doi.org/10.1016/j.celrep.2021.109692
+- dataset: soroka
+  distribution: local_completion
+  title: Humans have nasal respiratory fingerprints (24-hour bilateral nasal airflow)
+  citation_keys: []
+  primary_doi: 10.1016/j.cub.2025.05.008
+  dataset_doi: null
+  source_url: https://github.com/TimnaSoroka/identification_paper
+  setting: ambulatory
+  population: Healthy adults monitored continuously during 24-hour everyday life and overnight sleep
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 97 participants in author deposit (139 twenty-four-hour visits including repeat retest recordings
+    in local completion)
+  age_summary: null
+  posture: ambulatory
+  respiratory_sensor_family:
+  - bilateral_nasal_cannula
+  sensor_placement: Bilateral split nasal cannula routed to a lightweight logger worn at the nape of the
+    neck
+  hardware_model: Custom 22 g wearable bilateral nasal airflow logger with dual Sensirion SDP31 differential
+    pressure/flow sensors (6 Hz)
+  airflow_calibrated: false
+  co_modalities: []
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Two unilateral nostril airflow channels sampled at 6 Hz across ~24 h (All.mat)
+    with sleep sub-interval located via sleep.mat; native polarity retained and nostril laterality unconfirmed
+  source_locator: Soroka et al. (2025) Current Biology (DOI 10.1016/j.cub.2025.05.008), author GitHub
+    repository, & harp_adapters/soroka.py
+  evidence_tier: source_documentation
+  details:
+    access_terms: Author deposit; redistribution unconfirmed
+    adapter_module: harp_adapters/soroka.py
+    sampling_rate_hz: 6
+    typical_duration_hours: 24
+  evidence:
+  - scope: study
+    field: hardware_model
+    value: Custom 22 g wearable logger with two Sensirion SDP31 sensors measuring separate left/right
+      nostril airflow at 6 Hz
+    source_locator: Soroka et al. 2025 Current Biology
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.1016/j.cub.2025.05.008
+  - scope: study
+    field: reported_n
+    value: 97 participants (139 visits including retest sessions) in author deposit
+    source_locator: GitHub TimnaSoroka/identification_paper & harp_adapters/soroka.py
+    evidence_tier: adapter_observed
+    source_url_or_path: https://github.com/TimnaSoroka/identification_paper
+  - scope: study
+    field: posture
+    value: Unconstrained 24-hour ambulatory recording spanning wakefulness and sleep
+    source_locator: Soroka et al. 2025 & harp_adapters/soroka.py
+    evidence_tier: source_documentation
+    source_url_or_path: https://doi.org/10.1016/j.cub.2025.05.008
