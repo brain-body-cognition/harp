@@ -1,4 +1,4 @@
-# HARP
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-dark.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-light.svg" height="54" alt="HARP"></picture>
 
 HARP, the Harmonised Archive of Respiratory Physiology, is a common format
 and a set of dataset adapters for respiratory recordings. Every study shares
@@ -81,7 +81,7 @@ uv run python download_data.py --out data/harp
 ```python
 from harp import Archive
 
-with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.6.0") as archive:
+with Archive.connect_remote("brain-body-cognition/harp-public") as archive:
     run = "ds002785_sub-0001_task-anticipation_acq-seq_recording-respcardiac"
     belt = archive.read_waveform(run, "respiratory")
     print(belt.attrs["fs_hz"], belt.attrs["unit"])
@@ -134,10 +134,10 @@ study's licence and why some cohorts are added locally.
 
 ## Companion tools (`brain-body-cognition`)
 
-- **[neuroresp](https://github.com/brain-body-cognition/neuroresp)** — Open-source
+- **[neuroresp](https://github.com/brain-body-cognition/neuroresp)**: Open-source
   Python toolkit for recovering, cleaning and modelling human breathing across
   fMRI, belts, airflow, ECG and MEG. Used for HARP's breath extraction, with
   direct handoff via `archive.to_neuroresp(run_id, channel)`.
-- **[phrenic](https://github.com/brain-body-cognition/phrenic)** — Mechanistic
+- **[phrenic](https://github.com/brain-body-cognition/phrenic)**: Mechanistic
   lung, chest-wall and multi-sensor modelling of human breathing in Python,
   with direct handoff via `archive.to_phrenic(run_id, channel)`.
