@@ -11,6 +11,8 @@ standard platform citation, as each PhysioNet record requests.
 | Dataset | Source | Licence | BibTeX keys | Harmonisation notes |
 |---|---|---|---|---|
 | [apnea_ecg](https://physionet.org/content/apnea-ecg/1.0.0/) | Apnea-ECG Database | ODC-By 1.0 | penzel2000apneaecgdb, penzel2000apneaecg, pollard2026physionet |  |
+| [auricle](https://physionet.org/content/auricle/1.0.1/) | Auricle multimodal wearable cardiovascular dataset | ODC-By 1.0 | christofferson2026auricledata, pollard2026physionet | 1 kHz BIOPAC respiration, ECG, dual PPG, chest IMU, continuous BP, and CNAP calibration mask. |
+| [barcelona_sicu](https://doi.org/10.13026/hgz9-s056) | Barcelona surgical ICU physiological signals | CC BY 4.0 | marrerogarcia2026barcelonadata, pollard2026physionet | Spontaneous-breathing active-CO2 subset with paired capnography, PPG, invasive ABP, and ECG. |
 | [bbbd](https://doi.org/10.5281/zenodo.24024314) | Brain, Body, and Behavior Dataset | CC BY 4.0 | madsen2026bbbddata, madsen2026bbbd |  |
 | [bidmc](https://physionet.org/content/bidmc/1.0.0/) | BIDMC PPG and Respiration | ODC-By 1.0 plus accompanying modified-data notice | pimentel2018bidmcdata, pimentel2017respiratoryrate, pollard2026physionet | Modified PhysioNet data. Keep the notice in data/notices/bidmc.txt with redistributed copies. |
 | [boas](https://openneuro.org/datasets/ds005555/versions/1.1.3) | Bitbrain Open Access Sleep | CC0 | lopezlarraz2026boasopenneuro, lopezlarraz2026boasnemar | NEMAR recordings linked to participants through the OpenNeuro crosswalk. Repeated nights are kept. |
@@ -19,12 +21,13 @@ standard platform citation, as each PhysioNet record requests.
 | [challenge](https://physionet.org/content/challenge-2018/1.0.0/) | PhysioNet/CinC Challenge 2018 | ODC-By 1.0 | ghassemi2022challengedata, ghassemi2018snooze, pollard2026physionet | Training subset. |
 | [cpap](https://doi.org/10.13026/25q9-y416) | CPAP pressure, flow and circumferences | CC BY 4.0 | guy2023cpapdata, pollard2026physionet |  |
 | [ds000030](https://doi.org/10.18112/openneuro.ds000030.v1.0.0) | UCLA CNP LA5c | CC0 | bilder2020ucla, poldrack2016phenome | Breath-hold cues shifted by the BIDS StartTime onto the waveform clock. Original onsets kept in details. |
-| [ds000113](https://openneuro.org/datasets/ds000113) | StudyForrest | ODC PDDL 1.0 | hanke2018forrestdata, hanke2014forrest | Adults only. Data and metadata released under ODC PDDL 1.0 by StudyForrest. |
+| [ds000113](https://openneuro.org/datasets/ds000113) | StudyForrest | ODC PDDL 1.0 | hanke2018forrestdata, hanke2014forrest | v0.5.0 only; removed in v0.6.0 because upstream respiratory duplicates cardiac bit-for-bit (HARP-E0025). |
 | [ds002785](https://doi.org/10.18112/openneuro.ds002785.v2.0.0) | AOMIC-PIOP1 | CC0 | snoek2020piop1, snoek2021aomic | Records identified as minors excluded. |
 | [ds002790](https://doi.org/10.18112/openneuro.ds002790.v2.0.0) | AOMIC-PIOP2 | CC0 | snoek2020piop2, snoek2021aomic | Records identified as minors excluded. |
 | [ds003872](https://openneuro.org/datasets/ds003872/versions/1.0.0) | Reading Brain L2 Adults | CC0 | li2021readingbrainl2, li2019readingcomprehension, follmer2018stem |  |
 | [ds003974](https://openneuro.org/datasets/ds003974/versions/3.0.0) | Reading Brain L1 Adults | CC0 | li2022readingbrainl1, li2019readingcomprehension, follmer2018stem |  |
 | [ds005418](https://doi.org/10.18112/openneuro.ds005418.v3.2.0) | CO₂ cerebrovascular reactivity | CC0 | rovai2024cvrdata | `rawflow` relabelled from m³/s to L/min with samples unchanged. Measured `co2_mask_arrival` events added beside valve commands. |
+| [fantasia](https://physionet.org/content/fantasia/1.0.0/) | Fantasia Database | ODC-By 1.0 | iyengar2003fantasiadata, iyengar1996fantasia, pollard2026physionet | Healthy young and older adults at supine rest with respiration, ECG, and continuous noninvasive BP in 20 subjects. |
 | [grip](https://doi.org/10.18112/openneuro.ds004662.v1.1.0) | Grip task capnography (ds004662) | CC0 | reddy2023gripdata, reddy2024denoising |  |
 | [peep](https://doi.org/10.13026/d767-e709) | PEEP and expiratory occlusion | CC BY 4.0 | guy2023peepdata, pollard2026physionet |  |
 | [perl2019](https://doi.org/10.5281/zenodo.3871482) | Perl et al. nasal airflow | CC BY 4.0 | perl2019data, perl2019inhalation |  |
@@ -40,7 +43,8 @@ standard platform citation, as each PhysioNet record requests.
 | Dataset | Source | Licence | BibTeX keys | Harmonisation notes |
 |---|---|---|---|---|
 | [uryga](https://doi.org/10.5281/zenodo.12806431) | Uryga et al. EtCO2 summary tables | CC0 1.0 | uryga2024nonlineardata, uryga2024linearvsnonlineardata, uryga2024linearvsnonlineardataupdated, uryga2024nonlinear, uryga2024controlledbreathing | Summary tables only. Deposited column headings give no units. |
-| [neuroresp](https://doi.org/10.5281/zenodo.24832244) | neuroresp breath extractor | MIT | lindsay2026neuroresp | Breaths extracted with commit 524580d, recorded in runs.extractor_revision. |
+| [phrenic](https://github.com/brain-body-cognition/phrenic) | phrenic direct respiratory extractor | MIT | lindsay2026phrenic | Direct-sensor breaths, derived events, and QC extracted with v0.7.0 (commit 7c25f0c). |
+| [neuroresp](https://doi.org/10.5281/zenodo.24832244) | neuroresp breath extractor | MIT | lindsay2026neuroresp | Indirect fMRI/MEG/fNIRS recovery and v0.5.0 breaths extracted with commit 524580d. |
 
 ## References
 
@@ -51,6 +55,8 @@ Alvarez-Estevez, D. (2026). *PSG-IPA: A PolySomnoGraphic Inter-scorer Performanc
 Alvarez-Estevez, D., & Rijsman, R. M. (2022). Computer-assisted analysis of polysomnographic recordings improves inter-scorer associated agreement and scoring times. *PLOS ONE*, *17*(9), e0275530. https://doi.org/10.1371/journal.pone.0275530
 
 Bilder, R., Poldrack, R., Cannon, T., London, E., Freimer, N., Congdon, E., Karlsgodt, K., & Sabb, F. (2020). *UCLA Consortium for Neuropsychiatric Phenomics LA5c Study* (Version 1.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds000030.v1.0.0
+
+Christofferson, K., Bhalla, S., Kleinknecht, T., Varickanickal, J., Kim, B., De Luca, E., Simard, A., Ross, H., Cafazzo, J., & Mariakakis, A. (2026). *Auricle: A Multimodal Wearable Sensing Dataset for Cardiovascular and Hemodynamic Assessment* (Version 1.0.1) [Data set]. PhysioNet. https://doi.org/10.13026/pmet-th75
 
 Clifton, J. A., Guy, E. F. S., Caljé-van der Klei, T., Knopp, J., & Chase, J. G. (2023). *Simulated Obstructive Disease Respiratory Pressure and Flow* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/xczc-3662
 
@@ -68,6 +74,10 @@ Hanke, M., Baumgartner, F. J., Ibe, P., Kaule, F. R., Pollmann, S., Speck, O., Z
 
 Hanke, M., Baumgartner, F. J., Ibe, P., Kaule, F. R., Pollmann, S., Speck, O., Zinke, W., & Stadler, J. (2018). *Forrest Gump* (Version 1.3.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds000113.v1.3.0
 
+Iyengar, N., Peng, C.-K., Morin, R., Goldberger, A. L., & Lipsitz, L. A. (1996). Age-related alterations in the fractal scaling of cardiac interbeat interval dynamics. *American Journal of Physiology-Regulatory, Integrative and Comparative Physiology*, *271*(4), R1078–R1084. https://doi.org/10.1152/ajpregu.1996.271.4.R1078
+
+Iyengar, N., Peng, C.-K., Morin, R., Goldberger, A. L., & Lipsitz, L. A. (2003). *Fantasia Database* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/C2RG61
+
 Li, P., & Clariana, R. B. (2019). Reading comprehension in L1 and L2: An integrative approach. *Journal of Neurolinguistics*, *50*, 94–105. https://doi.org/10.1016/j.jneuroling.2018.03.005
 
 Li, P., Hsu, C.-T., Schloss, B., Yu, A., Ma, L., Scotto, M., Seyfried, F., & Gu, C. (2021). *The Reading Brain Project L2 Adults* (Version 1.0.0) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds003872.v1.0.0
@@ -76,6 +86,8 @@ Li, P., Hsu, C.-T., Schloss, B., Yu, A., Ma, L., Scotto, M., Seyfried, F., & Gu,
 
 Lindsay, S. (2026). *neuroresp* (Commit 524580d) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24832244
 
+Lindsay, S. (2026). *phrenic* (Version 0.7.0, Commit 7c25f0c) [Computer software]. GitHub. https://github.com/brain-body-cognition/phrenic
+
 López-Larraz, E., Sierra-Torralba, M., Clemente, S., Fierro, G., Oriol, D., Minguez, J., Montesano, L., & Klinzing, J. G. (2026). *The Bitbrain Open Access Sleep (BOAS) dataset* (Version 1.0.0) [Data set]. NEMAR. https://doi.org/10.82901/nemar.on005555.v1.0.0
 
 López-Larraz, E., Sierra-Torralba, M., Clemente, S., Fierro, G., Oriol, D., Minguez, J., Montesano, L., & Klinzing, J. G. (2026). *The Bitbrain Open Access Sleep (BOAS) dataset* (Version 1.1.3) [Data set]. OpenNeuro. https://doi.org/10.18112/openneuro.ds005555.v1.1.3
@@ -83,6 +95,8 @@ López-Larraz, E., Sierra-Torralba, M., Clemente, S., Fierro, G., Oriol, D., Min
 Madsen, J., Kuppa, N., & Parra, L. (2026). *The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos* (Version 1.2) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24024314
 
 Madsen, J., Kuppa, N., & Parra, L. C. (2026). The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos. *Scientific Data*, *13*, 920. https://doi.org/10.1038/s41597-026-07215-1
+
+Marrero Garcia, R., Cayuela Perez, R., Munoz Rojas, G., Carraminana, A., Jacas, A., Capdevila, A., Alandes, A., Vallverdu Martinez, J., Zattera, L., Barbeta, E., Mercadal, J., Penafiel Macias, P. A., Borrat Frigola, X., & Ferrando, C. (2026). *Continuous high-density physiological signals from a surgical intensive care unit at Hospital Clinic de Barcelona* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/hgz9-s056
 
 McNicholas, W., Doherty, L., Ryan, S., Garvey, J., Boyle, P., & Chua, E. (2004). *St. Vincent's University Hospital / University College Dublin Sleep Apnea Database* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/C26C7D
 
@@ -139,3 +153,16 @@ Uryga, A., Urbański, P., Najda, M., Mataczyński, C., Szczepański, T., & Kaspr
 Uryga, A., Urbański, P., Najda, M., Mataczyński, C., Szczepański, T., & Kasprowicz, M. (2024b). *Linear vs. non-linear metrics of Autonomic Nervous System: study on healthy volunteers during controlled breathing* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.12808386
 
 Veluvolu, K. C., & Shafiq, G. (2017). *Multimodal chest surface motion data for respiratory and cardiovascular monitoring applications* [Data set]. Figshare. https://doi.org/10.6084/m9.figshare.c.3258022.v1
+
+## Additional local respiratory–pupil source adapters
+
+- **schaefer** — Schaefer, M., Mathôt, S., Lundqvist, M., Lundström, J. N., Arshamian, A. (2025). The pupillary respiratory‐phase response: pupil size is smallest around inhalation onset and largest during exhalation. *The Journal of Physiology*, 603. https://doi.org/10.1113/jp287205 Release: https://osf.io/nk7zh/. CC BY 4.0 OSF metadata; view-only deposit held locally.
+- **kluger** — Kluger, D. S., Gross, J., Keitel, C. (2024). A Dynamic Link between Respiration and Arousal. *The Journal of Neuroscience*, 44. https://doi.org/10.1523/jneurosci.1173-24.2024 Release: https://osf.io/ysb3g/. Public OSF deposit; no explicit data licence; local only.
+- **spinal_heat** — Dabbagh, A., Horn, U., Kaptan, M., Mildner, T., Müller, R., Lepsien, J., Weiskopf, N., Brooks, J. C., Finsterbusch, J., Eippert, F. (2024). Reliability of task-based fMRI in the dorsal horn of the human spinal cord. *Imaging Neuroscience*, 2. https://doi.org/10.1162/imag_a_00273 Release: https://openneuro.org/datasets/ds004926/versions/1.3.1. CC0 1.0 (OpenNeuro dataset_description.json).
+- **stetza_kayser** — Stetza, L., Kayser, C. (2026). Spontaneous perceptual reversals are accompanied by systematic changes in pupil size but not respiration phase. *Scientific Reports*, 16. https://doi.org/10.1038/s41598-026-53388-5 Release: https://doi.org/10.5281/zenodo.17868201. Open Zenodo MIT software deposit; raw-data redistribution scope unconfirmed.
+
+- **vitaldb** — Lee, H.-C., Park, Y., Yoon, S. B., Yang, S. M., Park, D., & Jung, C.-W. (2022). VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. *Scientific Data*, 9, 279. https://doi.org/10.1038/s41597-022-01411-5 Data: Lee, H.-C., & Jung, C.-W. (2022). *VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients* (Version 1.0.0) [Data set]. PhysioNet. https://doi.org/10.13026/czw8-9p62 Local completion only (CC BY-NC-SA 4.0).
+
+- **pspm_fer02** — Zimmermann, J., & Bach, D. R. (2020). Impact of a reminder/extinction procedure on threat-conditioned pupil size and skin conductance responses. *Learning & Memory*, 27(4), 164–172. https://doi.org/10.1101/lm.050211.119 Data: Zimmermann, J., Sporrer, J., & Bach, D. R. (2021). *PsPM-FER02: PSR, SCR, ECG and respiration measurements from a 3 conditions x 3 experimental sessions repeated-measures design to assess the return of fear* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.5573760 Source: CC BY 4.0.
+
+- **pspm_doxmem2** — Bach, D. R., Näf, M., Deutschmann, M., Tyagarajan, S. K., & Quednow, B. B. (2019). Threat memory reminder under matrix metalloproteinase 9 inhibitor doxycycline globally reduces subsequent memory plasticity. *Journal of Neuroscience*, 39(47), 9424–9434. https://doi.org/10.1523/JNEUROSCI.1285-19.2019 Data: Bach, D. R., Naef, M., Deutschmann, M., Tyagarajan, S. K., & Quednow, B. B. (2019). *PsPM-DoxMem2: Pupil, SCR, ECG, EMG and respiration measurement in a classical pavlovian discriminant delay fear conditioning task, reminder under doxycycline/placebo, retention and re-learning* (Version 1.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.3460921 Source: CC BY 4.0.

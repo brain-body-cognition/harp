@@ -105,6 +105,8 @@ source's own values. Instrument scores use the source's scale.
 | `time_zero` | `large_string` | Description of the channel time origin. |
 | `start_s` | `double` | First-sample time in seconds. |
 | `time_column` | `string` | Stored sample-time column for an irregular grid. Null for a regular grid. |
+| `time_scale` | `double` | Optional multiplicative conversion from `time_column` ticks (for example integer milliseconds) to archive seconds on `time_reference_id`. |
+| `time_offset` | `double` | Optional additive clock offset in seconds applied with `time_scale` (`time_s = time_column * time_scale + time_offset`). |
 | `polarity_evidence` | `large_string` | Evidence for the stored signal polarity. |
 | `prefilter` | `large_string` | Source acquisition or preprocessing filter description. |
 | `scale` | `double` | Multiplicative conversion from stored samples to physical values. |
@@ -137,6 +139,23 @@ means that the source did not document a physical calibration.
 | `loose_fraction` | `double` | Fraction meeting the loose source-quality criterion. |
 | `detector_fs_hz` | `double` | Sampling rate used by the detector in hertz. |
 | `native_rail_fraction` | `double` | Fraction of samples at a documented digital rail. |
+| `qc_status` | `large_string` | Run-level classification from phrenic cohort QC (`pass`, `advisory`, `warning`, or `unusable`). |
+| `qc_pass_fraction` | `double` | Fraction of extracted breaths passing phrenic breath-level QC, from 0 to 1. |
+| `usable_pct` | `double` | Percentage of recording duration outside loose or disconnected mask intervals. |
+| `motion_pct` | `double` | Percentage of recording duration flagged with motion artefact. |
+| `sqi_mean` | `double` | Mean continuous time-frequency signal quality index across the recording, from 0 to 1. |
+| `sqi_p10` | `double` | Tenth percentile of the continuous signal quality index, from 0 to 1. |
+| `low_sqi_pct` | `double` | Percentage of windows falling below the phrenic low-SQI threshold. |
+| `spectral_f0_bpm` | `double` | Dominant respiratory spectral fundamental frequency in breaths per minute. |
+| `spectral_f0_prominence_db` | `double` | Prominence of the spectral fundamental peak in decibels. |
+| `harmonic_concentration` | `double` | Fraction of respiratory spectral energy concentrated in the fundamental and harmonics. |
+| `cross_channel_coherence_at_f0` | `double` | Maximum cross-channel coherence at the respiratory fundamental frequency when secondary channels are present. |
+| `cross_channel_coherence_json` | `large_string` | JSON mapping of per-channel coherence at the respiratory fundamental frequency. |
+| `polarity_status` | `large_string` | Polarity inference outcome recorded by phrenic (`verified`, `inferred`, `ambiguous`, or `unknown`). |
+| `rsa_alignment` | `double` | Cardiac respiratory-sinus-arrhythmia alignment score when companion ECG or PPG is present. |
+| `rsa_phase_lag_s` | `double` | Estimated cardiac RSA phase lag in seconds when companion ECG or PPG is present. |
+| `qc_warnings` | `large_string` | JSON list of run-level QC warnings from phrenic. |
+| `qc_advisories` | `large_string` | JSON list of run-level QC advisories from phrenic. |
 
 ## `events`
 
@@ -154,17 +173,20 @@ means that the source did not document a physical calibration.
 
 ## `breaths`
 
-Rebuilt partitions also record `neuroresp_version`, `source_channel` (the
-stored sample column), and `source_clock_id` (the matching `channels.clock_id`).
-For the original public partitions, join `sensor_qc.source_channel` to
-`channels.channel` within the run. The extractor commit in `runs.extractor_revision`
-identifies neuroresp 0.1.1 for this edition.
+From HARP `v0.6.0` onward, direct respiratory breath cycles are extracted with
+`phrenic` (`v0.7.0`, commit `7c25f0c`), while indirect imaging-derived breath
+cycles (fMRI motion, MEG ECG, fNIRS) remain extracted with `neuroresp` and are
+mapped onto the same column set. Each row records `extractor`,
+`extractor_version`, `source_channel`, `source_clock_id`, and
+`time_reference_id`. Earlier `v0.5.0` partitions remain immutable with their
+original `neuroresp` columns.
 
 | Column | Arrow type | Meaning and unit |
 |---|---|---|
 | `run_id` | `string` | Run containing the extracted breath. |
 | `breath_number` | `int64` | Breath sequence number within its source or segment. |
 | `start_s` | `double` | Breath start time in seconds. |
+| `insp_start_s` | `double` | Active inspiration onset time in seconds. |
 | `insp_peak_s` | `double` | Inspiratory peak time in seconds. |
 | `insp_end_s` | `double` | Inspiratory end time in seconds. |
 | `exp_start_s` | `double` | Expiratory start time in seconds. |
@@ -174,36 +196,46 @@ identifies neuroresp 0.1.1 for this edition.
 | `duration_s` | `double` | Breath duration in seconds. |
 | `inst_rate_bpm` | `double` | Instantaneous respiratory rate in breaths per minute. |
 | `ti_s` | `double` | Inspiratory time in seconds. |
-| `te_active_s` | `double` | Active expiratory time in seconds. |
-| `inh_pause_s` | `double` | Inspiratory pause duration in seconds. |
-| `exp_pause_s` | `double` | Expiratory pause duration in seconds. |
+| `te_s` | `double` | Expiratory time in seconds. |
+| `peak_dwell_s` | `double` | End-inspiratory peak dwell duration in seconds. |
+| `trough_dwell_s` | `double` | End-expiratory trough dwell duration in seconds. |
 | `duty_cycle` | `double` | Inspiratory-time proportion of the breath, unitless. |
 | `ie_ratio` | `double` | Active inspiratory time divided by active expiratory time, unitless. |
+| `excursion` | `double` | Signal excursion in the channel's physical or source unit. |
+| `vt_l` | `double` | Tidal volume in litres when calibration supports volume estimation. |
+| `clipped` | `bool` | Whether the breath signal is flagged as clipped. |
+| `polarity_known` | `string` | Polarity status recorded for the measurement. |
+| `source_sensor` | `string` | Canonical sensor family used for extraction. |
+| `segment` | `int64` | Segment index when a run contains separate signal sections. |
 | `tptif_ti` | `double` | Inspiratory peak time within the active inspiratory lobe, divided by lobe duration, unitless. |
 | `tptef_te` | `double` | Expiratory peak time within the active expiratory lobe, divided by lobe duration, unitless. |
 | `peak_timing_asym` | `double` | Inspiratory peak-time fraction minus expiratory peak-time fraction, unitless. |
 | `flatness_in` | `double` | Mean inspiratory flow divided by peak inspiratory flow over the active lobe, unitless. |
 | `flatness_ex` | `double` | Mean expiratory flow magnitude divided by peak expiratory flow magnitude over the active lobe, unitless. |
-| `log_peak_flow_ratio` | `double` | Natural logarithm of inspiratory peak flow divided by expiratory peak flow, unitless. |
 | `q_peak_in` | `double` | Inspiratory peak flow in the channel's stored physical or source unit. |
 | `q_peak_ex` | `double` | Expiratory peak flow in the channel's stored physical or source unit. |
-| `vt_l` | `double` | Tidal volume in litres when calibration supports volume estimation. |
-| `vt_ti_l_s` | `double` | Tidal volume divided by inspiratory time, in litres per second. |
-| `source` | `string` | Signal or extraction source for the estimate. |
-| `segment` | `int64` | Segment index when a run contains separate signal sections. |
-| `polarity_known` | `string` | Polarity status recorded for the measurement. |
-| `clipped` | `bool` | Whether the breath signal is flagged as clipped. |
-| `measurement` | `string` | Measurement family used to derive the cycle. |
-| `source_quality_eligible` | `bool` | Whether the breath meets the recorded source-quality rule. |
-| `mid_turning_s` | `double` | Mid-cycle turning-point time in seconds. |
-| `excursion` | `double` | Signal excursion in the channel's physical or source unit. |
-| `rise_fraction` | `double` | Time from the local minimum before a waveform peak to the peak, divided by the interval from that minimum to the following local minimum, unitless. |
+| `log_peak_flow_ratio` | `double` | Natural logarithm of inspiratory peak flow divided by expiratory peak flow, unitless. |
+| `etco2` | `double` | End-tidal CO2 value in the capnogram's physical or source unit. |
+| `etco2_time_s` | `double` | Time of the end-tidal CO2 point in seconds. |
+| `phase3_slope` | `double` | Alveolar plateau slope on capnogram traces. |
+| `start_s_hdi_lo` | `double` | Lower bound of the heuristic breath-onset timing interval in seconds. |
+| `start_s_hdi_hi` | `double` | Upper bound of the heuristic breath-onset timing interval in seconds. |
+| `insp_end_s_hdi_lo` | `double` | Lower bound of the heuristic inspiration-end timing interval in seconds. |
+| `insp_end_s_hdi_hi` | `double` | Upper bound of the heuristic inspiration-end timing interval in seconds. |
+| `qc_pass` | `bool` | Whether the breath passes phrenic cycle-level quality checks. |
+| `qc_flags` | `string` | Comma-separated cycle-level QC flags when flagged, empty string otherwise. |
+| `source_channel` | `string` | Stored HARP channel name used for breath timing. |
+| `source_clock_id` | `string` | Matching `channels.clock_id` for `source_channel`. |
 | `time_reference_id` | `string` | Time reference shared with the source waveform and events. |
+| `extractor` | `string` | Extractor package name (`phrenic` for direct sensors, `neuroresp` for indirect recovery). |
+| `extractor_version` | `string` | Semantic version and commit hash of the extractor build. |
 
-`q_peak_*` and `excursion` are in the unit given by the matching
-`channels.unit` row. `vt_l` and `vt_ti_l_s` are filled where the source
-records calibrated flow or volume. For calibrated flow, `vt_l` is the integrated
-inspired volume and `vt_ti_l_s` is mean inspiratory flow.
+`q_peak_*`, `excursion`, and `etco2` are in the unit given by the matching
+`channels.unit` row. `vt_l` is filled where the source records calibrated flow
+or volume. Additional breath-level event flags emitted by `phrenic`
+(`depth_ratio`, `duration_ratio`, `is_sigh`, `sigh_confidence`, `sigh_strength`,
+`post_sigh_pause_s`, `in_burst`, `burst_id`, `has_inh_pause`, `has_exp_pause`,
+`event_censored`, `censored_reason`) are retained directly on `breaths`.
 
 ## `trials`
 
@@ -231,7 +263,8 @@ This single-row table identifies the installed release.
 | `distribution` | `large_string` | Distribution name, such as `public`. |
 | `repo_id` | `large_string` | Hugging Face dataset repository identifier. |
 | `schema_fingerprint` | `large_string` | SHA-256 fingerprint of the ordered relational Parquet schemas. |
-| `neuroresp_version` | `large_string` | Extractor package version. |
+| `phrenic_version` | `large_string` | Direct respiratory extractor package version (`phrenic`). |
+| `neuroresp_version` | `large_string` | Indirect imaging-recovery extractor package version (`neuroresp`). |
 | `created_utc` | `large_string` | Release creation time in ISO 8601 UTC format. |
 | `n_datasets` | `int64` | Number of source datasets. |
 | `n_runs` | `int64` | Number of recording runs. |

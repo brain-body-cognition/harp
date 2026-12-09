@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "harp-resp"
-version = "0.5.0"
+version = "0.6.0"
 requires-python = ">=3.11"
 dependencies = ["duckdb", "numpy", "pandas", "pyarrow"]
 
 [project.optional-dependencies]
 remote = ["huggingface-hub>=2.6.0"]
+labchart = ["adichtion>=1.1.0"]
 complete = [
     "scipy",
     "wfdb",
@@ -17,6 +18,7 @@ complete = [
     "openpyxl>=3.1.5",
     "h5py",
     "neuroresp @ https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz",
+    "phrenic @ https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz",
 ]
 
 [tool.setuptools]
@@ -30,6 +32,7 @@ harp_adapters = ["data/*"]
 dev = [
     "wfdb",
     "neuroresp",
+    "phrenic",
     "openpyxl>=3.1.5",
     "edfio>=0.4.18",
     "h5py",
@@ -37,9 +40,12 @@ dev = [
     "huggingface-hub>=2.6.0",
     "pyyaml>=6.0.4",
     "jsonschema>=4.26.0",
+    "adichtion>=1.1.0",
 ]
 
-# Historical extraction environment for rebuilding HARP 0.4. Reader installs use
+# Extraction environment for HARP 0.6 (phrenic 0.7.0 for direct respiratory sensors,
+# neuroresp for indirect fMRI/MEG/fNIRS recovery). Reader installs use
 # the user's independently installed neuroresp or phrenic.
 [tool.uv.sources]
 neuroresp = {url = "https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz"}
+phrenic = {url = "https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz"}

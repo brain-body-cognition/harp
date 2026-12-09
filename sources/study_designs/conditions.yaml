@@ -4216,22 +4216,25 @@ conditions:
   task_name: Intraoperative monitoring (zero recorded NMB bolus)
   task_description: null
   instructions: null
-  protocol_summary: Perioperative surgical monitoring with zero recorded neuromuscular-blocker bolus (ventilation
-    mode unconfirmed); 62.5 Hz sidestream CO2 paired with 500 Hz ECG and PPG.
+  protocol_summary: Perioperative surgical monitoring with zero recorded neuromuscular-blocker bolus (ventilation mode
+    unconfirmed); 62.5 Hz sidestream CO2 and available airway-pressure waveforms paired with 500 Hz ECG and PPG; native
+    calibration evidence retained.
   co_modalities:
   - ecg
   - ppg
   - capnography
   - clinical_vitals
   mri_tr_s: null
-  acquisition_params: 500 Hz GE TramRac-4A ECG/PPG + 62.5 Hz Dräger Primus CO2 (mmHg)
-  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) &
-    PhysioNet VitalDB v1.0.0
+  acquisition_params: 500 Hz ECG/PPG + 62.5 Hz Dräger Primus CO2 (effective mbar or mmHg, ambiguous where unclassified)
+    and available airway pressure (mbar, calibration caveat)
+  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) & PhysioNet VitalDB
+    v1.0.0
   evidence_tier: primary_fulltext
   details:
     zero_nmb_bolus_filter: true
     ventilation_confirmed: false
     native_co2_present: true
+    roc_infusion_track_presence_available: true
 - dataset: vitaldb
   condition: zero recorded NMB bolus; ventilation unconfirmed; native sidestream CO2 absent
   distribution: local_completion
@@ -4240,22 +4243,23 @@ conditions:
   task_name: Intraoperative monitoring (zero recorded NMB bolus) — CO2 absent
   task_description: null
   instructions: null
-  protocol_summary: Perioperative surgical monitoring with zero recorded neuromuscular-blocker bolus (ventilation
-    mode unconfirmed); native sidestream CO2 waveform absent, ECG/PPG retained.
+  protocol_summary: Perioperative surgical monitoring with zero recorded neuromuscular-blocker bolus (ventilation mode
+    unconfirmed); native sidestream CO2 waveform absent, ECG/PPG retained.
   co_modalities:
   - ecg
   - ppg
   - capnography
   - clinical_vitals
   mri_tr_s: null
-  acquisition_params: 500 Hz GE TramRac-4A ECG/PPG
-  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) &
-    PhysioNet VitalDB v1.0.0
+  acquisition_params: 500 Hz ECG/PPG and available 62.5 Hz airway pressure; native CO2 absent
+  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) & PhysioNet VitalDB
+    v1.0.0
   evidence_tier: primary_fulltext
   details:
     zero_nmb_bolus_filter: true
     ventilation_confirmed: false
     native_co2_present: false
+    roc_infusion_track_presence_available: true
 - dataset: wand
   condition: 7T rest auxiliary block
   distribution: local_completion
@@ -4306,3 +4310,427 @@ conditions:
     session: ses-06
     is_auxiliary_block: false
     erratum_ref: HARP-E0011
+- dataset: schaefer
+  condition: normal_breathing
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: respiratory_challenge
+  task_name: Exp4 normal breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Exp4 normal breathing
+  co_modalities: &id001
+  - eye_tracking
+  - behavioural_tasks
+  - fmri
+  mri_tr_s: null
+  acquisition_params: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270
+    degrees respiratory airflow landmarks; no raw cardiac stream.
+  source_locator: Source condition and 10.1113/jp287205
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: schaefer
+  condition: slow_paced_breathing
+  distribution: local_completion
+  breathing_regime: paced
+  task_domain: respiratory_challenge
+  task_name: Exp4 paced 8 bpm
+  task_description: null
+  instructions: null
+  protocol_summary: Exp4 paced 8 bpm
+  co_modalities: *id001
+  mri_tr_s: null
+  acquisition_params: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270
+    degrees respiratory airflow landmarks; no raw cardiac stream.
+  source_locator: Source condition and 10.1113/jp287205
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: schaefer
+  condition: fast_paced_breathing
+  distribution: local_completion
+  breathing_regime: paced
+  task_domain: respiratory_challenge
+  task_name: Exp4 paced 16 bpm
+  task_description: null
+  instructions: null
+  protocol_summary: Exp4 paced 16 bpm
+  co_modalities: *id001
+  mri_tr_s: null
+  acquisition_params: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270
+    degrees respiratory airflow landmarks; no raw cardiac stream.
+  source_locator: Source condition and 10.1113/jp287205
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: schaefer
+  condition: visual_auditory_normosmia
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Exp5 normosmia MRI visual/auditory task
+  task_description: null
+  instructions: null
+  protocol_summary: Exp5 normosmia MRI visual/auditory task
+  co_modalities: *id001
+  mri_tr_s: null
+  acquisition_params: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270
+    degrees respiratory airflow landmarks; no raw cardiac stream.
+  source_locator: Source condition and 10.1113/jp287205
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: schaefer
+  condition: visual_auditory_congenital_anosmia
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Exp5 congenital anosmia MRI visual/auditory task
+  task_description: null
+  instructions: null
+  protocol_summary: Exp5 congenital anosmia MRI visual/auditory task
+  co_modalities: *id001
+  mri_tr_s: null
+  acquisition_params: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270
+    degrees respiratory airflow landmarks; no raw cardiac stream.
+  source_locator: Source condition and 10.1113/jp287205
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: kluger
+  condition: rest
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: rest
+  task_name: Five-minute rest
+  task_description: null
+  instructions: null
+  protocol_summary: Five-minute rest
+  co_modalities: &id002
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: All released FieldTrip continuous channels share 600 Hz time grid. Chest belt filtered, polarity
+    undocumented; right pupil area in uncalibrated source units, raw and interpolated/cleaned pupil variants; no
+    cardiac channel released.
+  source_locator: Source condition and 10.1523/jneurosci.1173-24.2024
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: kluger
+  condition: deep_breathing
+  distribution: local_completion
+  breathing_regime: voluntary_pattern
+  task_domain: respiratory_challenge
+  task_name: Deep breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Deep breathing
+  co_modalities: *id002
+  mri_tr_s: null
+  acquisition_params: All released FieldTrip continuous channels share 600 Hz time grid. Chest belt filtered, polarity
+    undocumented; right pupil area in uncalibrated source units, raw and interpolated/cleaned pupil variants; no
+    cardiac channel released.
+  source_locator: Source condition and 10.1523/jneurosci.1173-24.2024
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: kluger
+  condition: normal_breathing
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: respiratory_challenge
+  task_name: Normal breathing
+  task_description: null
+  instructions: null
+  protocol_summary: Normal breathing
+  co_modalities: *id002
+  mri_tr_s: null
+  acquisition_params: All released FieldTrip continuous channels share 600 Hz time grid. Chest belt filtered, polarity
+    undocumented; right pupil area in uncalibrated source units, raw and interpolated/cleaned pupil variants; no
+    cardiac channel released.
+  source_locator: Source condition and 10.1523/jneurosci.1173-24.2024
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: kluger
+  condition: visual_detection_task
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Visual detection task, six blocks
+  task_description: null
+  instructions: null
+  protocol_summary: Visual detection task, six blocks
+  co_modalities: *id002
+  mri_tr_s: null
+  acquisition_params: All released FieldTrip continuous channels share 600 Hz time grid. Chest belt filtered, polarity
+    undocumented; right pupil area in uncalibrated source units, raw and interpolated/cleaned pupil variants; no
+    cardiac channel released.
+  source_locator: Source condition and 10.1523/jneurosci.1173-24.2024
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te25
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain, TE 25
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain, TE 25
+  co_modalities: &id003
+  - fmri
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te30
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain, TE 30
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain, TE 30
+  co_modalities: *id003
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te35
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain, TE 35
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain, TE 35
+  co_modalities: *id003
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te45
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain, TE 45
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain, TE 45
+  co_modalities: *id003
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te50
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain, TE 50
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain, TE 50
+  co_modalities: *id003
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te55
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain, TE 55
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain, TE 55
+  co_modalities: *id003
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: spinal_heat
+  condition: heat te40ReliabilityRun
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: sensory_localiser
+  task_name: Spinal heat pain reliability run TE 40
+  task_description: null
+  instructions: null
+  protocol_summary: Spinal heat pain reliability run TE 40
+  co_modalities: *id003
+  mri_tr_s: null
+  acquisition_params: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common
+    heat markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source condition and 10.1162/imag_a_00273
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: stetza_kayser
+  condition: bistable_necker_cube
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: 75s bistable Necker cube perceptual reversal trial
+  task_description: null
+  instructions: null
+  protocol_summary: 75s bistable Necker cube perceptual reversal trial
+  co_modalities:
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Thermistor 0.03–6 Hz filtered/z-scored; source respiratory phase percent and cycle support
+    mask; pupil blink interpolated, exponential detrend, lowpass 8 Hz; source paired 100 Hz, 78.01s arrays, nominal
+    75s stimulus; no ECG.
+  source_locator: Source condition and 10.1038/s41598-026-53388-5
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: pspm_fer02
+  condition: fear_conditioning_day_1
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Fear acquisition and free fixation
+  task_description: null
+  instructions: null
+  protocol_summary: Fear acquisition and free fixation; source recorded marker and trial labels retained.
+  co_modalities:
+  - ecg
+  - gsr
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Native WDQ respiration/ECG/SCR amplifier voltage and 500 Hz binocular pupil diameter (mm), gaze
+    (pixels). Separate source clocks are mapped using actual shared markers with fit diagnostics; no signal resampling.
+    Exact markers and Cogent trial/US flags retained. Later day-3 CS identities are not all released; scheduled US timing
+    is distinguished from recorded markers. Respiratory polarity undocumented.
+  source_locator: https://doi.org/10.5281/zenodo.5573760
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: pspm_fer02
+  condition: fear_conditioning_day_2
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Reminder, extinction and free fixation
+  task_description: null
+  instructions: null
+  protocol_summary: Reminder, extinction and free fixation; source recorded marker and trial labels retained.
+  co_modalities:
+  - ecg
+  - gsr
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Native WDQ respiration/ECG/SCR amplifier voltage and 500 Hz binocular pupil diameter (mm), gaze
+    (pixels). Separate source clocks are mapped using actual shared markers with fit diagnostics; no signal resampling.
+    Exact markers and Cogent trial/US flags retained. Later day-3 CS identities are not all released; scheduled US timing
+    is distinguished from recorded markers. Respiratory polarity undocumented.
+  source_locator: https://doi.org/10.5281/zenodo.5573760
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: pspm_fer02
+  condition: fear_conditioning_day_3
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Reinstatement, re-extinction, generalisation, startle, re-learning and free fixation
+  task_description: null
+  instructions: null
+  protocol_summary: Reinstatement, re-extinction, generalisation, startle, re-learning and free fixation; source recorded
+    marker and trial labels retained.
+  co_modalities:
+  - ecg
+  - gsr
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Native WDQ respiration/ECG/SCR amplifier voltage and 500 Hz binocular pupil diameter (mm), gaze
+    (pixels). Separate source clocks are mapped using actual shared markers with fit diagnostics; no signal resampling.
+    Exact markers and Cogent trial/US flags retained. Later day-3 CS identities are not all released; scheduled US timing
+    is distinguished from recorded markers. Respiratory polarity undocumented.
+  source_locator: https://doi.org/10.5281/zenodo.5573760
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: pspm_doxmem2
+  condition: acquisition
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Classical threat conditioning acquisition
+  task_description: null
+  instructions: null
+  protocol_summary: Classical threat conditioning acquisition; source recorded marker and trial labels retained.
+  co_modalities:
+  - ecg
+  - gsr
+  - emg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Native 1000 Hz WDQ respiration, ECG, SCR, EMG and sound channel; 500 Hz binocular pupil/gaze. Pupil
+    MAT header labels diameter; paper describes area, and physical mm calibration is not established. Paired CS markers
+    map eye/WDQ clocks; day-2 single-marker alignment establishes offset only, not drift. Source values and marker times
+    unchanged; distinguish protocol-derived versus recorded events. Respiratory polarity undocumented.
+  source_locator: https://doi.org/10.5281/zenodo.3460921
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: pspm_doxmem2
+  condition: reminder
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Memory reminder with source doxycycline/placebo group
+  task_description: null
+  instructions: null
+  protocol_summary: Memory reminder with source doxycycline/placebo group; source recorded marker and trial labels retained.
+  co_modalities:
+  - ecg
+  - gsr
+  - emg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Native 1000 Hz WDQ respiration, ECG, SCR, EMG and sound channel; 500 Hz binocular pupil/gaze. Pupil
+    MAT header labels diameter; paper describes area, and physical mm calibration is not established. Paired CS markers
+    map eye/WDQ clocks; day-2 single-marker alignment establishes offset only, not drift. Source values and marker times
+    unchanged; distinguish protocol-derived versus recorded events. Respiratory polarity undocumented.
+  source_locator: https://doi.org/10.5281/zenodo.3460921
+  evidence_tier: adapter_observed
+  details: {}
+- dataset: pspm_doxmem2
+  condition: retention_relearning
+  distribution: local_completion
+  breathing_regime: spontaneous
+  task_domain: cognitive
+  task_name: Retention/extinction and re-learning
+  task_description: null
+  instructions: null
+  protocol_summary: Retention/extinction and re-learning; source recorded marker and trial labels retained.
+  co_modalities:
+  - ecg
+  - gsr
+  - emg
+  - eye_tracking
+  - behavioural_tasks
+  mri_tr_s: null
+  acquisition_params: Native 1000 Hz WDQ respiration, ECG, SCR, EMG and sound channel; 500 Hz binocular pupil/gaze. Pupil
+    MAT header labels diameter; paper describes area, and physical mm calibration is not established. Paired CS markers
+    map eye/WDQ clocks; day-2 single-marker alignment establishes offset only, not drift. Source values and marker times
+    unchanged; distinguish protocol-derived versus recorded events. Respiratory polarity undocumented.
+  source_locator: https://doi.org/10.5281/zenodo.3460921
+  evidence_tier: adapter_observed
+  details: {}

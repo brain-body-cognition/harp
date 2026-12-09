@@ -7,6 +7,7 @@ known_releases:
 - v0.4.3
 - v0.4.4
 - v0.5.0
+- v0.6.0
 issues:
 - id: HARP-E0001
   title: UCLA breath-hold cues used the recording clock
@@ -746,4 +747,543 @@ issues:
   - date: '2026-12-06'
     event: Entered in the register after review of the source evidence.
   reviewed: '2026-12-06'
+  next_action: null
+- id: HARP-E0015
+  title: Schaefer preprocessed arrays have differing elapsed-clock guarantees
+  datasets:
+  - schaefer
+  component: channels
+  fields:
+  - source clock
+  - unit
+  - waveform
+  origin: source_data
+  category: identity_or_release
+  determination: source_limitation
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: Experiments 1–3 delete invalid samples without an aligned elapsed clock. Experiment 5 concatenates scans
+    without a source scan index; 10 single-scan arrays are unambiguous and 80 sections are bounded by corroborating padding
+    and flagged margins.
+  evidence:
+  - source: Schaefer et al. OSF data and analyses_and_figures.m
+    locator: data_exp1.mat through data_exp5.mat
+    url: https://osf.io/nk7zh/
+  values: []
+  affected_scope:
+    description: Experiments 1–5; 251 usable Exp4 and Exp5 sections
+    records: Experiments 1–5; 251 usable Exp4 and Exp5 sections
+  impact: Treating gap-deleted or concatenated arrays as uninterrupted time corrupts respiration–pupil lag estimates.
+  decision: Use Exp4 blocks, exact Exp5 single scans and separately flagged approximate sections; exclude boundary margins
+    and avoid cross-section lags.
+  correction: The native arrays are retained locally; elapsed clocks were assigned only to auditable blocks or supported
+    sections.
+  resolution:
+    source: unchanged
+    working_harp: workaround_applied
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local HARP integration; no new public release.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_schaefer.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Identified and addressed during SL-1309 source audit.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0016
+  title: Spinal Heat pupil and physiology recorders have separate origins
+  datasets:
+  - spinal_heat
+  component: channels
+  fields:
+  - source clock
+  - unit
+  - waveform
+  origin: source_data
+  category: unit_or_convention
+  determination: source_limitation
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: The source EyeLink and physiology time axes begin approximately 12–20 seconds apart; several pupil traces
+    have insufficient or conflicting heat-marker evidence. Eye tracker hardware model differs between the paper and sidecars.
+  evidence:
+  - source: OpenNeuro ds004926 v1.3.1
+    locator: derivatives/*/physio TSV and JSON files
+    url: https://doi.org/10.18112/openneuro.ds004926.v1.3.1
+  values: []
+  affected_scope:
+    description: 320 runs, 313 pupil traces; 308 aligned, five retained unaligned, seven absent
+    records: 320 runs, 313 pupil traces; 308 aligned, five retained unaligned, seven absent
+  impact: Aligning by first sample gives a spurious lag of roughly a recording-start offset.
+  decision: Use shared heat markers or independently verified BIDS scanner-relative timing.
+  correction: Per-run pupil alignment and residual evidence preserved, and only verified clocks entered the shared run
+    grid.
+  resolution:
+    source: unchanged
+    working_harp: workaround_applied
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local HARP integration; no new public release.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_spinal_heat.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Identified and addressed during SL-1309 source audit.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0017
+  title: BBBD Experiment 5 pupil derivatives omitted from prior HARP archive
+  datasets:
+  - bbbd
+  component: channels
+  fields:
+  - source clock
+  - unit
+  - waveform
+  origin: harp_adapter
+  category: scope_selection
+  determination: confirmed_error
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: The original experiment5.zip includes a matched 128 Hz pupil derivative for each of 288 runs. Previous
+    HARP ingestion had respiration, ECG and EEG but no pupil channel. Pupil files contain 2–4 more trailing samples than
+    the respiration files.
+  evidence:
+  - source: BBBD Experiment 5 raw BIDS archive
+    locator: experiment5.zip; matching physio and pupil derivative TSVs
+  values: []
+  affected_scope:
+    description: 288 runs across 48 source participants
+    records: 288 runs across 48 source participants
+  impact: The previous archive could not support paired pupil–respiration analyses.
+  decision: Retain the native pupil clock, units and full source length; preserve the existing run identifiers and previously
+    ingested channels.
+  correction: BBBD Exp5 pupil overlay adds one pupil channel to each existing run.
+  resolution:
+    source: not_applicable
+    working_harp: corrected
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local HARP integration; no new public release.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_bbbd_exp5.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Identified and addressed during SL-1309 source audit.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0018
+  title: Stetza and Kayser data release has an extra source participant
+  datasets:
+  - stetza_kayser
+  component: channels
+  fields:
+  - source clock
+  - unit
+  - waveform
+  origin: between_sources
+  category: participant_count
+  determination: source_conflict
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: Released arrays contain 21 source IDs (504 paired trial arrays); the published analysis reports final
+    N=20 among 32 recruited. The release alone does not identify the extra analysis exclusion.
+  evidence:
+  - source: Zenodo 17868201 and article
+    locator: Eye_data.mat and Resp_data.mat; paper final analysis sample
+    url: https://doi.org/10.5281/zenodo.17868201
+  - source: Published article
+    locator: Participant count and respiration phase methods
+    url: https://doi.org/10.1038/s41598-026-53388-5
+  values: []
+  affected_scope:
+    description: 21 source IDs, 504 paired trial arrays
+    records: 21 source IDs, 504 paired trial arrays
+  impact: A reproduction cannot assume that the released 21 IDs equal the article final 20.
+  decision: Retain all source IDs and predefine any analysis exclusion separately.
+  correction: Native 100 Hz paired traces and source phase/mask are retained.
+  resolution:
+    source: unchanged
+    working_harp: unaffected
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local HARP integration; no new public release.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_stetza.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Identified and addressed during SL-1309 source audit.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0019
+  title: VitalDB Primus waveforms have heterogeneous recorded gains
+  datasets:
+  - vitaldb
+  component: channels
+  fields:
+  - unit
+  - source_unit
+  - calibration_evidence
+  - waveform
+  origin: source_data
+  category: unit_or_convention
+  determination: source_conflict
+  evidence_status: verified_against_source_data
+  severity: high
+  observation: The API nominally labels Primus/CO2 mmHg. In the selected 438 CO2 tracks, 368 are consistent with stored
+    0.1 units/code (effective mbar), 59 with 0.075 mmHg/code, and 11 are ambiguous. In 436 AWP tracks, 357 are consistent
+    with 0.1/−20, 59 with 0.1064/−22, 2 with 0.01/0, and 18 ambiguous.
+  evidence:
+  - source: VitalDB metrology atlas
+    locator: Primus waveform gains; comparisons with recorded numeric ETCO2 and PIP
+    url: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
+  - source: VitalDB exact source API values
+    locator: Selected 441-case slice; quantisation and waveform-peak to paired Primus ETCO2 audit
+    url: https://api.vitaldb.net/trks
+  values: []
+  affected_scope:
+    description: 438 CO2 and 436 AWP tracks in the 441-case local slice
+    records: 438 CO2 and 436 AWP tracks in the 441-case local slice
+  impact: A blanket mbar-to-mmHg conversion makes already-mmHg traces about 25% too small; erroneous AWP gains can bias
+    ventilation gates.
+  decision: Convert mbar CO2 to mmHg only for mbar-classified cases; leave independently identified mmHg tracks unscaled.
+    Review ambiguous cases separately. For AWP, consult explicit per-track gain evidence before using an absolute threshold.
+  correction: The adapter preserves every released sample and exposes effective unit, source nominal unit and calibration
+    evidence. AWP correction recipes are recorded for the identified nonstandard families; no hidden rescaling.
+  resolution:
+    source: unchanged
+    working_harp: workaround_applied
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Corrected in local HARP; no public waveform release.
+  checks: []
+  links:
+    code:
+    - harp_adapters/vitaldb.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Full selected-case VitalDB source repair and independent exact-value audit.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0024
+  title: Canterbury CPAP and PEEP circumference bands exhibit rotary-spool stiction and one frozen PEEP recording
+  datasets:
+  - cpap
+  - peep
+  component: channels
+  fields:
+  - chest_mm
+  - abdomen_mm
+  - flow_l_s
+  origin: source_data
+  category: unit_or_convention
+  determination: source_limitation
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: In both `cpap` and `peep`, `chest_mm` and `abdomen_mm` come from spring-loaded inelastic tape measures coupled to rotary encoders rather than inductance belts, producing static-friction zero-step plateaus and a 150–440 ms mechanical lag behind Venturi lung inflation. In `peep_44` (Subject 44), both `chest_mm` and `abdomen_mm` are completely frozen at 108 mm across all 119,786 samples while Venturi `flow_l_s` remains intact.
+  evidence:
+  - source: University of Canterbury acquisition hardware documentation and HARP/phrenic-lab cross-sensor audit
+    locator: Live v0.5.0 waveform verification on peep_44 (119,786 samples at constant 108 mm) and rotary-spool zero-step audit
+  values:
+  - label: peep_44 chest_mm and abdomen_mm zero-step fraction
+    original: '1.0000 (constant 108 mm)'
+    corrected: '90 valid breaths from flow_l_s'
+  - label: Typical rotary-spool mechanical lag behind Venturi flow
+    original: null
+    corrected: 150–440 ms
+  affected_scope:
+    description: All 80 PEEP recordings and 269 CPAP recordings carrying chest_mm and abdomen_mm, plus frozen tape channels on peep_44.
+    records: 349 runs (peep_44 frozen)
+  impact: Treating rotary-encoder circumference bands as zero-lag elastic belts inflates cross-sensor timing error and causes false breath misses on `peep_44`.
+  decision: Use `airflow` (`flow_l_s`) as the primary respiratory timing reference in `cpap` and `peep`, account for rotary-spool stiction and lag when benchmarking circumference bands, and exclude `peep_44` circumference channels as a hardware fault.
+  correction: HARP preserves all native 100 Hz samples verbatim and extracts `breaths` from calibrated Venturi `flow_l_s` (90 breaths on `peep_44`).
+  resolution:
+    source: unchanged
+    working_harp: unaffected
+    release: unaffected
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Present in public v0.5.0; `breaths` already uses Venturi `flow_l_s`.
+  checks:
+  - id: peep_44_channels_and_flow_breaths
+    kind: sql_equals
+    description: Confirm peep_44 carries both circumference channels alongside 90 airflow-derived breaths.
+    sql: SELECT count(*), count(*) FILTER (WHERE channel = 'chest_mm'), count(*) FILTER (WHERE channel = 'abdomen_mm'), (SELECT count(*) FROM breaths WHERE run_id = 'peep_44') FROM channels WHERE run_id = 'peep_44' AND channel IN ('chest_mm', 'abdomen_mm')
+    expected:
+    - - 2
+      - 1
+      - 1
+      - 90
+  links: {}
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Verified peep_44 frozen circumference channels and rotary-spool stiction against public v0.5.0.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0020
+  title: VitalDB prior adapter omitted ventilation and drug-monitoring tracks and clinical case table
+  datasets:
+  - vitaldb
+  component: channels
+  fields:
+  - airway_pressure
+  - irregular_tracks.parquet
+  - cases.parquet
+  - has_roc_rate_track
+  origin: harp_adapter
+  category: scope_selection
+  determination: confirmed_error
+  evidence_status: verified_against_source_data
+  severity: high
+  observation: The existing zero-recorded-NMB-bolus subset omitted native AWP, Primus ETCO2, SpO2, BIS, volatile/dexmedetomidine
+    numerics and the selected clinical case table; the source contains these tracks with variable coverage.
+  evidence:
+  - source: VitalDB API track manifest and case table
+    locator: 441 selected cases; all available requested channels and case metadata
+    url: https://api.vitaldb.net/trks
+  values: []
+  affected_scope:
+    description: 441 selected cases, 422 source patients
+    records: 441 selected cases, 422 source patients
+  impact: The prior archive could not reproduce ventilation screening or paper descriptive tables without fetching separate
+    source metadata.
+  decision: Include all available requested tracks and the filtered clinical case table; record presence of the ROC_RATE
+    track separately from zero bolus totals.
+  correction: Native AWP and irregular tracks added; cases.parquet includes the 441 clinical records and the ROC_RATE
+    flag. Exact native values and timestamps independently read back.
+  resolution:
+    source: not_applicable
+    working_harp: corrected
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Corrected in local HARP; no public waveform release.
+  checks: []
+  links:
+    code:
+    - harp_adapters/vitaldb.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Full selected-case VitalDB source repair and independent exact-value audit.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0021
+  title: FER02 source clocks cannot be matched in one session
+  datasets:
+  - pspm_fer02
+  component: runs
+  fields:
+  - pupil_clock_alignment
+  - sync_max_abs_residual_s
+  - protocol_ordinal_valid
+  origin: source_data
+  category: identity_or_release
+  determination: source_limitation
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: The v1.1.0 added WDQ file for source subject 14 day 2 lacks markerinfo and its 35 marker times are incompatible
+    with the same-named pupil recording (maximum ordinal affine residual about 19.7 s). Three other source sessions have
+    incomplete marker coverage; two pupil recordings end before fixation.
+  evidence:
+  - source: FER02 Zenodo v1.1.0 MATLAB files and CHANGES
+    locator: WDQ/pupil/Cogent source marker vectors
+    url: https://doi.org/10.5281/zenodo.5573760
+  values: []
+  affected_scope:
+    description: 218 WDQ sessions, 215 pupil files; 214 verified pairs
+    records: 218 WDQ sessions, 215 pupil files; 214 verified pairs
+  impact: An assumed paired clock would generate false respiratory–pupil/cardiac lag measurements; unmatched Cogent labels
+    cannot be assigned elapsed times.
+  decision: Keep the incompatible WDQ/pupil traces as separate runs and retain Cogent labels without mapped onset. Reconstruct
+    incomplete common marker sequences only where verified.
+  correction: Native source marker vectors and affine diagnostics retained; maximum residual 4.33 ms over the 214 verified
+    pairs.
+  resolution:
+    source: unchanged
+    working_harp: workaround_applied
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local source harmonisation; public candidate only.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_pspm_fer02.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Verified in SL-1309 supplementary PsPM source intake.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0025
+  title: StudyForrest (ds000113) upstream respiratory column duplicates cardiac pulse oximeter bit-for-bit
+  datasets:
+  - ds000113
+  component: channels
+  fields:
+  - respiratory
+  - cardiac
+  origin: source_data
+  category: duplicated_records
+  determination: confirmed_error
+  evidence_status: verified_against_source_data
+  severity: high
+  observation: Across all 238 adult cardresp recordings in OpenNeuro ds000113 v1.3.0 (112 ses-movie runs and 126 ses-localizer
+    runs), column 3 (respiratory) of the raw *_recording-cardresp_physio.tsv.gz file is bit-for-bit identical to column 2
+    (cardiac, pulse oximeter). phrenic v0.7.0 cohort QC flagged cardiac-lock splitting (~60-86 bpm, 91.7% breath QC attrition)
+    automatically during the v0.6.0 sweep.
+  evidence:
+  - source: OpenNeuro ds000113 v1.3.0 raw BIDS physio TSV files
+    locator: sub-*/ses-*/func/*_recording-cardresp_physio.tsv.gz (238 of 238 runs, np.array_equal(cardiac, respiratory) == True)
+    url: https://doi.org/10.18112/openneuro.ds000113.v1.3.0
+  values: []
+  affected_scope:
+    description: All 238 staged ds000113 runs (112 movie, 126 localizer)
+    records: 238 runs (100% of ds000113)
+  impact: Treating the upstream respiratory column as a respiration belt produces cardiac-rate (~60-86 bpm) false cycles instead
+    of breathing timing.
+  decision: Preserve raw upstream files honestly in archival records, surface the corruption clearly in HARP errata and sensor_qc,
+    and exclude ds000113 from respiratory timing analyses until an uncorrupted upstream release is available.
+  correction: Removed ds000113 from harp-public v0.6.0; retained raw files in internal archive with zero derived breaths and
+    sensor_qc marked unusable.
+  resolution:
+    source: unchanged
+    working_harp: corrected
+    release: corrected
+    affected_releases:
+    - v0.5.0
+    corrected_in_release: v0.6.0
+    release_boundary: Removed from harp-public v0.6.0; v0.5.0 remains immutable with this erratum documented.
+  checks: []
+  links:
+    code:
+    - reextract_phrenic_v06.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-09'
+    event: Discovered automatically by phrenic v0.7.0 cohort QC and verified bit-for-bit across all 238 raw OpenNeuro ds000113
+      v1.3.0 physio TSV files.
+  - date: '2026-12-09'
+    event: Removed ds000113 from harp-public v0.6.0.
+  reviewed: '2026-12-09'
+  next_action: null
+- id: HARP-E0022
+  title: DoxMem2 identifiers and eye files differ between Zenodo revisions
+  datasets:
+  - pspm_doxmem2
+  component: runs
+  fields:
+  - source_release
+  - participant_id
+  origin: source_documentation
+  category: identity_or_release
+  determination: source_limitation
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: The v1.0.1 source CHANGES explicitly documents an eye-tracker correction and that subject numbering is
+    not consistent between revisions.
+  evidence:
+  - source: DoxMem2 source CHANGES
+    locator: v1.0.1 revision history
+    url: https://doi.org/10.5281/zenodo.3460921
+  - source: Original DoxMem2 source release
+    locator: v1.0.0 archive
+    url: https://doi.org/10.5281/zenodo.3441716
+  values: []
+  affected_scope:
+    description: 79 source participants × 3 sessions
+    records: 79 source participants × 3 sessions
+  impact: Combining revised eye data and original WDQ files by subject number can mispair recordings.
+  decision: Use corrected v1.0.1 as a self-contained version; keep the original version separately and do not crosswalk
+    IDs without source evidence.
+  correction: HARP harmonises only the corrected release; both source archives retained with hashes.
+  resolution:
+    source: unchanged
+    working_harp: workaround_applied
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local source harmonisation; public candidate only.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_pspm_doxmem2.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Verified in SL-1309 supplementary PsPM source intake.
+  reviewed: '2026-12-08'
+  next_action: null
+- id: HARP-E0023
+  title: DoxMem2 clock evidence varies by session; pupil units differ between source and paper
+  datasets:
+  - pspm_doxmem2
+  component: channels
+  fields:
+  - unit
+  - eye_sync_status
+  - eye_sync_residual_max_s
+  - marker_metadata_status
+  origin: between_sources
+  category: unit_or_convention
+  determination: source_conflict
+  evidence_status: verified_against_source_data
+  severity: medium
+  observation: The paper describes pupil area, while the released pupil headers use diameter without a physical mm calibration.
+    The reminder sessions have only one common CS marker. One multi-marker WDQ vector also has 45 marker times but 43
+    constant metadata labels, and its clock residual reaches about 79 ms.
+  evidence:
+  - source: DoxMem2 corrected native MAT files
+    locator: Pupil and WDQ metadata, source markers and sample clock
+    url: https://doi.org/10.5281/zenodo.3460921
+  - source: Bach et al. (2019)
+    locator: Psychophysiological recording methods
+    url: https://doi.org/10.1523/JNEUROSCI.1285-19.2019
+  values: []
+  affected_scope:
+    description: 237 source sessions; 79 reminder single-marker fits; 1 multi-marker outlier
+    records: 237 source sessions; 79 reminder single-marker fits; 1 multi-marker outlier
+  impact: A single marker estimates only offset and cannot validate drift. Treating source pupil as physical mm, or ignoring
+    a high-residual clock, risks misleading comparisons.
+  decision: Use the recorded unit label without invented conversion; distinguish single-marker and high-residual timing
+    from ordinary multi-marker fits, and check eye/SCR quality flags.
+  correction: Native sample arrays, all marker times and source label vectors retained; no imputation of mismatched label
+    vectors.
+  resolution:
+    source: unchanged
+    working_harp: workaround_applied
+    release: not_applicable
+    affected_releases: []
+    corrected_in_release: null
+    release_boundary: Local source harmonisation; public candidate only.
+  checks: []
+  links:
+    code:
+    - harp_adapters/sl1309_pspm_doxmem2.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-08'
+    event: Verified in SL-1309 supplementary PsPM source intake.
+  reviewed: '2026-12-08'
   next_action: null

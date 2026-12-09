@@ -81,7 +81,7 @@ uv run python download_data.py --out data/harp
 ```python
 from harp import Archive
 
-with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.5.0") as archive:
+with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.6.0") as archive:
     run = "ds002785_sub-0001_task-anticipation_acq-seq_recording-respcardiac"
     belt = archive.read_waveform(run, "respiratory")
     print(belt.attrs["fs_hz"], belt.attrs["unit"])

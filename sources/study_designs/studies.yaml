@@ -187,8 +187,10 @@ studies:
   mri_tr_s_summary: null
   inclusion_exclusion: Randomly selected adult ICU patient recordings extracted from MIMIC-II at Beth
     Israel Deaconess Medical Center (Boston, USA) with concurrent PPG, ECG, and thoracic impedance signals
-  preprocessing_notes: Waveforms sampled at 125 Hz; individual breaths manually annotated by two independent
-    annotators from the impedance respiration signal
+  preprocessing_notes: Waveforms sampled at 125 Hz with individual breaths manually annotated by two independent
+    annotators from thoracic impedance (`RESP`). Impedance traces frequently clip into flat-topped peaks
+    requiring midpoint localization, and ICU ECG–RSA coupling can invert under critical illness or mechanical
+    ventilation so standalone single-lead ECG respiratory polarity cannot be inferred from RSA phase
   source_locator: PhysioNet BIDMC v1.0.0 & Pimentel et al. (2017) IEEE TBME
   evidence_tier: primary_fulltext
   details:
@@ -532,9 +534,10 @@ studies:
   mri_tr_s_summary: null
   inclusion_exclusion: Healthy adults tested under University of Canterbury HREC approval; demographic
     questionnaire records age, sex, height, weight, smoking/vaping, and asthma history
-  preprocessing_notes: Bi-directional Venturi signals combined in post-collection processing at 100 Hz;
+  preprocessing_notes: Bi-directional Venturi signals combined in post-collection processing at 100 Hz with
     calibrated flow (L/s, inspiration positive), tidal volume (L), airway pressure (cmH2O), and chest/abdominal
-    circumference (mm)
+    circumference (mm). Circumference bands are spring-loaded mechanical tape measures on rotary spools that
+    exhibit static-friction zero-step plateaus and 150–440 ms mechanical lag behind Venturi lung inflation (see HARP-E0024)
   source_locator: PhysioNet Pressure, flow, and dynamic thoraco-abdominal circumferences v1.0.0, Abstract
   evidence_tier: source_documentation
   details:
@@ -1165,7 +1168,9 @@ studies:
   inclusion_exclusion: 80 adult volunteers under University of Canterbury HREC 2023/04/LR-PS; self-reported
     questionnaire records sex, age, height, weight, chest width/depth, asthma, smoking, and vaping history
   preprocessing_notes: 100 Hz calibrated flow (L/s, inspiration positive), gauge pressure (cmH2O), tidal
-    volume (L), and chest/abdominal displacement (mm) plus 50 Hz global EIT aeration
+    volume (L), and chest/abdominal displacement (mm) plus 50 Hz global EIT aeration. Circumference bands are
+    spring-loaded rotary-spool tape measures showing static-friction plateaus and 150–440 ms lag behind Venturi
+    flow, and `peep_44` has both tapes completely frozen at 108 mm while airflow remains intact (see HARP-E0024)
   source_locator: PhysioNet Respiratory dataset from PEEP study with expiratory occlusion v1.0.0, Abstract
   evidence_tier: source_documentation
   details:
@@ -1490,7 +1495,9 @@ studies:
   inclusion_exclusion: Volunteers providing informed consent under Gdańsk University of Technology Ethics
     Commission approval RN 2/2025
   preprocessing_notes: Deposited traces carry 4-class respiratory phase labels (0 = inhalation, 1 = retention
-    after exhale, 2 = exhalation, 3 = retention after inhale); raw unnormalised CSVs staged in HARP
+    after exhale, 2 = exhalation, 3 = retention after inhale) with raw unnormalised CSVs staged in HARP. Low-rate
+    10 Hz tensometer traces produce rounded troughs that can be mistaken for flat holds unless low-rate sampling
+    curvature is accounted for
   source_locator: Szymański et al. (2025) Scientific Data, Methods & Data Records (PMC11865572)
   evidence_tier: primary_fulltext
   details:
@@ -1866,25 +1873,29 @@ studies:
 - dataset: vitaldb
   distribution: local_completion
   title: VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients
-  citation_keys: []
+  citation_keys:
+  - lee2022vitaldb
+  - lee2022vitaldb_data
   primary_doi: 10.1038/s41597-022-01411-5
   dataset_doi: 10.13026/czw8-9p62
   source_url: https://doi.org/10.13026/czw8-9p62
   setting: operating_room
-  population: Non-cardiac (general, thoracic, urological, gynaecological) surgical patients at Seoul National
-    University Hospital
+  population: Non-cardiac (general, thoracic, urological, gynaecological) surgical patients at Seoul National University
+    Hospital
   clinical_status: clinical
   coverage_scope: filtered_subset
-  selection_rule: 441 surgical cases (422 adult patients) with 62.5 Hz capnography, 500 Hz ECG/PPG and zero recorded neuromuscular-blocker bolus from the 6,388 cases in full VitalDB.
-  reported_n: 6,388 surgical cases in full VitalDB (7,051 screened); HARP local completion selects 441
-    cases (422 patients) with zero recorded neuromuscular-blocker bolus
+  selection_rule: 441 surgical cases (422 source patients) selected from 6,388 cases by intraop_rocu and intraop_vecu
+    both zero or missing (missing treated as zero). All cases retained regardless of availability of specific waveform
+    or infusion tracks; 438 native CO2 and 436 airway-pressure waveforms.
+  reported_n: 6,388 surgical cases in full VitalDB (7,051 screened); HARP selects 441 cases from 422 source patients;
+    18 have an Orchestra/ROC_RATE track.
   age_summary: Full VitalDB median 59 years [IQR 48–68]; HARP zero-NMB subset mean 54.7 years (range 0.7–90.0)
   posture: null
   respiratory_sensor_family:
   - sidestream_capnography
   sensor_placement: Anaesthesia breathing circuit sidestream capnography
-  hardware_model: Dräger Primus anaesthesia machine (62.5 Hz CO2 waveform) and GE Healthcare TramRac-4A
-    / Solar 8000M patient monitor (500 Hz ECG and PPG)
+  hardware_model: Dräger Primus anaesthesia machine (62.5 Hz CO2 and airway pressure) and GE Healthcare TramRac-4A /
+    Solar 8000M monitor (500 Hz ECG and PPG)
   airflow_calibrated: false
   co_modalities:
   - ecg
@@ -1894,24 +1905,26 @@ studies:
   mri_scanner: null
   mri_field_strength_t: null
   mri_tr_s_summary: null
-  inclusion_exclusion: Prospective non-cardiac surgical cases under general anaesthesia, spinal anaesthesia,
-    or sedation/analgesia (Aug 2016–Jun 2017); excluded local anaesthesia (239), incomplete recordings
-    (279), and essential track loss (145); HARP adapter filters to zero recorded NMB bolus (mechanical
-    vs spontaneous ventilation remains unconfirmed)
-  preprocessing_notes: 'Multi-rate intraoperative waveforms: 62.5 Hz CO2 (mmHg) from Dräger Primus and
-    500 Hz ECG/PPG from GE TramRac-4A; 73 perioperative clinical metadata fields retained in phenotype_details'
-  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) &
-    PhysioNet VitalDB v1.0.0
+  inclusion_exclusion: Prospective non-cardiac surgical cases under general anaesthesia, spinal anaesthesia, or sedation/analgesia
+    (Aug 2016–Jun 2017); excluded local anaesthesia (239), incomplete recordings (279), and essential track loss (145);
+    HARP adapter filters to zero recorded NMB bolus (mechanical vs spontaneous ventilation remains unconfirmed)
+  preprocessing_notes: 'Lossless API waveform values and irregular monitor/pump timestamps preserved. Source nominal
+    CO2 unit is mmHg; empirical native gain family is recorded per track: 368 effective mbar, 59 mmHg, 11 ambiguous.
+    AWP is nominal mbar (hPa), with per-record gain caveat. Filtered clinical cases and rocuronium infusion-track presence
+    in supplementary/vitaldb/cases.parquet.'
+  source_locator: Lee et al. (2022) Scientific Data, Methods & Data Records (Table 1–2; PMC9178032) & PhysioNet VitalDB
+    v1.0.0
   evidence_tier: primary_fulltext
   details:
     access_terms: CC BY-NC-SA 4.0
     adapter_module: harp_adapters/vitaldb.py
     institution: Seoul National University Hospital, Seoul, Korea
+    clinical_case_table: supplementary/vitaldb/cases.parquet
+    native_primus_gain_evidence: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
   evidence:
   - scope: study
     field: hardware_model
-    value: Dräger Primus anaesthesia machine (62.5 Hz gas waves) + GE Healthcare TramRac-4A / Solar 8000M
-      (500 Hz ECG/PPG)
+    value: Dräger Primus anaesthesia machine (62.5 Hz gas waves) + GE Healthcare TramRac-4A / Solar 8000M (500 Hz ECG/PPG)
     source_locator: Lee et al. 2022, Data Records Table 2
     evidence_tier: primary_fulltext
     source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9178032/
@@ -1923,11 +1936,19 @@ studies:
     source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9178032/
   - scope: study
     field: inclusion_exclusion
-    value: General, thoracic, urological, and gynaecological surgeries; excluded local anaesthesia (239),
-      incomplete (279), essential track loss (145)
+    value: General, thoracic, urological, and gynaecological surgeries; excluded local anaesthesia (239), incomplete
+      (279), essential track loss (145)
     source_locator: Lee et al. 2022, Methods (Study population)
     evidence_tier: primary_fulltext
     source_url_or_path: https://pmc.ncbi.nlm.nih.gov/articles/PMC9178032/
+  - scope: study
+    field: preprocessing_notes
+    value: 'Lossless API waveform values and irregular monitor/pump timestamps preserved. Source nominal CO2 unit is
+      mmHg; empirical native gain family is recorded per track: 368 effective mbar, 59 mmHg, 11 ambiguous. AWP is nominal
+      mbar (hPa), with per-record gain caveat. Filtered clinical cases and rocuronium infusion-track presence in supplementary/vitaldb/cases.parquet.'
+    source_locator: Source API track quantisation and matched numeric ETCO2; independent HARP repair readback
+    evidence_tier: adapter_observed
+    source_url_or_path: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
 - dataset: wand
   distribution: local_completion
   title: Welsh Advanced Neuroimaging Database (WAND, 7T session 6)
@@ -2293,3 +2314,362 @@ studies:
     source_locator: Soroka et al. 2025 & harp_adapters/soroka.py
     evidence_tier: source_documentation
     source_url_or_path: https://doi.org/10.1016/j.cub.2025.05.008
+- dataset: schaefer
+  distribution: local_completion
+  title: 'The pupillary respiratory‐phase response: pupil size is smallest around inhalation onset and largest during
+    exhalation'
+  citation_keys:
+  - schaefer2025pupil
+  primary_doi: 10.1113/jp287205
+  dataset_doi: null
+  source_url: https://osf.io/nk7zh/
+  setting: mixed
+  population: Adults in controlled breathing and MRI experiments; congenital anosmia and normosmia in Exp5
+  clinical_status: mixed_healthy_and_clinical
+  coverage_scope: filtered_subset
+  selection_rule: Exp4 all 161 aligned blocks; Exp5 10 exact single scans plus 80 source sections with phase-NaN-supported
+    cuts and boundary margins; Exp1–3 gap-deleted arrays and one shortened Exp5 concatenation not used as elapsed-time
+    waveforms.
+  reported_n: 55 source IDs Exp4; 33 source IDs usable Exp5; experiment IDs not assumed independent persons
+  age_summary: null
+  posture: mixed
+  respiratory_sensor_family:
+  - uncalibrated_airflow
+  sensor_placement: Source airflow-derived respiratory phase; raw airflow waveform not in release
+  hardware_model: BreathMetrics phase processing; acquisition details in paper
+  airflow_calibrated: false
+  co_modalities:
+  - eye_tracking
+  - behavioural_tasks
+  - fmri
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: Exp4 all 161 aligned blocks; Exp5 10 exact single scans plus 80 source sections with phase-NaN-supported
+    cuts and boundary margins; Exp1–3 gap-deleted arrays and one shortened Exp5 concatenation not used as elapsed-time
+    waveforms.
+  preprocessing_notes: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270
+    degrees respiratory airflow landmarks; no raw cardiac stream.
+  source_locator: Source deposit and paper DOI 10.1113/jp287205; continuous array audit
+  evidence_tier: adapter_observed
+  details:
+    licence_note: CC BY 4.0 OSF metadata; view-only deposit held locally
+  evidence:
+  - scope: study
+    field: preprocessing_notes
+    value: Exp4 60 Hz, Exp5 100 Hz phase/pupil z/mm/px where present; source NaNs preserved, 0/90/180/270 degrees respiratory
+      airflow landmarks; no raw cardiac stream.
+    source_locator: Released data structure and publication methods
+    evidence_tier: adapter_observed
+    source_url_or_path: https://osf.io/nk7zh/
+  - scope: study
+    field: reported_n
+    value: 55 source IDs Exp4; 33 source IDs usable Exp5; experiment IDs not assumed independent persons
+    source_locator: Released files; independent source/run catalogue counts
+    evidence_tier: adapter_observed
+    source_url_or_path: https://osf.io/nk7zh/
+- dataset: kluger
+  distribution: local_completion
+  title: A Dynamic Link between Respiration and Arousal
+  citation_keys:
+  - kluger2024arousal
+  primary_doi: 10.1523/jneurosci.1173-24.2024
+  dataset_doi: null
+  source_url: https://osf.io/ysb3g/
+  setting: laboratory
+  population: Healthy adult participants in rest, breathing manipulation and visual detection paradigms
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 63 distinct source IDs; 56 rest runs, 54 deep/normal runs, 180 visual task blocks; overlapping participant
+    IDs, 25 paired rest/task
+  age_summary: null
+  posture: seated
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  sensor_placement: Chest respiratory effort belt
+  hardware_model: BIOPAC belt and EyeLink eye tracker
+  airflow_calibrated: false
+  co_modalities:
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: All released FieldTrip continuous channels share 600 Hz time grid. Chest belt filtered, polarity
+    undocumented; right pupil area in uncalibrated source units, raw and interpolated/cleaned pupil variants; no cardiac
+    channel released.
+  source_locator: Source deposit and paper DOI 10.1523/jneurosci.1173-24.2024; continuous array audit
+  evidence_tier: adapter_observed
+  details:
+    licence_note: Public OSF deposit; no explicit data licence; local only
+  evidence:
+  - scope: study
+    field: preprocessing_notes
+    value: All released FieldTrip continuous channels share 600 Hz time grid. Chest belt filtered, polarity undocumented;
+      right pupil area in uncalibrated source units, raw and interpolated/cleaned pupil variants; no cardiac channel
+      released.
+    source_locator: Released data structure and publication methods
+    evidence_tier: adapter_observed
+    source_url_or_path: https://osf.io/ysb3g/
+  - scope: study
+    field: reported_n
+    value: 63 distinct source IDs; 56 rest runs, 54 deep/normal runs, 180 visual task blocks; overlapping participant
+      IDs, 25 paired rest/task
+    source_locator: Released files; independent source/run catalogue counts
+    evidence_tier: adapter_observed
+    source_url_or_path: https://osf.io/ysb3g/
+- dataset: spinal_heat
+  distribution: local_completion
+  title: Reliability of task-based fMRI in the dorsal horn of the human spinal cord
+  citation_keys:
+  - dabbagh2024spinal
+  primary_doi: 10.1162/imag_a_00273
+  dataset_doi: 10.18112/openneuro.ds004926.v1.3.1
+  source_url: https://openneuro.org/datasets/ds004926/versions/1.3.1
+  setting: mri_scanner
+  population: 40 participants recorded on two consecutive days for spinal heat pain fMRI reliability
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 40 source participants; 320 physiology runs, 313 released pupil traces, 308 safely aligned (39 participants
+    across both days).
+  age_summary: null
+  posture: supine
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  sensor_placement: Respiratory belt; polarity and physical scale not specified
+  hardware_model: Belt and EyeLink pupil; source eye sidecar EyeLink II CL v5.15, article EyeLink 1000 Plus (conflicting
+    model metadata)
+  airflow_calibrated: false
+  co_modalities:
+  - fmri
+  - ecg
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common heat
+    markers, cross-checked against source events/TR when available; unverified time alignments remain unpaired.
+  source_locator: Source deposit and paper DOI 10.1162/imag_a_00273; continuous array audit
+  evidence_tier: adapter_observed
+  details:
+    licence_note: CC0 1.0 (OpenNeuro dataset_description.json)
+  evidence:
+  - scope: study
+    field: preprocessing_notes
+    value: Released physiology 1000 Hz and processed pupil 100 Hz. Eye clock origins mapped by common heat markers, cross-checked
+      against source events/TR when available; unverified time alignments remain unpaired.
+    source_locator: Released data structure and publication methods
+    evidence_tier: adapter_observed
+    source_url_or_path: https://openneuro.org/datasets/ds004926/versions/1.3.1
+  - scope: study
+    field: reported_n
+    value: 40 source participants; 320 physiology runs, 313 released pupil traces, 308 safely aligned (39 participants
+      across both days).
+    source_locator: Released files; independent source/run catalogue counts
+    evidence_tier: adapter_observed
+    source_url_or_path: https://openneuro.org/datasets/ds004926/versions/1.3.1
+- dataset: stetza_kayser
+  distribution: local_completion
+  title: Spontaneous perceptual reversals are accompanied by systematic changes in pupil size but not respiration phase
+  citation_keys:
+  - stetza2026reversal
+  primary_doi: 10.1038/s41598-026-53388-5
+  dataset_doi: 10.5281/zenodo.17868201
+  source_url: https://doi.org/10.5281/zenodo.17868201
+  setting: laboratory
+  population: Adult volunteers performing the Necker cube perceptual-reversal task
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 32 recruited per paper, 21 released source IDs, published final N=20; all 504 released trial arrays retained
+  age_summary: null
+  posture: seated
+  respiratory_sensor_family:
+  - nasal_oronasal_thermistor
+  sensor_placement: Temperature-sensitive thermistor on modified oxygen mask
+  hardware_model: Littelfuse GT102B1K, BioSemi ActiveTwo, EyeLink 1000 left-eye diameter
+  airflow_calibrated: false
+  co_modalities:
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: null
+  preprocessing_notes: Thermistor 0.03–6 Hz filtered/z-scored; source respiratory phase percent and cycle support mask;
+    pupil blink interpolated, exponential detrend, lowpass 8 Hz; source paired 100 Hz, 78.01s arrays, nominal 75s stimulus;
+    no ECG.
+  source_locator: Source deposit and paper DOI 10.1038/s41598-026-53388-5; continuous array audit
+  evidence_tier: adapter_observed
+  details:
+    licence_note: Open Zenodo MIT software deposit; raw-data redistribution scope unconfirmed
+  evidence:
+  - scope: study
+    field: preprocessing_notes
+    value: Thermistor 0.03–6 Hz filtered/z-scored; source respiratory phase percent and cycle support mask; pupil blink
+      interpolated, exponential detrend, lowpass 8 Hz; source paired 100 Hz, 78.01s arrays, nominal 75s stimulus; no
+      ECG.
+    source_locator: Released data structure and publication methods
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.17868201
+  - scope: study
+    field: reported_n
+    value: 32 recruited per paper, 21 released source IDs, published final N=20; all 504 released trial arrays retained
+    source_locator: Released files; independent source/run catalogue counts
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.17868201
+- dataset: pspm_fer02
+  distribution: local_completion
+  title: PsPM-FER02 — threat conditioning and return of fear
+  citation_keys:
+  - zimmermann2020fear
+  - zimmermann2021fer02
+  primary_doi: 10.1101/lm.050211.119
+  dataset_doi: 10.5281/zenodo.5573760
+  source_url: https://doi.org/10.5281/zenodo.5573760
+  setting: laboratory
+  population: Healthy unmedicated adults in a repeated three-session threat-conditioning and return-of-fear study
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 74 source participants; 218 source sessions (219 HARP runs), 215 pupil files, 214 synchronised pupil/respiration
+    runs; 70 participants with paired traces all three days.
+  age_summary: 24.2 ± 3.9 years (source N=74)
+  posture: seated
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  sensor_placement: Released respiratory voltage channel; exact transducer placement and polarity unavailable
+  hardware_model: EyeLink 1000 binocular pupil and gaze (500 Hz); DI-149 A/D and Windaq (1000 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - gsr
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: All released source participant-sessions staged; signal/clock caveats separately labelled.
+  preprocessing_notes: Native WDQ respiration/ECG/SCR amplifier voltage and 500 Hz binocular pupil diameter (mm), gaze
+    (pixels). Separate source clocks are mapped using actual shared markers with fit diagnostics; no signal resampling.
+    Exact markers and Cogent trial/US flags retained. Later day-3 CS identities are not all released; scheduled US timing
+    is distinguished from recorded markers. Respiratory polarity undocumented. 214 paired sessions have affine marker
+    max residual <=4.33 ms; one incompatible day-2 pair retained as separate runs. 212 paired sessions include both free-fixation
+    markers; three sessions have no eye file.
+  source_locator: Zenodo version + primary publication and source audit
+  evidence_tier: adapter_observed
+  details:
+    source_version: 1.1.0
+    licence: CC BY 4.0; redistributable candidate
+    source_revision_note: v1.1.1 corrected sex abbreviations; native signals and subject IDs unchanged
+    source_sessions: 218
+    paired_recordings: 214
+    three_day_pairs: 70
+    paired_fixation_marker_runs: 212
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 74 source participants; 218 source sessions (219 HARP runs), 215 pupil files, 214 synchronised pupil/respiration
+      runs; 70 participants with paired traces all three days.
+    source_locator: Zenodo version metadata, README and source file catalogue
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.5573760
+  - scope: study
+    field: hardware_model
+    value: EyeLink 1000 binocular pupil and gaze (500 Hz); DI-149 A/D and Windaq (1000 Hz)
+    source_locator: Primary publication recording methods and released MAT channel headers
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://doi.org/10.1101/lm.050211.119
+  - scope: study
+    field: preprocessing_notes
+    value: Native WDQ respiration/ECG/SCR amplifier voltage and 500 Hz binocular pupil diameter (mm), gaze (pixels).
+      Separate source clocks are mapped using actual shared markers with fit diagnostics; no signal resampling. Exact
+      markers and Cogent trial/US flags retained. Later day-3 CS identities are not all released; scheduled US timing
+      is distinguished from recorded markers. Respiratory polarity undocumented. 214 paired sessions have affine marker
+      max residual <=4.33 ms; one incompatible day-2 pair retained as separate runs. 212 paired sessions include both
+      free-fixation markers; three sessions have no eye file.
+    source_locator: Source files and matched marker audit
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.5573760
+- dataset: pspm_doxmem2
+  distribution: local_completion
+  title: PsPM-DoxMem2 — threat-memory reminder under doxycycline/placebo
+  citation_keys:
+  - bach2019reminder
+  - bach2019doxmem2
+  primary_doi: 10.1523/jneurosci.1285-19.2019
+  dataset_doi: 10.5281/zenodo.3460921
+  source_url: https://doi.org/10.5281/zenodo.3460921
+  setting: laboratory
+  population: Healthy adult volunteers, three sessions at one-week intervals; randomised doxycycline/placebo at reminder
+  clinical_status: healthy
+  coverage_scope: complete_eligible
+  selection_rule: null
+  reported_n: 79 source participants, 237 WDQ/pupil/Cogent participant-sessions; source drug groups 40 placebo and 39
+    doxycycline. Two ocular placeholder records and two all-NaN SCR records retained and flagged.
+  age_summary: 24.8 ± 4.9 years (source N=79)
+  posture: seated
+  respiratory_sensor_family:
+  - respiratory_belt_unspecified
+  sensor_placement: Released respiratory voltage channel; exact transducer placement and polarity unavailable
+  hardware_model: EyeLink 1000 binocular pupil and gaze (500 Hz); DI-149 A/D and Windaq (1000 Hz)
+  airflow_calibrated: false
+  co_modalities:
+  - ecg
+  - gsr
+  - emg
+  - eye_tracking
+  - behavioural_tasks
+  mri_scanner: null
+  mri_field_strength_t: null
+  mri_tr_s_summary: null
+  inclusion_exclusion: All released source participant-sessions staged; signal/clock caveats separately labelled.
+  preprocessing_notes: Native 1000 Hz WDQ respiration, ECG, SCR, EMG and sound channel; 500 Hz binocular pupil/gaze.
+    Pupil MAT header labels diameter; paper describes area, and physical mm calibration is not established. Paired CS
+    markers map eye/WDQ clocks; day-2 single-marker alignment establishes offset only, not drift. Source values and marker
+    times unchanged; distinguish protocol-derived versus recorded events. Respiratory polarity undocumented. SCR source
+    µS; remaining WDQ physical labels Volt. One day-1/day-3 marker fit has ~79 ms max residual and separate quality status;
+    all 79 day-2 fits are single-marker offset only. Two all-zero ocular placeholders and two all-NaN SCR records retained
+    with explicit usability flags.
+  source_locator: Zenodo version + primary publication and source audit
+  evidence_tier: adapter_observed
+  details:
+    source_version: 1.0.1
+    licence: CC BY 4.0; redistributable candidate
+    requested_version: 10.5281/zenodo.3441716 v1.0.0 retained separately
+    source_revision_note: v1.0.1 fixes eye-tracker files; subject numbers inconsistent across versions
+    source_sessions: 237
+    verified_multiple_marker_sessions: 157
+    high_residual_sessions: 1
+    single_marker_sessions: 79
+  evidence:
+  - scope: study
+    field: reported_n
+    value: 79 source participants, 237 WDQ/pupil/Cogent participant-sessions; source drug groups 40 placebo and 39 doxycycline.
+      Two ocular placeholder records and two all-NaN SCR records retained and flagged.
+    source_locator: Zenodo version metadata, README and source file catalogue
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.3460921
+  - scope: study
+    field: hardware_model
+    value: EyeLink 1000 binocular pupil and gaze (500 Hz); DI-149 A/D and Windaq (1000 Hz)
+    source_locator: Primary publication recording methods and released MAT channel headers
+    evidence_tier: primary_fulltext
+    source_url_or_path: https://doi.org/10.1523/JNEUROSCI.1285-19.2019
+  - scope: study
+    field: preprocessing_notes
+    value: Native 1000 Hz WDQ respiration, ECG, SCR, EMG and sound channel; 500 Hz binocular pupil/gaze. Pupil MAT header
+      labels diameter; paper describes area, and physical mm calibration is not established. Paired CS markers map eye/WDQ
+      clocks; day-2 single-marker alignment establishes offset only, not drift. Source values and marker times unchanged;
+      distinguish protocol-derived versus recorded events. Respiratory polarity undocumented. SCR source µS; remaining
+      WDQ physical labels Volt. One day-1/day-3 marker fit has ~79 ms max residual and separate quality status; all 79
+      day-2 fits are single-marker offset only. Two all-zero ocular placeholders and two all-NaN SCR records retained
+      with explicit usability flags.
+    source_locator: Source files and matched marker audit
+    evidence_tier: adapter_observed
+    source_url_or_path: https://doi.org/10.5281/zenodo.3460921

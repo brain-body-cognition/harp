@@ -18,6 +18,7 @@ from harp_adapters.registry import COHORTS
 
 ROOT = Path(__file__).resolve().parent
 REGISTER = ROOT / "sources" / "study_designs"
+PRIVATE_REGISTER = ROOT / "sources" / "study_designs_private"
 REPO = "brain-body-cognition/harp-public"
 REVISION = "v0.5.0"
 
@@ -103,7 +104,12 @@ def _unique(items, description: str) -> None:
         raise ValueError(f"Repeated {description}")
 
 
-def load_register(register_dir: Path = REGISTER) -> dict:
+def load_register(
+    register_dir: Path = REGISTER,
+    *,
+    include_private: bool = False,
+    private_dir: Path = PRIVATE_REGISTER,
+) -> dict:
     """Load and schema-validate the structured study-design YAML files."""
     schema = json.loads((register_dir / "schema.json").read_text(encoding="utf-8"))
     studies_doc = yaml.safe_load((register_dir / "studies.yaml").read_text(encoding="utf-8"))
@@ -120,10 +126,18 @@ def load_register(register_dir: Path = REGISTER) -> dict:
 
     document = {
         "schema_version": 1,
-        "studies": studies_doc["studies"],
-        "conditions": conditions_doc["conditions"],
-        "fields": fields_doc["fields"],
+        "studies": list(studies_doc["studies"]),
+        "conditions": list(conditions_doc["conditions"]),
+        "fields": list(fields_doc["fields"]),
     }
+    if include_private and private_dir.is_dir():
+        for key, fname in (("studies", "studies.yaml"), ("conditions", "conditions.yaml"), ("fields", "fields.yaml")):
+            p = private_dir / fname
+            if p.is_file():
+                extra_doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+                if extra_doc.get("schema_version") != 1:
+                    raise ValueError(f"Unsupported schema_version in {p}")
+                document[key].extend(extra_doc.get(key) or [])
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(document)
     return document
@@ -209,6 +223,7 @@ def validate_register(document: dict, db=None) -> dict:
         "studies": len(studies),
         "public_studies": sum(1 for s in studies if s["distribution"] == "public"),
         "local_completion_studies": len(local_ds),
+        "private_lab_studies": sum(1 for s in studies if s["distribution"] == "private_lab"),
         "conditions": len(conditions),
         "fields": len(fields),
         "checked_live_pairs": checked_live,
@@ -432,7 +447,7 @@ def render_markdown(document: dict) -> str:
         "",
     ]
 
-    for heading, dist_key, intro in (
+    sections = [
         (
             "## Hosted public cohorts",
             "public",
@@ -443,7 +458,14 @@ def render_markdown(document: dict) -> str:
             "local_completion",
             "These cohorts are harmonised locally with `complete_harp.py` once you obtain the original data under their upstream terms.",
         ),
-    ):
+    ]
+    if any(s["distribution"] == "private_lab" for s in studies):
+        sections.append((
+            "## Private laboratory cohorts",
+            "private_lab",
+            "Unpublished laboratory cohorts kept strictly in private local or institutional complete editions until cleared for open release.",
+        ))
+    for heading, dist_key, intro in sections:
         lines.extend([
             heading,
             "",
@@ -487,9 +509,10 @@ def main() -> None:
     parser.add_argument("--revision", default=REVISION, help="Hugging Face revision for live coverage check")
     parser.add_argument("--out", type=Path, metavar="DIR", help="Directory to write the four Parquet tables")
     parser.add_argument("--render", type=Path, metavar="PATH", help="Write the rendered Markdown overview")
+    parser.add_argument("--include-private", action="store_true", help="Merge private laboratory metadata from sources/study_designs_private/")
     args = parser.parse_args()
 
-    document = load_register()
+    document = load_register(include_private=args.include_private)
     if args.offline:
         connection = nullcontext()
     elif args.edition:
@@ -509,7 +532,8 @@ def main() -> None:
     counts = ", ".join(f"{name}={table.num_rows}" for name, table in tables.items())
     print(
         f"Validated {summary['studies']} studies "
-        f"({summary['public_studies']} public, {summary['local_completion_studies']} local completion), "
+        f"({summary['public_studies']} public, {summary['local_completion_studies']} local completion, "
+        f"{summary['private_lab_studies']} private lab), "
         f"checked {summary['checked_live_pairs']} live (dataset, condition) pairs; "
         f"compiled {counts}"
     )

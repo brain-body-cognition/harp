@@ -31,6 +31,12 @@ layout shown.
 | `lmu_eeg` | LMU respiration and memory EEG | CC BY-NC-SA 4.0 |
 | `perez` | Perez et al. narrative attention | OSF terms |
 | `soroka` | Soroka et al. 24-hour nasal airflow | Author deposit terms |
+| `schaefer` | Schaefer et al. breathing and pupil, Experiments 4–5 | CC BY 4.0; article-linked view-only source |
+| `kluger` | Kluger et al. respiratory and pupil coupling | Public OSF; data redistribution unconfirmed |
+| `spinal_heat` | OpenNeuro ds004926 two-day heat pain physiology and pupil | CC0 |
+| `stetza_kayser` | Stetza and Kayser perceptual reversals and respiration–pupil | Open Zenodo; data redistribution scope unconfirmed |
+| `pspm_fer02` | Repeated-session fear conditioning: pupil, respiration, ECG and SCR | CC BY 4.0 |
+| `pspm_doxmem2` | Threat-memory reminder: pupil, respiration, ECG, SCR and EMG | CC BY 4.0 (corrected v1.0.1) |
 
 ## Build an expanded archive
 
@@ -103,9 +109,22 @@ the `datasets` table. Those terms govern any sharing of the expanded archive.
   block becomes its own run. The longest block is labelled as the rest scan.
 - NKI-Rockland sessions with a documented age under 18 are excluded, as are
   undated sessions from anyone with a documented minor session.
-- VitalDB keeps capnography at 62.5 Hz and ECG and PPG at 500 Hz on separate
-  grids. Numeric monitor and pump tracks are kept with their exact timestamps
-  under `supplementary/vitaldb/`.
+- VitalDB keeps capnography and airway pressure at 62.5 Hz and ECG and PPG at
+  500 Hz on separate grids. Numeric monitor and pump tracks (including SpO₂,
+  BIS, volatile gases and dexmedetomidine infusion rates where available)
+  retain their exact timestamps under `supplementary/vitaldb/<run_id>/`. The
+  filtered clinical case table, including an Orchestra rocuronium-rate-track
+  presence flag, is `supplementary/vitaldb/cases.parquet`. A source directory
+  can be empty: the adapter obtains the API case and track lists and caches
+  the selected source CSV files in that directory. For example
+  `mkdir -p data/vitaldb-raw`, then
+  `uv run python complete_harp.py --standalone --dataset vitaldb --source-dir data/vitaldb-raw --out data/vitaldb-harp`.
+  CO₂ samples are stored unchanged. Effective native units are classified per
+  recording from the source quantisation grid: mbar (0.1 units/code), mmHg
+  (0.075 units/code), or source units (ambiguous). The source catalogue's nominal
+  mmHg label and the classification are kept in `source_unit` and
+  `calibration_evidence`. Airway pressure uses mbar (source hPa, numerically identical), with caveats
+  documented for known nonstandard gains. See the [VitalDB metrology atlas](https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html).
 - CapnoBase reads the MATLAB v7.3 case files and keeps the rater breath and
   artefact labels as events.
 - LMU `Resp1` and `Resp2` are monopolar channels dominated by shared drift.
@@ -184,4 +203,6 @@ and `flow=True` for calibrated airflow in litres per second. Add `scale` and
 or `int32`) with their physical conversion so lossless native-rate Parquet
 files stay compact. The
 adapters in `harp_adapters/` show how published cohorts handle BIDS sidecars,
-EDF files, MATLAB files and multi-rate recordings.
+EDF files, MATLAB files and multi-rate recordings; for ADInstruments LabChart
+`.adicht` recordings, install `python -m pip install ".[labchart]"` and open
+files with `harp_adapters.labchart.read_adicht`.

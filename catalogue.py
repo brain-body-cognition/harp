@@ -382,7 +382,7 @@ class Archive:
         times = (
             row.start_s + np.arange(len(values)) / row.fs_hz
             if explicit_times is None
-            else explicit_times
+            else physical_times(explicit_times, row)
         )
         frame = pd.DataFrame({"time": times, "values": values})
         frame.attrs = row.dropna().to_dict()
@@ -485,6 +485,93 @@ class Archive:
         meta["result_time_offset_s"] = meta["start_s"]
         return replay_sensor_array(values, meta["fs_hz"], source=source, **options), meta
 
+    def detect_respiration(self, run_id, *, channels=None, polarity="auto", **options):
+        """Run unified multi-channel phrenic v0.7.0 detection on a run.
+
+        When channels is omitted, discovers all usable respiratory and
+        companion (ECG, PPG, SpO2, motion) channels on run_id. Returns
+        (DetectionResult, channel_map) where channel_map maps phrenic
+        sensor keys to HARP channel metadata dicts.
+        """
+        import numpy as np
+        import phrenic
+        from harp_adapters.wave import _decimate_for_detector, sensor_kind_for_channel
+
+        rows = self.db.execute(
+            "SELECT * FROM channels WHERE run_id = ? ORDER BY channel",
+            [run_id],
+        ).df()
+        if rows.empty:
+            raise KeyError(f"Run {run_id!r} has no channels")
+        qc_pol = {}
+        tables = {r[0] for r in self.db.execute("SHOW TABLES").fetchall()}
+        if "sensor_qc" in tables:
+            qc_rows = self.db.execute(
+                "SELECT source_channel, polarity_evidence FROM sensor_qc WHERE run_id = ?",
+                [run_id],
+            ).df()
+            if not qc_rows.empty:
+                qc_pol = dict(zip(qc_rows["source_channel"], qc_rows["polarity_evidence"]))
+        selected = list(channels) if channels is not None else rows["channel"].tolist()
+        bundle = {}
+        channel_map = {}
+        inferred_polarity = polarity
+        for ch_name in selected:
+            match = rows[rows["channel"] == ch_name]
+            if match.empty:
+                match = rows[rows["standard_name"].str.lower() == str(ch_name).lower()]
+            if match.empty:
+                raise KeyError(f"Channel {ch_name!r} not found in run {run_id!r}")
+            row = match.iloc[0]
+            meta = row.dropna().to_dict()
+            kind = sensor_kind_for_channel(row["channel"], meta)
+            if kind is None or kind in bundle:
+                continue
+            wave = self.read_waveform(run_id, row["channel"])
+            times = wave["time"].to_numpy(dtype=float)
+            vals = wave["values"].to_numpy(dtype=float)
+            fs = float(meta["fs_hz"])
+            if (
+                not np.isfinite(fs)
+                or fs <= 0
+                or not len(times)
+                or not np.isfinite(times).all()
+                or np.any(np.diff(times) <= 0)
+                or not np.allclose(times - times[0], np.arange(len(times)) / fs, atol=0.05 / fs, rtol=0)
+            ):
+                continue
+            if not np.isfinite(vals).any():
+                continue
+            pol_text = str(meta.get("polarity_evidence") or qc_pol.get(row["channel"]) or "").lower()
+            if kind in {"airflow", "nasal_pressure"}:
+                if "inspiration positive" in pol_text or "positive inspiration" in pol_text:
+                    vals, _, _ = _flow_input(vals, meta, True)
+                    if inferred_polarity == "auto":
+                        inferred_polarity = 1
+                elif "inspiration negative" in pol_text or "negative inspiration" in pol_text:
+                    vals, _, _ = _flow_input(vals, meta, False)
+                    vals = -vals
+                    if inferred_polarity == "auto":
+                        inferred_polarity = 1
+                else:
+                    vals, _, _ = _flow_input(vals, meta, True)
+            elif kind in {"belt", "ac_belt", "rip", "rip_chest", "rip_abdomen"}:
+                if "inspiration negative" in pol_text:
+                    vals = -vals
+                    meta["polarity_inverted"] = True
+                    if inferred_polarity == "auto":
+                        inferred_polarity = 1
+                elif "inspiration positive" in pol_text and inferred_polarity == "auto":
+                    inferred_polarity = 1
+            det_sig, det_fs, det_t = _decimate_for_detector(vals, fs, float(times[0]), kind)
+            bundle[kind] = (det_sig, det_fs, det_t)
+            meta["detector_fs_hz"] = det_fs
+            channel_map[kind] = meta
+        if not bundle:
+            raise ValueError(f"No usable regularly sampled respiratory channels found in run {run_id!r}")
+        result = phrenic.detect_respiration(bundle, polarity=inferred_polarity, run_id=run_id, **options)
+        return result, channel_map
+
     def close(self):
         self.db.close()
 
@@ -500,6 +587,20 @@ def physical_values(samples, channel):
     if pd.notna(channel.get("scale")):
         values = values * channel["scale"] + channel["offset"]
     return values
+
+
+def physical_times(samples, channel):
+    import numpy as np
+    import pandas as pd
+
+    times = np.asarray(samples, dtype=float)
+    scale = channel.get("time_scale")
+    offset = channel.get("time_offset")
+    if pd.notna(scale):
+        times = times * float(scale) + (0.0 if pd.isna(offset) else float(offset))
+    elif pd.notna(offset):
+        times = times + float(offset)
+    return times
 
 
 def _resample_waveform(frame, target_fs, has_explicit_times):
@@ -568,7 +669,8 @@ def _resample_waveform(frame, target_fs, has_explicit_times):
 
 
 def _flow_input(values, meta, inspiration_positive):
-    evidence = meta.get("polarity_evidence", "").lower()
+    raw_ev = meta.get("polarity_evidence")
+    evidence = "" if raw_ev is None or (isinstance(raw_ev, float) and math.isnan(raw_ev)) else str(raw_ev).lower()
     if inspiration_positive is None:
         if "inspiration positive" in evidence or "positive inspiration" in evidence:
             inspiration_positive = True
@@ -576,9 +678,9 @@ def _flow_input(values, meta, inspiration_positive):
             inspiration_positive = False
         else:
             raise ValueError("Flow orientation unknown; supply inspiration_positive=True or False")
-    factor = {"l/s": 1.0, "ml/s": 0.001, "l/min": 1 / 60}.get(
-        meta.get("unit", "").lower()
-    )
+    raw_unit = meta.get("unit")
+    unit = "" if raw_unit is None or (isinstance(raw_unit, float) and math.isnan(raw_unit)) else str(raw_unit).lower()
+    factor = {"l/s": 1.0, "ml/s": 0.001, "l/min": 1 / 60}.get(unit)
     # Some sources label raw flow in L/min while explicitly disclaiming its calibration.
     calibrated = factor is not None and not (meta["run_id"].startswith("ds005418_") and meta["channel"] == "rawflow")
     return (values * factor if calibrated else values), calibrated, inspiration_positive

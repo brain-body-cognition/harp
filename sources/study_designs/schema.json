@@ -59,7 +59,8 @@
     "distribution": {
       "enum": [
         "public",
-        "local_completion"
+        "local_completion",
+        "private_lab"
       ]
     },
     "evidence_item": {

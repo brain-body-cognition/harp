@@ -66,11 +66,17 @@ These cohorts are harmonised locally with `complete_harp.py` once you obtain the
 | `aabc` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `primary_fulltext` |
 | `capnobase` | complete | operating room | unreported | sidestream capnography | No | perioperative ventilation, spontaneous | `source_documentation` |
 | `hcp` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `primary_fulltext` |
+| `kluger` | complete | laboratory | seated | respiratory belt | No | spontaneous, voluntary pattern | `adapter_observed` |
 | `lemon` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `primary_fulltext` |
 | `lmu_eeg` | complete | laboratory | unreported | oronasal thermistor | No | spontaneous | `primary_fulltext` |
 | `nki_rockland` | complete | MRI scanner | supine | pneumatic belt | No | breath hold, spontaneous | `bids_sidecar` |
 | `perez` | complete | laboratory | unreported | respiratory belt | No | spontaneous | `source_documentation` |
+| `pspm_doxmem2` | complete | laboratory | seated | respiratory belt | No | spontaneous | `adapter_observed` |
+| `pspm_fer02` | complete | laboratory | seated | respiratory belt | No | spontaneous | `adapter_observed` |
+| `schaefer` | subset | mixed | mixed | uncalibrated airflow | No | paced, spontaneous | `adapter_observed` |
 | `soroka` | complete | ambulatory | ambulatory | bilateral nasal cannula | No | mixed | `source_documentation` |
+| `spinal_heat` | complete | MRI scanner | supine | respiratory belt | No | spontaneous | `adapter_observed` |
+| `stetza_kayser` | complete | laboratory | seated | oronasal thermistor | No | spontaneous | `adapter_observed` |
 | `vitaldb` | subset | operating room | unreported | sidestream capnography | No | perioperative ventilation | `primary_fulltext` |
 | `wand` | complete | MRI scanner | supine | pneumatic belt, nasal cannula capnography | No | spontaneous | `primary_fulltext` |
 

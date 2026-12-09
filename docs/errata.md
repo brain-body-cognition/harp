@@ -142,3 +142,114 @@ An earlier standalone BIDS export could omit the PhysioNet modified-data notice 
 Bundle the notice alongside every standalone BIDMC export. Running `bids_physio.py` now copies `notices/bidmc.txt` into the export and references it in the exported description.
 
 First shipped in v0.5.0.
+
+## HARP-E0015 · Schaefer preprocessed arrays have differing elapsed-clock guarantees
+
+`schaefer` · Experiments 1–5; 251 usable Exp4 and Exp5 sections
+
+Experiments 1–3 delete invalid samples without an aligned elapsed clock. Experiment 5 concatenates scans without a source scan index; 10 single-scan arrays are unambiguous and 80 sections are bounded by corroborating padding and flagged margins. Treating gap-deleted or concatenated arrays as uninterrupted time corrupts respiration–pupil lag estimates.
+
+Use Exp4 blocks, exact Exp5 single scans and separately flagged approximate sections; exclude boundary margins and avoid cross-section lags. The native arrays are retained locally; elapsed clocks were assigned only to auditable blocks or supported sections.
+
+Local HARP integration; no new public release.
+
+## HARP-E0016 · Spinal Heat pupil and physiology recorders have separate origins
+
+`spinal_heat` · 320 runs, 313 pupil traces; 308 aligned, five retained unaligned, seven absent
+
+The source EyeLink and physiology time axes begin approximately 12–20 seconds apart; several pupil traces have insufficient or conflicting heat-marker evidence. Eye tracker hardware model differs between the paper and sidecars. Aligning by first sample gives a spurious lag of roughly a recording-start offset.
+
+Use shared heat markers or independently verified BIDS scanner-relative timing. Per-run pupil alignment and residual evidence preserved, and only verified clocks entered the shared run grid.
+
+Local HARP integration; no new public release.
+
+## HARP-E0017 · BBBD Experiment 5 pupil derivatives omitted from prior HARP archive
+
+`bbbd` · 288 runs across 48 source participants
+
+The original experiment5.zip includes a matched 128 Hz pupil derivative for each of 288 runs. Previous HARP ingestion had respiration, ECG and EEG but no pupil channel. Pupil files contain 2–4 more trailing samples than the respiration files. The previous archive could not support paired pupil–respiration analyses.
+
+Retain the native pupil clock, units and full source length; preserve the existing run identifiers and previously ingested channels. BBBD Exp5 pupil overlay adds one pupil channel to each existing run.
+
+Local HARP integration; no new public release.
+
+## HARP-E0018 · Stetza and Kayser data release has an extra source participant
+
+`stetza_kayser` · 21 source IDs, 504 paired trial arrays
+
+Released arrays contain 21 source IDs (504 paired trial arrays); the published analysis reports final N=20 among 32 recruited. The release alone does not identify the extra analysis exclusion. A reproduction cannot assume that the released 21 IDs equal the article final 20.
+
+Retain all source IDs and predefine any analysis exclusion separately. Native 100 Hz paired traces and source phase/mask are retained.
+
+Local HARP integration; no new public release.
+
+## HARP-E0019 · VitalDB Primus waveforms have heterogeneous recorded gains
+
+`vitaldb` · 438 CO2 and 436 AWP tracks in the 441-case local slice
+
+The API nominally labels Primus/CO2 mmHg. In the selected 438 CO2 tracks, 368 are consistent with stored 0.1 units/code (effective mbar), 59 with 0.075 mmHg/code, and 11 are ambiguous. In 436 AWP tracks, 357 are consistent with 0.1/−20, 59 with 0.1064/−22, 2 with 0.01/0, and 18 ambiguous. A blanket mbar-to-mmHg conversion makes already-mmHg traces about 25% too small; erroneous AWP gains can bias ventilation gates.
+
+Convert mbar CO2 to mmHg only for mbar-classified cases; leave independently identified mmHg tracks unscaled. Review ambiguous cases separately. For AWP, consult explicit per-track gain evidence before using an absolute threshold. The adapter preserves every released sample and exposes effective unit, source nominal unit and calibration evidence. AWP correction recipes are recorded for the identified nonstandard families; no hidden rescaling.
+
+Corrected in local HARP; no public waveform release.
+
+## HARP-E0024 · Canterbury CPAP and PEEP circumference bands exhibit rotary-spool stiction and one frozen PEEP recording
+
+`cpap`, `peep` · 349 runs (peep_44 frozen)
+
+In both `cpap` and `peep`, `chest_mm` and `abdomen_mm` come from spring-loaded inelastic tape measures coupled to rotary encoders rather than inductance belts, producing static-friction zero-step plateaus and a 150–440 ms mechanical lag behind Venturi lung inflation. In `peep_44` (Subject 44), both `chest_mm` and `abdomen_mm` are completely frozen at 108 mm across all 119,786 samples while Venturi `flow_l_s` remains intact. Treating rotary-encoder circumference bands as zero-lag elastic belts inflates cross-sensor timing error and causes false breath misses on `peep_44`.
+
+- peep_44 chest_mm and abdomen_mm zero-step fraction (1.0000 (constant 108 mm) → 90 valid breaths from flow_l_s)
+- Typical rotary-spool mechanical lag behind Venturi flow (150–440 ms)
+
+Use `airflow` (`flow_l_s`) as the primary respiratory timing reference in `cpap` and `peep`, account for rotary-spool stiction and lag when benchmarking circumference bands, and exclude `peep_44` circumference channels as a hardware fault. HARP preserves all native 100 Hz samples verbatim and extracts `breaths` from calibrated Venturi `flow_l_s` (90 breaths on `peep_44`).
+
+## HARP-E0020 · VitalDB prior adapter omitted ventilation and drug-monitoring tracks and clinical case table
+
+`vitaldb` · 441 selected cases, 422 source patients
+
+The existing zero-recorded-NMB-bolus subset omitted native AWP, Primus ETCO2, SpO2, BIS, volatile/dexmedetomidine numerics and the selected clinical case table; the source contains these tracks with variable coverage. The prior archive could not reproduce ventilation screening or paper descriptive tables without fetching separate source metadata.
+
+Include all available requested tracks and the filtered clinical case table; record presence of the ROC_RATE track separately from zero bolus totals. Native AWP and irregular tracks added; cases.parquet includes the 441 clinical records and the ROC_RATE flag. Exact native values and timestamps independently read back.
+
+Corrected in local HARP; no public waveform release.
+
+## HARP-E0021 · FER02 source clocks cannot be matched in one session
+
+`pspm_fer02` · 218 WDQ sessions, 215 pupil files; 214 verified pairs
+
+The v1.1.0 added WDQ file for source subject 14 day 2 lacks markerinfo and its 35 marker times are incompatible with the same-named pupil recording (maximum ordinal affine residual about 19.7 s). Three other source sessions have incomplete marker coverage; two pupil recordings end before fixation. An assumed paired clock would generate false respiratory–pupil/cardiac lag measurements; unmatched Cogent labels cannot be assigned elapsed times.
+
+Keep the incompatible WDQ/pupil traces as separate runs and retain Cogent labels without mapped onset. Reconstruct incomplete common marker sequences only where verified. Native source marker vectors and affine diagnostics retained; maximum residual 4.33 ms over the 214 verified pairs.
+
+Local source harmonisation; public candidate only.
+
+## HARP-E0025 · StudyForrest (ds000113) upstream respiratory column duplicates cardiac pulse oximeter bit-for-bit
+
+`ds000113` · 238 runs (100% of ds000113)
+
+Across all 238 adult cardresp recordings in OpenNeuro ds000113 v1.3.0 (112 ses-movie runs and 126 ses-localizer runs), column 3 (respiratory) of the raw *_recording-cardresp_physio.tsv.gz file is bit-for-bit identical to column 2 (cardiac, pulse oximeter). phrenic v0.7.0 cohort QC flagged cardiac-lock splitting (~60-86 bpm, 91.7% breath QC attrition) automatically during the v0.6.0 sweep. Treating the upstream respiratory column as a respiration belt produces cardiac-rate (~60-86 bpm) false cycles instead of breathing timing.
+
+Preserve raw upstream files honestly in archival records, surface the corruption clearly in HARP errata and sensor_qc, and exclude ds000113 from respiratory timing analyses until an uncorrupted upstream release is available. Removed ds000113 from harp-public v0.6.0; retained raw files in internal archive with zero derived breaths and sensor_qc marked unusable.
+
+Removed from harp-public v0.6.0; v0.5.0 remains immutable with this erratum documented.
+
+## HARP-E0022 · DoxMem2 identifiers and eye files differ between Zenodo revisions
+
+`pspm_doxmem2` · 79 source participants × 3 sessions
+
+The v1.0.1 source CHANGES explicitly documents an eye-tracker correction and that subject numbering is not consistent between revisions. Combining revised eye data and original WDQ files by subject number can mispair recordings.
+
+Use corrected v1.0.1 as a self-contained version; keep the original version separately and do not crosswalk IDs without source evidence. HARP harmonises only the corrected release; both source archives retained with hashes.
+
+Local source harmonisation; public candidate only.
+
+## HARP-E0023 · DoxMem2 clock evidence varies by session; pupil units differ between source and paper
+
+`pspm_doxmem2` · 237 source sessions; 79 reminder single-marker fits; 1 multi-marker outlier
+
+The paper describes pupil area, while the released pupil headers use diameter without a physical mm calibration. The reminder sessions have only one common CS marker. One multi-marker WDQ vector also has 45 marker times but 43 constant metadata labels, and its clock residual reaches about 79 ms. A single marker estimates only offset and cannot validate drift. Treating source pupil as physical mm, or ignoring a high-residual clock, risks misleading comparisons.
+
+Use the recorded unit label without invented conversion; distinguish single-marker and high-residual timing from ordinary multi-marker fits, and check eye/SCR quality flags. Native sample arrays, all marker times and source label vectors retained; no imputation of mismatched label vectors.
+
+Local source harmonisation; public candidate only.

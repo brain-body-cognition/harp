@@ -14,6 +14,19 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "adichtion"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/df/4f/d6931f8a489c3500481d4eee357d442a3492867220d2a044dfa38cff25d2/adichtion-1.1.0.tar.gz", hash = "sha256:aa40b1b416b5c3cd76d670ac07d65dc1cb260f154967c86e9381e9641c916616", size = 1259395, upload-time = "2026-11-17T19:22:05.115Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b4/d7/d0411cfb187470e0b6a12a9c849773d6d9a11ca0ad4bbbeaff948043c9b5/adichtion-1.1.0-py3-none-any.whl", hash = "sha256:2e968180e3fadaca259425b8996d25f2334c8b4dfe484a9d97f113642d6b20f9", size = 230407, upload-time = "2026-11-17T19:22:03.537Z" },
+]
+
+[[package]]
 name = "aiohappyeyeballs"
 version = "2.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1003,7 +1016,7 @@ wheels = [
 
 [[package]]
 name = "harp-resp"
-version = "0.5.0"
+version = "0.6.0"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
@@ -1019,9 +1032,13 @@ complete = [
     { name = "h5py" },
     { name = "neuroresp" },
     { name = "openpyxl" },
+    { name = "phrenic" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "wfdb" },
+]
+labchart = [
+    { name = "adichtion" },
 ]
 remote = [
     { name = "huggingface-hub" },
@@ -1029,12 +1046,14 @@ remote = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "adichtion" },
     { name = "edfio" },
     { name = "h5py" },
     { name = "huggingface-hub" },
     { name = "jsonschema" },
     { name = "neuroresp" },
     { name = "openpyxl" },
+    { name = "phrenic" },
     { name = "pyyaml" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
@@ -1043,6 +1062,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "adichtion", marker = "extra == 'labchart'", specifier = ">=1.1.0" },
     { name = "duckdb" },
     { name = "edfio", marker = "extra == 'complete'", specifier = ">=0.4.18" },
     { name = "h5py", marker = "extra == 'complete'" },
@@ -1051,20 +1071,23 @@ requires-dist = [
     { name = "numpy" },
     { name = "openpyxl", marker = "extra == 'complete'", specifier = ">=3.1.5" },
     { name = "pandas" },
+    { name = "phrenic", marker = "extra == 'complete'", url = "https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz" },
     { name = "pyarrow" },
     { name = "scipy", marker = "extra == 'complete'" },
     { name = "wfdb", marker = "extra == 'complete'" },
 ]
-provides-extras = ["remote", "complete"]
+provides-extras = ["remote", "labchart", "complete"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "adichtion", specifier = ">=1.1.0" },
     { name = "edfio", specifier = ">=0.4.18" },
     { name = "h5py" },
     { name = "huggingface-hub", specifier = ">=2.6.0" },
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "neuroresp", url = "https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz" },
     { name = "openpyxl", specifier = ">=3.1.5" },
+    { name = "phrenic", url = "https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "scipy" },
     { name = "wfdb" },
@@ -1868,6 +1891,31 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6e/db/f9f0a97c099f07f7bc9a88deb188670f2d1bfb68ca8b4cd93fa90d2ccda6/pandas-3.1.2-cp315-cp315t-win_amd64.whl", hash = "sha256:18cf3e93b3a992800cffe3000628ca6fdf636aed577f7e972871b7a5750c918a", size = 11211869, upload-time = "2026-11-30T17:15:13.321Z" },
     { url = "https://files.pythonhosted.org/packages/53/d0/fb6a3def92ab15333b7755e1a5e637a9b9aa8683ed7a29b59fd14d490b38/pandas-3.1.2-cp315-cp315t-win_arm64.whl", hash = "sha256:677cb21de2defd3a4f14096e6a04280a8687bcef91a1b18338508178a78ca338", size = 10616613, upload-time = "2026-11-30T17:15:16.113Z" },
 ]
+
+[[package]]
+name = "phrenic"
+version = "0.7.0"
+source = { url = "https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pandas" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { hash = "sha256:015c6caa163d2a3aad17724ff9c7d7315e04d11c6818112f4eaacaca52e8e252" }
+
+[package.metadata]
+requires-dist = [
+    { name = "matplotlib", specifier = ">=3.8" },
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "pandas", specifier = ">=2.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.5" },
+    { name = "scipy", specifier = ">=1.11" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "physionet"

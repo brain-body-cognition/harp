@@ -28,6 +28,7 @@ import pyarrow.parquet as pq
 
 from catalogue import DESIGN_TABLES
 from channel_layout import layout
+from event_tables import DERIVED_EVENT_TABLES
 from harp_adapters.registry import COHORTS, load_adapter
 
 TABLES = ("datasets", "participants", "sessions", "runs", "channels", "sensor_qc", "events", "breaths", "trials")
@@ -136,8 +137,20 @@ def link_base(base: Path, archive: Path, replaced: set[str]) -> None:
 def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
     """Read staged records, link their waveforms into the archive and lay them out as BIDS paths."""
     frames = {"runs": [], "sensor_qc": [], "channels": [], "participants": {}, "sessions": {}}
-    tables = {"breaths": [], "events": [], "trials": [], "trials_extra": {}}
+    tables = {
+        "breaths": [],
+        "events": [],
+        "trials": [],
+        "resp_events": [],
+        "sensor_events": [],
+        "trials_extra": {},
+    }
     for name in names:
+        # Dataset-level supplementary tables are separate from per-record data.
+        for path in sorted((stage_root / name).glob("*.parquet")):
+            target = archive / "supplementary" / name / path.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            os.link(path, target)
         for record_path in sorted((stage_root / name).glob("*/record.json")):
             folder = record_path.parent
             record = json.loads(record_path.read_text())
@@ -150,7 +163,13 @@ def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
                 frames["sessions"][record["session"]["session_id"]] = record["session"]
             waveforms = {c["waveform"] for c in record["channels"]}
             for path in folder.iterdir():
-                if path.name in ("breaths.parquet", "events.parquet", "trials.parquet"):
+                if path.name in (
+                    "breaths.parquet",
+                    "events.parquet",
+                    "trials.parquet",
+                    "resp_events.parquet",
+                    "sensor_events.parquet",
+                ):
                     tables[path.stem].append(str(path))
                     continue
                 if path.name == "trials_extra.parquet":
@@ -209,6 +228,8 @@ def write_tables(db, base: Path | None, archive: Path, staged: dict, datasets: l
             new_files[name] = [str(path)]
     for name in ("breaths", "events", "trials"):
         new_files[name] = staged[name]
+    for name in DERIVED_EVENT_TABLES:
+        new_files[name] = staged.get(name, [])
     dropped = ", ".join(f"'{d}'" for d in sorted(replaced)) or "NULL"
     if base is not None:
         old_runs = f"(SELECT run_id FROM read_parquet('{base / 'parquet/runs.parquet'}') WHERE dataset IN ({dropped}))"
@@ -224,6 +245,10 @@ def write_tables(db, base: Path | None, archive: Path, staged: dict, datasets: l
         keep = {}
     for name in TABLES:
         merge_table(db, name, base, new_files.get(name, []), keep.get(name, f"run_id NOT IN {old_runs}"))
+    for name in DERIVED_EVENT_TABLES:
+        base_has = base is not None and (base / "parquet" / f"{name}.parquet").is_file()
+        if base_has or new_files.get(name):
+            merge_table(db, name, base, new_files.get(name, []), f"run_id NOT IN {old_runs}")
     for name in ("breaths", "events"):
         columns = [r[0] for r in db.execute(f"DESCRIBE {name}").fetchall()]
         if "time_reference_id" not in columns:
@@ -303,6 +328,11 @@ def write_catalogue(db, base: Path | None, archive: Path, counts: dict) -> None:
     for name in TABLES:
         db.execute(f"COPY {name} TO '{archive / 'parquet' / name}.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)")
     tables = list(TABLES)
+    existing_tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    for name in DERIVED_EVENT_TABLES:
+        if name in existing_tables:
+            db.execute(f"COPY {name} TO '{archive / 'parquet' / name}.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)")
+            tables.append(name)
     hours = db.execute("SELECT coalesce(round(sum(duration_s) / 3600.0, 2), 0.0) FROM runs").fetchone()[0]
     release_path = (base / "parquet" / "_harp_release.parquet") if base is not None else None
     if release_path is not None and release_path.exists():
@@ -315,19 +345,26 @@ def write_catalogue(db, base: Path | None, archive: Path, counts: dict) -> None:
             n_datasets=counts["datasets"], n_runs=counts["runs"], n_hours=float(hours),
             n_breaths=counts["breaths"], n_trials=counts["trials"],
         )
-        pd.DataFrame([row]).astype(pd.read_parquet(release_path).dtypes.to_dict()).to_parquet(
+        from harp_adapters.wave import PHRENIC_VERSION
+
+        if "phrenic_version" not in row and PHRENIC_VERSION:
+            row["phrenic_version"] = PHRENIC_VERSION
+        base_dtypes = pd.read_parquet(release_path).dtypes.to_dict()
+        base_dtypes = {k: v for k, v in base_dtypes.items() if k in row}
+        pd.DataFrame([row]).astype(base_dtypes).to_parquet(
             archive / "parquet" / "_harp_release.parquet", index=False, compression="zstd"
         )
         tables.append("_harp_release")
     elif base is None:
-        from harp_adapters.wave import REVISION
+        from harp_adapters.wave import NEURORESP_VERSION, PHRENIC_VERSION
 
         pd.DataFrame([dict(
             version="local-standalone",
             distribution="local-standalone",
             repo_id="",
             schema_fingerprint=schema_fingerprint(archive),
-            neuroresp_version=REVISION,
+            phrenic_version=PHRENIC_VERSION or "",
+            neuroresp_version=NEURORESP_VERSION or "",
             created_utc=datetime.now(timezone.utc).isoformat(),
             n_datasets=int(counts["datasets"]),
             n_runs=int(counts["runs"]),

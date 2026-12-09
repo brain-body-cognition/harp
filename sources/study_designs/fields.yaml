@@ -2720,60 +2720,95 @@ fields:
   source_file: https://doi.org/10.5683/SP2/NLB8IT
   evidence_tier: source_documentation
 - dataset: vitaldb
-  target_table: participants
-  json_container: phenotype_details
+  target_table: phenotype_supplementary
+  json_container: null
   field_name: ane_type
   long_name: Anaesthesia type
-  description: Anaesthetic technique recorded in VitalDB clinical table (General, Spinal, Sedation)
+  description: Anaesthetic technique recorded in VitalDB clinical table (General, Spinal, Sedation) Stored in supplementary/vitaldb/cases.parquet.
   units: null
   levels: null
   term_url: null
   source_file: https://physionet.org/content/vitaldb/1.0.0/
   evidence_tier: source_documentation
 - dataset: vitaldb
-  target_table: participants
-  json_container: phenotype_details
+  target_table: phenotype_supplementary
+  json_container: null
   field_name: asa
   long_name: ASA physical status class
-  description: American Society of Anesthesiologists physical status classification (1–6)
+  description: American Society of Anesthesiologists physical status classification (1–6) Stored in supplementary/vitaldb/cases.parquet.
   units: null
   levels: null
   term_url: null
   source_file: https://physionet.org/content/vitaldb/1.0.0/
   evidence_tier: source_documentation
 - dataset: vitaldb
-  target_table: participants
-  json_container: phenotype_details
+  target_table: phenotype_supplementary
+  json_container: null
   field_name: department
   long_name: Surgical department
-  description: Clinical surgical department (General surgery, Thoracic surgery, Urology, Gynaecology)
+  description: Clinical surgical department (General surgery, Thoracic surgery, Urology, Gynaecology) Stored in supplementary/vitaldb/cases.parquet.
   units: null
   levels: null
   term_url: null
   source_file: https://physionet.org/content/vitaldb/1.0.0/
   evidence_tier: source_documentation
 - dataset: vitaldb
-  target_table: participants
-  json_container: phenotype_details
+  target_table: phenotype_supplementary
+  json_container: null
   field_name: intraop_rocu
   long_name: Intraoperative rocuronium dose
-  description: Total intraoperative rocuronium neuromuscular blocker dose (zero in HARP filtered subset)
+  description: Total intraoperative rocuronium neuromuscular blocker dose (zero in HARP filtered subset) Stored in supplementary/vitaldb/cases.parquet.
   units: mg
   levels: null
   term_url: null
   source_file: https://physionet.org/content/vitaldb/1.0.0/
   evidence_tier: source_documentation
 - dataset: vitaldb
-  target_table: participants
-  json_container: phenotype_details
+  target_table: phenotype_supplementary
+  json_container: null
   field_name: intraop_vecu
   long_name: Intraoperative vecuronium dose
-  description: Total intraoperative vecuronium neuromuscular blocker dose (zero in HARP filtered subset)
+  description: Total intraoperative vecuronium neuromuscular blocker dose (zero in HARP filtered subset) Stored in supplementary/vitaldb/cases.parquet.
   units: mg
   levels: null
   term_url: null
   source_file: https://physionet.org/content/vitaldb/1.0.0/
   evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: has_roc_rate_track
+  long_name: Rocuronium infusion-rate track present
+  description: Boolean presence of a source Orchestra/ROC_RATE track in the case manifest; does not imply a nonzero infusion.
+    Stored in supplementary/vitaldb/cases.parquet.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://api.vitaldb.net/trks
+  evidence_tier: adapter_observed
+- dataset: vitaldb
+  target_table: channels
+  json_container: null
+  field_name: source_unit
+  long_name: source unit
+  description: Original nominal API unit label; for Primus CO2 the nominal mmHg label does not distinguish different
+    gain families.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
+  evidence_tier: adapter_observed
+- dataset: vitaldb
+  target_table: channels
+  json_container: null
+  field_name: calibration_evidence
+  long_name: calibration evidence
+  description: Per-track source quantisation classification and gain caveats. Native waveform values unchanged.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
+  evidence_tier: adapter_observed
 - dataset: lmu_eeg
   target_table: events
   json_container: details

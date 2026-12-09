@@ -91,7 +91,7 @@ an ordinary DuckDB connection, and `.df()` returns a pandas DataFrame.
 ```python
 from harp import Archive
 
-with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.5.0") as archive:
+with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.6.0") as archive:
     print(archive.db.execute("SELECT * FROM _harp_release").df())
     print(archive.db.execute("SELECT dataset, version, licence FROM datasets").df())
 ```
@@ -109,7 +109,7 @@ library(duckdb)
 con <- dbConnect(duckdb())
 runs <- dbGetQuery(con, "
   SELECT dataset, count(*) AS runs
-  FROM 'hf://datasets/brain-body-cognition/harp-public@v0.5.0/data/parquet/runs.parquet'
+  FROM 'hf://datasets/brain-body-cognition/harp-public@v0.6.0/data/parquet/runs.parquet'
   GROUP BY dataset ORDER BY dataset")
 ```
 
@@ -154,7 +154,7 @@ from harp import Archive
 
 run = "ds002785_sub-0001_task-anticipation_acq-seq_recording-respcardiac"
 
-with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.5.0") as archive:
+with Archive.connect_remote("brain-body-cognition/harp-public", revision="v0.6.0") as archive:
     belt_channel = archive.find_channel(run, "belt")
     belt = archive.read_waveform(run, belt_channel)
     motion = archive.read_waveform(run, "framewise_displacement")

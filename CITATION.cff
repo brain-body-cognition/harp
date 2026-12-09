@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 message: "Please cite HARP and each constituent dataset used in your analysis."
 type: software
 title: "HARP: Harmonised Archive of Respiratory Physiology"
-version: "0.5.0"
+version: "0.6.0"
 authors:
   - family-names: Lindsay
     given-names: Shane
