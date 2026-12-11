@@ -94,6 +94,8 @@ def require_rate(path, expected):
         raise ValueError(f"{path}: expected rate {expected}, got {sidecar.get('SamplingFrequency')}")
 
 
+from harp_adapters.raw_source_trace import source_members
+
 def process(physio_path: Path, stage_dir: Path, source_dir: Path):
     key = physio_path.name.removesuffix("_physio.tsv")
     person, day, _, acq, _ = key.split("_")
@@ -134,6 +136,7 @@ def process(physio_path: Path, stage_dir: Path, source_dir: Path):
                  heat_event_reference="physio stim edges")
     alignment = None
     pupil = None
+    start = None
     if pupil_path.exists():
         require_rate(pupil_path, PUPIL_FS)
         pupil = pd.read_csv(pupil_path, sep="\t")
@@ -166,12 +169,38 @@ def process(physio_path: Path, stage_dir: Path, source_dir: Path):
                 info["start_s"] = start
             grids[PUPIL_FS] = ({col: pupil[col].to_numpy() for col in pupil}, eye_meta)
 
+    trace={"members":source_members(source_dir, {
+        "physio":physio_path,"physio_sidecar":physio_path.with_suffix(".json"),
+        "pupil":pupil_path,"pupil_sidecar":pupil_path.with_suffix(".json"),
+        "pupil_events":pupil_events,"pupil_events_sidecar":pupil_events.with_suffix(".json"),
+        "bids_events":bids_path,"bids_events_sidecar":bids_path.with_suffix(".json")}),
+        "channels":{}, "events":{"origin":"archive_derived","operation":"derived",
+        "description":"Heat onset from rising edges of source stim marker on 1000 Hz grid" if audit["heat_event_reference"]=="physio stim edges" else "Source BIDS heat onset on verified scan TR reference", "member_roles":["physio","physio_sidecar"] if audit["heat_event_reference"]=="physio stim edges" else ["bids_events","bids_events_sidecar","physio"]}}
+    for channel,native,origin,desc in (
+        ("respiration","resp","source_recorded","Raw breathing signal; no source preprocessing. HARP renames resp to respiration, numeric values unchanged."),
+        ("ecg","ecg","source_derived","Source ECG cleaned with EEGLAB/FMRIB plug-in to remove MRI artefacts; HARP leaves distributed values unchanged."),
+        ("Rpeak","Rpeak","source_derived","Source R-peak detection by MATLAB scripts with manual corrections when necessary; sidecar calls this peaks."),
+        ("TR","TR","source_recorded","Source MRI volume-acquisition indicator; sidecar calls this trigger."),
+        ("stim","stim","source_recorded","Source heat stimulus indicator; sidecar calls this heat.")):
+        trace["channels"][channel]=dict(origin=origin,native_field=native,member_roles=["physio","physio_sidecar"],description=desc)
+    if start is not None and pupil is not None:
+        for channel,origin,desc in (
+            ("pupil_size","source_derived","Source blink removal, manual artefact correction, linear interpolation, downsample to 100 Hz and 4 Hz low-pass filtering."),
+            ("blinks","source_derived","EyeLink source automatic blink detection."),
+            ("artifacts_manual","source_derived","Source manual artefact mask.")):
+            trace["channels"][channel]=dict(origin=origin,native_field=channel,member_roles=["pupil","pupil_sidecar"],description=desc)
+        trace["alignment"]=dict(origin="archive_derived",description=audit["eye_status"],
+            member_roles=["pupil_events","pupil_events_sidecar","physio","physio_sidecar"]+(["bids_events","bids_events_sidecar"] if 'BIDS' in audit["eye_status"] else []),
+            parameters={k:v for k,v in audit.items() if k in ("eye_origin_s","max_marker_error_s","max_bids_marker_error_s")})
+    if trials is not None:
+        trace["trials"]=dict(origin="source_reported",operation="standardised",description="Source BIDS heat trials; scanner-start clock verified by all 160 TR markers before use",member_roles=["bids_events","bids_events_sidecar","physio"])
+
     def write(out):
         rid = save_record(
             out, COHORT.name, key, person, f"heat {acq.removeprefix('acq-')}",
             grids, "respiration",
             events=[("heat", t, 1.) for t in event_heat],
-            session=f"{person}_{day}", source=audit["source_physio"], trials=trials,
+            session=f"{person}_{day}", source=audit["source_physio"], trials=trials,source_trace=trace,
             polarity_known="false", polarity_evidence="Raw breathing belt (Dabbagh et al. 2024, doi:10.1162/imag_a_00273); sensor polarity and physical units undocumented",
         )
         base = out / rid

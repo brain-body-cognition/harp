@@ -1,23 +1,14 @@
-# Add non-redistributable datasets locally
+# Add studies locally
 
-Several important respiratory cohorts allow research use but forbid
-redistribution. HARP therefore ships adapters for them. If you obtain a cohort
-yourself, under its data use agreement or your institution's access, an
-adapter converts your copy into the same tables, waveform layout and BIDS
-Physio export as the public archive. The result is a separate expanded archive
-that you open with the same reader. Your downloaded public edition stays
-exactly as it was.
+The hosted archive contains studies eligible for its distribution terms. HARP also has adapters for cohorts that you can obtain under their own data-use agreements or licences. Your local copy remains subject to those original terms. Adapters preserve native sample grids and source measurement information, and compile a new canonical archive.
 
-## See what is supported
+## Find an adapter
 
 ```sh
-uv run python complete_harp.py --plan
+harp-ingest --plan
 ```
 
-For every cohort the plan prints its upstream source, the access terms you
-need to meet and the folder layout the adapter expects. Download the original
-files from the upstream source into one folder per cohort, keeping the
-layout shown.
+The plan describes original source access and expected input folders. Obtain each cohort under its own terms before starting.
 
 | Name | Cohort | Access |
 |---|---|---|
@@ -38,64 +29,37 @@ layout shown.
 | `pspm_fer02` | Repeated-session fear conditioning: pupil, respiration, ECG and SCR | CC BY 4.0 |
 | `pspm_doxmem2` | Threat-memory reminder: pupil, respiration, ECG, SCR and EMG | CC BY 4.0 (corrected v1.0.1) |
 
-## Build an expanded archive
 
-Point the command at your downloaded public edition, a new output folder and
-the original files for each cohort. Use a full public download from
-`download_data.py --out data/harp` (without `--dataset`), and ensure
-conversion dependencies are installed via `uv sync` or
-`python -m pip install ".[remote,complete]"`.
+## Build a local archive
+
+Install HaRD first using the published wheel linked in the [researcher guide](researcher-guide.md), then clone HARP and install the completion extra:
 
 ```sh
-uv run python complete_harp.py \
-  --base data/harp \
-  --out data/harp-expanded \
-  --dataset hcp --source-dir /data/hcp_physio \
-  --dataset capnobase --source-dir /data/capnobase \
-  --workers 8
+python -m pip install ".[remote,complete]"
 ```
 
-Repeat `--dataset` and `--source-dir` in pairs, or list the folders in a JSON
-file and pass `--sources-json sources.json`.
+For a stand-alone archive of one or more sources, use a new output directory:
 
-```json
-{"hcp": "/data/hcp_physio", "capnobase": "/data/capnobase"}
+```sh
+harp-ingest --standalone --output data/hcp-harp \
+  --dataset hcp --source-dir /data/hcp_physio
 ```
 
-The command stages each cohort from its original files and keeps every
-native sample. It extracts breaths with the same detector used for the public
-archive. Unchanged public waveforms, notices and supplementary files are
-hardlinked into the new folder, so the expanded archive costs little extra
-disk space when both sit on the same drive. The relational tables are merged
-in DuckDB and then checked for unique keys, links from every row to its
-recording, participant and session, and breaths and events that fall inside
-their recording's time span. The command writes a fresh
-`resp_archive.duckdb`, a `manifest.json` of SHA-256 checksums and a
-`completion-report.json`.
+Repeat `--dataset` and `--source-dir` together for additional sources. The command stages native records and compiles the canonical HaRD edition. It refuses to overwrite an existing output. If a requested source fails to stage, the default is to stop without a canonical output; use `--allow-partial` only when you deliberately want a subset.
 
-Open the expanded archive exactly as you open the public one.
+To combine with existing public-source records, `--base` takes a complete *frozen native source snapshot*, not a canonical HARP dataset or partial download. The chosen source stage must have all required waveform members and must incorporate the measurement corrections appropriate to the new edition. Use the construction documented in the [volume measurement correction guide](volume-measurement-correction.md) and confirm the resulting edition's source and extraction provenance. A canonical edition cannot be used as a source-stage directory.
 
 ```python
 from harp import Archive
 
-with Archive("data/harp-expanded") as archive:
-    print(archive.db.execute("SELECT dataset, count(*) FROM runs GROUP BY dataset").df())
+with Archive("data/hcp-harp") as archive:
+    print(archive.db.execute("""
+        SELECT dataset_id, count(*) AS recordings
+        FROM runs GROUP BY dataset_id
+    """).df())
 ```
 
-`bids_physio.py` exports any expanded recording to BIDS Physio, as described
-in the [researcher guide](researcher-guide.md).
-
-## Read the completion report
-
-`completion-report.json` records each requested cohort's outcome, how many
-recordings were staged and the final row counts. A cohort that fails is
-reported with its error and the expected layout, while the cohorts that
-succeeded are still assembled. Fix the source folder and rerun into a new
-`--out` location. The command refuses to write into a folder that already
-holds files.
-
-Cohorts added this way keep their own licences and data use terms, recorded in
-the `datasets` table. Those terms govern any sharing of the expanded archive.
+A source that supports timing does not necessarily support absolute volume. Adapter extraction uses channel metadata and physical eligibility rules; inspect the source evidence, output manifest and quality records before reusing the results. The frozen-core semantic edition's historical cycles are distinct from freshly extracted local records.
 
 ## Cohort notes
 
@@ -118,7 +82,7 @@ the `datasets` table. Those terms govern any sharing of the expanded archive.
   can be empty: the adapter obtains the API case and track lists and caches
   the selected source CSV files in that directory. For example
   `mkdir -p data/vitaldb-raw`, then
-  `uv run python complete_harp.py --standalone --dataset vitaldb --source-dir data/vitaldb-raw --out data/vitaldb-harp`.
+  `harp-ingest --standalone --dataset vitaldb --source-dir data/vitaldb-raw --output data/vitaldb-harp`.
   CO₂ samples are stored unchanged. Effective native units are classified per
   recording from the source quantisation grid: mbar (0.1 units/code), mmHg
   (0.075 units/code), or source units (ambiguous). The source catalogue's nominal
@@ -132,6 +96,7 @@ the `datasets` table. Those terms govern any sharing of the expanded archive.
   `Resp1 − Resp2` after checking its polarity.
 - Soroka nasal signals are stored at their native 6 Hz with native polarity,
   and the sleep interval located in the full recording is stored as an event.
+
 
 ## Write an adapter for your own dataset
 
@@ -168,41 +133,13 @@ def stage(source_dir: Path, stage_dir: Path, workers: int = 1) -> list:
     return run_ids
 ```
 
-Register the file with `--adapter` and run it like any supported cohort.
+
+Register the adapter and create a separate canonical edition from its original files:
 
 ```sh
-uv run python complete_harp.py --adapter my_lab.py --plan
-uv run python complete_harp.py --adapter my_lab.py \
-  --base data/harp --out data/harp-with-my-lab \
-  --dataset my_lab --source-dir /data/my_lab
+harp-ingest --adapter my_lab.py --plan
+harp-ingest --adapter my_lab.py --standalone \
+  --dataset my_lab --source-dir /data/my_lab --output data/my-lab-harp
 ```
 
-To build a standalone local HARP archive for your lab study without downloading
-the public edition first, pass `--standalone` (or call
-`complete_harp.build_local_archive`). The resulting folder uses the exact same
-tables, DuckDB catalogue and BIDS Physio export, and can be merged into a full
-archive later.
-
-```sh
-uv run python complete_harp.py --adapter my_lab.py --standalone \
-  --out data/my-lab-harp \
-  --dataset my_lab --source-dir /data/my_lab
-```
-
-`grids` maps each native sampling rate to its sample columns and per-column
-metadata. Give each rate its own entry when channels were recorded on
-different clocks. Pass `events=[(kind, onset_s, duration_s), ...]` for task
-markers, `trials=df` for trial tables (core columns go into `trials.parquet`
-and any study-specific typed columns go automatically into
-`supplementary/<dataset>/trials_extra.parquet`, exposed in DuckDB as
-`trials_extra_<dataset>`), `phenotype={...}` for participant fields,
-`session=` for repeat visits, `polarity_known="true"` (with optional
-`polarity_evidence`) for calibrated belts so breath-shape metrics are computed,
-and `flow=True` for calibrated airflow in litres per second. Add `scale` and
-`offset` to a channel's metadata to store native integer ADC counts (`int16`
-or `int32`) with their physical conversion so lossless native-rate Parquet
-files stay compact. The
-adapters in `harp_adapters/` show how published cohorts handle BIDS sidecars,
-EDF files, MATLAB files and multi-rate recordings; for ADInstruments LabChart
-`.adicht` recordings, install `python -m pip install ".[labchart]"` and open
-files with `harp_adapters.labchart.read_adicht`.
+The sample adapter assumes the lab file has a 100 Hz sampling grid; replace that assumption with the documented acquisition rate and clock for your own data. Provide original source labels, measurement meaning, calibration and source provenance where available. Do not label chest movement or pressure as volumetric flow. See [measurement provenance](field-provenance.md) and the [researcher guide](researcher-guide.md).

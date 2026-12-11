@@ -1,0 +1,2884 @@
+schema_version: 1
+fields:
+- dataset: boas
+  target_table: participants
+  json_container: null
+  field_name: age
+  long_name: null
+  description: Age at the time of the recording based on self-report
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/participants.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: participants
+  json_container: null
+  field_name: bmi
+  long_name: null
+  description: Body Mass Index (BMI) based on self-reported height and weight
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/participants.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: participants
+  json_container: null
+  field_name: participant_id
+  long_name: null
+  description: Recording ID, named due to BIDS conventions. See 'pid' for unique participant identifier
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/participants.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: participants
+  json_container: phenotype_details
+  field_name: pid
+  long_name: null
+  description: Unique participant identifier; is the same for all sessions of the same individual
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/participants.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: null
+  description: Sex of the participant based on self-report
+  units: null
+  levels:
+    F: Female
+    M: Male
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/participants.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: HB_EEG
+  long_name: null
+  description: EEG channels of the headband device (two frontal channels)
+  units: null
+  levels:
+    '0': Does not contain these channels
+    '1': Contains these channels
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: HB_IMU
+  long_name: null
+  description: Inertial measurement unit (IMU) channels of the headband device (3 axes accelerometer,
+    3 axes gyroscope)
+  units: null
+  levels:
+    '0': Does not contain these channels
+    '1': Contains these channels
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: HB_PULSE
+  long_name: null
+  description: Pulse channel of the headband device
+  units: null
+  levels:
+    '0': Does not contain this channel
+    '1': Contains this channel
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_BELTS
+  long_name: null
+  description: Thoracic and abdominal breathing belt channels of the PSG device
+  units: null
+  levels:
+    '0': Does not contain these channels
+    '1': Contains these channels
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_CAN
+  long_name: null
+  description: Cannula (nasal airflow sensor) channel of the PSG device
+  units: null
+  levels:
+    '0': Does not contain this channel
+    '1': Contains this channel
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_EEG
+  long_name: null
+  description: EEG channels of the PSG device (F3, F4, C3, C4, O1, O2)
+  units: null
+  levels:
+    '0': Does not contain these channels
+    '1': Contains these channels
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_EMG
+  long_name: null
+  description: EMG channel of the PSG device (bipolar derivation)
+  units: null
+  levels:
+    '0': Does not contain this channel
+    '1': Contains this channel
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_EOG
+  long_name: null
+  description: EOG channels of the PSG device (either 2 channels referenced against M1 or 1 bipolar channel)
+  units: null
+  levels:
+    '0': Does not contain these channels
+    '1': Contains these channels
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_PPG
+  long_name: null
+  description: Photoplethysmography (PPG) channels of the PSG device (pulse, beats, SpO2)
+  units: null
+  levels:
+    '0': Does not contain these channels
+    '1': Contains these channels
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: PSG_THER
+  long_name: null
+  description: Thermistor (nasal airflow sensor) channel of the PSG device
+  units: null
+  levels:
+    '0': Does not contain this channel
+    '1': Contains this channel
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: channels
+  json_container: null
+  field_name: REC
+  long_name: null
+  description: Recording ID
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/channels.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: events
+  json_container: details
+  field_name: begsample
+  long_name: null
+  description: Start of epoch in samples
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/sub-1/eeg/sub-1_task-Sleep_acq-headband_events.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: events
+  json_container: null
+  field_name: duration
+  long_name: null
+  description: Duration of epoch in seconds (always 30)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/sub-1/eeg/sub-1_task-Sleep_acq-headband_events.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: events
+  json_container: details
+  field_name: endsample
+  long_name: null
+  description: End of epoch in samples
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/sub-1/eeg/sub-1_task-Sleep_acq-headband_events.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: events
+  json_container: details
+  field_name: offset
+  long_name: null
+  description: Offset of marker to epoch start (always 0, artifact of using Fieldtrip BIDS export)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/sub-1/eeg/sub-1_task-Sleep_acq-headband_events.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: events
+  json_container: null
+  field_name: onset
+  long_name: null
+  description: Start of epoch in seconds
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/sub-1/eeg/sub-1_task-Sleep_acq-headband_events.json
+  evidence_tier: bids_sidecar
+- dataset: boas
+  target_table: events
+  json_container: details
+  field_name: stage_ai
+  long_name: null
+  description: Sleep stage of epoch according to Bitbrain AI-based automatic scoring, based on headband
+    data
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005555/sub-1/eeg/sub-1_task-Sleep_acq-headband_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:acds_adult
+  long_name: Adult ADHD Clinical Diagnostic Scale V1.2
+  description: Adult ADHD Clinical Diagnostic Scale V1.2 (106 documented variables in upstream OpenNeuro
+    BIDS phenotype/acds_adult.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_5586ff878155d
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/acds_adult.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:adhd
+  long_name: Modified ADHD Screener
+  description: Modified ADHD Screener (11 documented variables in upstream OpenNeuro BIDS phenotype/adhd.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/adhd.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:admin
+  long_name: Administrative
+  description: Administrative (9 documented variables in upstream OpenNeuro BIDS phenotype/admin.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/admin.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:ant
+  long_name: Attention Networks Task
+  description: Attention Networks Task (65 documented variables in upstream OpenNeuro BIDS phenotype/ant.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_4da6304c9aa23
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ant.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:asrs
+  long_name: Adult Self-Report Scale-V1.1 Screener
+  description: Adult Self-Report Scale-V1.1 Screener (9 documented variables in upstream OpenNeuro BIDS
+    phenotype/asrs.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6a79b55c8b
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/asrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:barratt
+  long_name: Barratt Impulsiveness Scale
+  description: Barratt Impulsiveness Scale (55 documented variables in upstream OpenNeuro BIDS phenotype/barratt.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6a8e81b7f4
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/barratt.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:bart
+  long_name: Balloon Analog Risk Task
+  description: Balloon Analog Risk Task (31 documented variables in upstream OpenNeuro BIDS phenotype/bart.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_4d559bcd67c18
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/bart.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:bipolar_ii
+  long_name: Scale for Traits that Increase Risk for Bipolar II Disorder
+  description: Scale for Traits that Increase Risk for Bipolar II Disorder (36 documented variables in
+    upstream OpenNeuro BIDS phenotype/bipolar_ii.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/bipolar_ii.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:bprs
+  long_name: Brief Psychiatric Rating Scale
+  description: Brief Psychiatric Rating Scale (39 documented variables in upstream OpenNeuro BIDS phenotype/bprs.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6a52537c2b
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/bprs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:chaphyp
+  long_name: Eckblad and Chapman's Hypomanic Personality Scale
+  description: Eckblad and Chapman's Hypomanic Personality Scale (49 documented variables in upstream
+    OpenNeuro BIDS phenotype/chaphyp.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_57c0bf6b14b90
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/chaphyp.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:chapinf
+  long_name: Chapman Scales - Infrequency
+  description: Chapman Scales - Infrequency (14 documented variables in upstream OpenNeuro BIDS phenotype/chapinf.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_57c0c015b603c
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/chapinf.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:chapper
+  long_name: Chapman Scales - Perceptual Aberrations
+  description: Chapman Scales - Perceptual Aberrations (36 documented variables in upstream OpenNeuro
+    BIDS phenotype/chapper.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_57c0c146e0019
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/chapper.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:chapphy
+  long_name: Chapman Scales - Physical Anhedonia
+  description: Chapman Scales - Physical Anhedonia (62 documented variables in upstream OpenNeuro BIDS
+    phenotype/chapphy.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_57c0c1af018a5
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/chapphy.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:chapsoc
+  long_name: Chapman Scales - Social Anhedonia
+  description: Chapman Scales - Social Anhedonia (41 documented variables in upstream OpenNeuro BIDS phenotype/chapsoc.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_57c0c186b07d4
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/chapsoc.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:chronotype
+  long_name: Munich ChronoType Questionnaire
+  description: Munich ChronoType Questionnaire (42 documented variables in upstream OpenNeuro BIDS phenotype/chronotype.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/chronotype.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:colortrails
+  long_name: Color Trails Test
+  description: Color Trails Test (10 documented variables in upstream OpenNeuro BIDS phenotype/colortrails.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_4da633fe917c4
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/colortrails.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:colorvision
+  long_name: Color vision
+  description: Color vision (18 documented variables in upstream OpenNeuro BIDS phenotype/colorvision.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/colorvision.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:cpt
+  long_name: Continuous Performance Test
+  description: Continuous Performance Test (18 documented variables in upstream OpenNeuro BIDS phenotype/cpt.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_57c0c34e61fdf
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/cpt.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:cvlt
+  long_name: California Verbal Learning Test - II
+  description: California Verbal Learning Test - II (40 documented variables in upstream OpenNeuro BIDS
+    phenotype/cvlt.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/tsk_4a57abb949900
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/cvlt.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:demographics
+  long_name: Demographics
+  description: Demographics (26 documented variables in upstream OpenNeuro BIDS phenotype/demographics.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/demographics.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:dickman
+  long_name: Dickman Impulsivity Inventory
+  description: Dickman Impulsivity Inventory (52 documented variables in upstream OpenNeuro BIDS phenotype/dickman.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6a95f66508
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/dickman.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:discounting
+  long_name: Delay discounting
+  description: Delay discounting (15 documented variables in upstream OpenNeuro BIDS phenotype/discounting.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_56bbee951f161
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/discounting.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:dkefs
+  long_name: D-KEFS Verbal Fluency Test (English)
+  description: D-KEFS Verbal Fluency Test (English) (26 documented variables in upstream OpenNeuro BIDS
+    phenotype/dkefs.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/dkefs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:dkefs_spanish
+  long_name: D-KEFS Verbal Fluency Test (Spanish)
+  description: D-KEFS Verbal Fluency Test (Spanish) (26 documented variables in upstream OpenNeuro BIDS
+    phenotype/dkefs_spanish.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/dkefs_spanish.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:eysenck
+  long_name: Eysenck's Impulsivity Inventory
+  description: Eysenck's Impulsivity Inventory (57 documented variables in upstream OpenNeuro BIDS phenotype/eysenck.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/eysenck.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:golden
+  long_name: Golden & Meehl's Seven MMPI Items Selected by Taxonomic Method
+  description: Golden & Meehl's Seven MMPI Items Selected by Taxonomic Method (8 documented variables
+    in upstream OpenNeuro BIDS phenotype/golden.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/golden.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:hamilton
+  long_name: Hamilton Psychiatric Rating Scale for Depression
+  description: Hamilton Psychiatric Rating Scale for Depression (33 documented variables in upstream OpenNeuro
+    BIDS phenotype/hamilton.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_559e2af1cc0ce
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/hamilton.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:handedness
+  long_name: Modified Edinburgh Handedness Inventory
+  description: Modified Edinburgh Handedness Inventory (15 documented variables in upstream OpenNeuro
+    BIDS phenotype/handedness.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/tsk_4a57abb949a41
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/handedness.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:health
+  long_name: Health Questionnaire
+  description: Health Questionnaire (30 documented variables in upstream OpenNeuro BIDS phenotype/health.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/health.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:hopkins
+  long_name: Hopkins Symptom Checklist
+  description: Hopkins Symptom Checklist (64 documented variables in upstream OpenNeuro BIDS phenotype/hopkins.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6a860a7088
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/hopkins.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:language
+  long_name: Language
+  description: Language (2 documented variables in upstream OpenNeuro BIDS phenotype/language.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/language.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:medication
+  long_name: Medication History
+  description: Medication History (120 documented variables in upstream OpenNeuro BIDS phenotype/medication.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/medication.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:mpq
+  long_name: Multidimensional Personality Questionnaire
+  description: Multidimensional Personality Questionnaire (25 documented variables in upstream OpenNeuro
+    BIDS phenotype/mpq.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6aa62c54f8
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/mpq.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:rk
+  long_name: Remember-know task
+  description: Remember-know task (47 documented variables in upstream OpenNeuro BIDS phenotype/rk.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_4da63146f12d7
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/rk.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:sans
+  long_name: Scale for the Assessment of Negative Symptoms
+  description: Scale for the Assessment of Negative Symptoms (34 documented variables in upstream OpenNeuro
+    BIDS phenotype/sans.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6a36d9c3f9
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/sans.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:saps
+  long_name: Scale for the Assessment of Positive Symptoms
+  description: Scale for the Assessment of Positive Symptoms (45 documented variables in upstream OpenNeuro
+    BIDS phenotype/saps.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6cffbcb5f7
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/saps.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:scap
+  long_name: Spatial working memory capacity
+  description: Spatial working memory capacity (68 documented variables in upstream OpenNeuro BIDS phenotype/scap.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/scap.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:scid
+  long_name: Structured Clinical Interview for DSM-IV-TR AXIS I Disorders (Research Version)
+  description: Structured Clinical Interview for DSM-IV-TR AXIS I Disorders (Research Version) (56 documented
+    variables in upstream OpenNeuro BIDS phenotype/scid.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/tsk_4a57abb949e35
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/scid.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:smnm
+  long_name: Spatial Memory and Manipulation Task
+  description: Spatial Memory and Manipulation Task (13 documented variables in upstream OpenNeuro BIDS
+    phenotype/smnm.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/smnm.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:spanish_vocab
+  long_name: Spanish Vocabulary Test
+  description: Spanish Vocabulary Test (62 documented variables in upstream OpenNeuro BIDS phenotype/spanish_vocab.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/spanish_vocab.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:sr
+  long_name: Scene recognition
+  description: Scene recognition (30 documented variables in upstream OpenNeuro BIDS phenotype/sr.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/sr.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:stopsignal
+  long_name: Stop signal task
+  description: Stop signal task (47 documented variables in upstream OpenNeuro BIDS phenotype/stopsignal.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/tsk_4a57abb949e1a
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/stopsignal.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:stroop
+  long_name: Stroop color-word task
+  description: Stroop color-word task (31 documented variables in upstream OpenNeuro BIDS phenotype/stroop.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_4b1968619b00b
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/stroop.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:taskswitch
+  long_name: Task switching
+  description: Task switching (13 documented variables in upstream OpenNeuro BIDS phenotype/taskswitch.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/tsk_4a57abb949e8a
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/taskswitch.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:tbi
+  long_name: Traumatic Brain Injury Screener
+  description: Traumatic Brain Injury Screener (9 documented variables in upstream OpenNeuro BIDS phenotype/tbi.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/tbi.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:tci
+  long_name: Temperament and Character Inventory
+  description: Temperament and Character Inventory (158 documented variables in upstream OpenNeuro BIDS
+    phenotype/tci.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_55a6cb4f951ea
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/tci.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:vcap
+  long_name: Verbal working memory capacity
+  description: Verbal working memory capacity (68 documented variables in upstream OpenNeuro BIDS phenotype/vcap.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/vcap.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:visualacuity
+  long_name: Visual acuity
+  description: Visual acuity (1 documented variables in upstream OpenNeuro BIDS phenotype/visualacuity.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/visualacuity.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:vmnm
+  long_name: Verbal Memory and Manipulation Task
+  description: Verbal Memory and Manipulation Task (13 documented variables in upstream OpenNeuro BIDS
+    phenotype/vmnm.json)
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/vmnm.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:wais
+  long_name: Wechsler Adult Inelligence Scale
+  description: Wechsler Adult Inelligence Scale (56 documented variables in upstream OpenNeuro BIDS phenotype/wais.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/tsk_4a57abb949f12
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/wais.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:wms
+  long_name: Wechsler Memory Scale
+  description: Wechsler Memory Scale (31 documented variables in upstream OpenNeuro BIDS phenotype/wms.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/term/id/trm_4b94b12bf0eb2
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/wms.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: phenotype_supplementary
+  json_container: phenotype_details
+  field_name: phenotype:ymrs
+  long_name: Young Mania Rating Scale
+  description: Young Mania Rating Scale (12 documented variables in upstream OpenNeuro BIDS phenotype/ymrs.json)
+  units: null
+  levels: null
+  term_url: http://www.cognitiveatlas.org/task/id/trm_558702243da12
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs1
+  long_name: null
+  description: 1. Elevated Mood
+  units: null
+  levels:
+    '0': Absent
+    '3': Elevated inappropriate to content; humorous
+    '4': Euphoric; inappropriate laughter; singing
+    '1': Mildly or possibly increased on questioning
+    '2': 'Definite subjective elevation: optimistic self-confident; Cheerful; appropriate to content'
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs10
+  long_name: null
+  description: 10. Appearance
+  units: null
+  levels:
+    '0': Appropriate dress and grooming
+    '3': Disheveled; partly clothed; garish make-up
+    '4': Completely unkempt; decorated; bizarre garb
+    '1': Minimally unkempt
+    '2': Poorly groomed; moderately disheveled; overdressed
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs11
+  long_name: null
+  description: 11. Insight
+  units: null
+  levels:
+    '3': Admits possible change in behavior
+    '4': Denies any behavior change
+    '2': Admits behavior change but denies illness
+    '0': Present; admits illness; agrees with need for treatment
+    but: denies illness
+    '1': Possibly ill
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs2
+  long_name: null
+  description: 2. Increased Motor Activity-Energy
+  units: null
+  levels:
+    '0': Absent
+    '3': Excessive energy; hyperactive at times; restless (can be calmed)
+    '4': Motor excitement; continuous hyperactivity (cannot be calmed)
+    '1': Subjectively increased
+    '2': Animated; gestures increased
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs3
+  long_name: null
+  description: 3. Sexual Interest
+  units: null
+  levels:
+    '0': Normal; not increased
+    '3': Spontaneous sexual content; elaborates on sexual matters; hypersexual by self-report
+    '4': Overt sexual acts (toward patients staff or interviewer)
+    '1': Mildly or possibly increased
+    '2': Definite subjective increase on questioning
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs4
+  long_name: null
+  description: 4. Sleep
+  units: null
+  levels:
+    '0': Reports no decrease in sleep
+    '3': Reports decreased need for sleep
+    '4': Denies need for sleep
+    '1': Sleeping less than normal amount by up to one hour
+    '2': Sleeping less than normal by more than one hour
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs5
+  long_name: null
+  description: 5. Irritability
+  units: null
+  levels:
+    '8': Hostile uncooperative; interview impossible
+    '0': Absent
+    '4': Irritable at times during interview; recent episodes of anger or annoyance on ward
+    '2': Subjectively increased
+    '6': Frequently irritable during interview; short curt throughout
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs6
+  long_name: null
+  description: 6. Speech (Rate and Amount)
+  units: null
+  levels:
+    '8': Pressured; uninterruptible continuous speech
+    '0': No increase
+    '4': Increased rate or amount at times verbose at times
+    '2': Feels talkative
+    '6': Push; consistently increased rate and amount; difficult to interrupt
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs7
+  long_name: null
+  description: 7. Language - Thought Disorder
+  units: null
+  levels:
+    '0': Absent
+    '3': Flight of ideas; tangentiality; difficult to follow; rhyming echolalia
+    '4': Incoherent; communication impossible
+    '1': Circumstantial; mild distractibility; quick thoughts
+    '2': Distractible; loses goal of thought; changes topics frequently; racing thoughts
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs8
+  long_name: null
+  description: 8. Content
+  units: null
+  levels:
+    '8': Delusions; hallucinations
+    '0': Normal
+    '4': Special project(s); hyper religious
+    '2': Questionable plans; new interests
+    '6': Grandiose or paranoid ideas; ideas of reference
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs9
+  long_name: null
+  description: 9. Disruptive - Aggressive Behavior
+  units: null
+  levels:
+    '0': Absent cooperative
+    '3': Threatens interviewer shouting; interview difficult
+    '4': Assaultive; destructive; interview impossible
+    '1': Sarcastic; loud at times guarded
+    '2': Demanding; threats on ward
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ymrs.ymrs_score
+  long_name: null
+  description: sum items 1-11
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/phenotype/ymrs.json
+  evidence_tier: bids_sidecar
+- dataset: ds000113
+  target_table: channels
+  json_container: null
+  field_name: recording-cardresp
+  long_name: null
+  description: Activity recorded with a pulse oximeter (cardiac) and respiration belt.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000113/recording-cardresp_physio.json
+  evidence_tier: bids_sidecar
+- dataset: ds000113
+  target_table: channels
+  json_container: null
+  field_name: recording-eyegaze
+  long_name: null
+  description: The x/y coordinates are normalized to (0,0) at the top-left corner of the movie stimulus
+    (already excluding the gray horizontal bars).
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000113/recording-eyegaze_physio.json
+  evidence_tier: bids_sidecar
+- dataset: ds000113
+  target_table: channels
+  json_container: null
+  field_name: recording-motion
+  long_name: null
+  description: Motion estimates from an automatic realignment for an online distortion-correction procedure
+    (for the 'dico' flavor of the raw BOLD data.
+  units: mm, mm, mm, mm, mm, mm
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000113/recording-motion_physio.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: BMI
+  long_name: Body mass index (rounded to nearest integer
+  description: null
+  units: kilograms per squared meters
+  levels: null
+  term_url: http://purl.bioontology.org/ontology/SNOMEDCT/60621009
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: NEO_A
+  long_name: null
+  description: Score on the Agreeableness scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: NEO_C
+  long_name: null
+  description: Score on the Conscientiousness scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: NEO_E
+  long_name: null
+  description: Score on the Extraversion scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: NEO_N
+  long_name: null
+  description: Score on the Neuroticism scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: NEO_O
+  long_name: null
+  description: Score on the Openness scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: age
+  long_name: null
+  description: Age of participant in years
+  units: Years, with one quantile precision
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: education_category
+  long_name: null
+  description: Usniversity category
+  units: null
+  levels:
+    academic: Enrolled at an academic university
+    applied: Enrolled at a university of applied sciences
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: handedness
+  long_name: null
+  description: Whether someone is left-handed, right-handed, or ambidextrous
+  units: null
+  levels:
+    left: Left-handed
+    right: Right-handed
+    ambidextrous: Ambidextrous
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: raven_score
+  long_name: null
+  description: 'Score on Raven''s Progressive Matrices test (duration: 30 min)'
+  units: Sum of completed sets
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: phenotype_details
+  field_name: religious_now
+  long_name: null
+  description: Whether the subject considered him/herself religious or not
+  units: null
+  levels:
+    'no': No religious affiliation
+    'yes': Considers him/herself to be religous
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: null
+  description: (Self-reported) biological sex of participant
+  units: null
+  levels:
+    M: male
+    F: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether it reflects the cue (2 sec) or image (3 sec) and whether it's negative or positive
+  units: null
+  levels:
+    cue_neg: Cue indicating high probability of negative valence image
+    cue_neu: Cue indicating high probability of neutral image
+    img_neg: Negative valence image
+    img_neu: Neutral image
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-anticipation_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: emo_match
+  long_name: The emotion of the face to match (in case of emotion trials)
+  description: The emotion of the face to match (in case of emotion trials)?
+  units: null
+  levels:
+    fear: fear
+    anger: anger
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: ethn_distractor
+  long_name: Ethnicity of distractor face
+  description: Which ethnicity did the distractor face have?
+  units: null
+  levels:
+    caucasian: distractor face was caucasian
+    black: distractor face was black
+    asian: distractor face asian
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: ethn_match
+  long_name: Ethnicity of to-be matched face
+  description: Which ethnicity did the to-be matched face have?
+  units: null
+  levels:
+    caucasian: match face was caucasian
+    black: match face was black
+    asian: match face was asian
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: ethn_target
+  long_name: Ethnicity of target face
+  description: Which ethnicity did the target face have?
+  units: null
+  levels:
+    caucasian: target face was caucasian
+    black: target face was black
+    asian: target face was asian
+    n/a: none (it was an orientation trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: ori_match
+  long_name: Orientation of image (in case of control trial)
+  description: Which orientation did the participants have to match?
+  units: null
+  levels:
+    horizontal: horizontal
+    vertical: vertical
+    n/a: none (it was an emotion trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: response_accuracy
+  long_name: Accuracy of response
+  description: Whether the response was correct, incorrect, or a miss
+  units: null
+  levels:
+    correct: response was correct
+    incorrect: response was incorrect
+    miss: response was missed (i.e., too late)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: response_hand
+  long_name: Hand of response
+  description: Which hand was used to respond
+  units: null
+  levels:
+    left: left hand
+    right: right hand
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: sex
+  long_name: Sex of face images (in case of emotion trial)
+  description: Which sex did the presented faces have?
+  units: null
+  levels:
+    male: male
+    female: female
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether the trial was to match emotion or orientation (=control)
+  units: null
+  levels:
+    emotion: participant had to match emotion
+    control: participant had to match orientation
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: ADFES_id
+  long_name: ID of face in ADFES database
+  description: ID of face in ADFES database
+  units: null
+  levels: null
+  term_url: https://aice.uva.nl/research-tools/adfes-stimulus-set/adfes-stimulus-set.html
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-faces_acq-mb3_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: ethnicity
+  long_name: ethnicity of face
+  description: ethnicity of face
+  units: null
+  levels:
+    NorthEuropean: North European
+    Mediterranean: Mediterranean
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-faces_acq-mb3_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: sex
+  long_name: face sex
+  description: sex of face
+  units: null
+  levels:
+    male: male
+    female: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-faces_acq-mb3_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: img_gender
+  long_name: Gender of face image
+  description: Which gender did the presented face have?
+  units: null
+  levels:
+    male: male
+    female: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-gstroop_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: response_accuracy
+  long_name: Accuracy of response
+  description: Whether the response was correct, incorrect, or a miss
+  units: null
+  levels:
+    correct: response was correct
+    incorrect: response was incorrect
+    miss: response was missed (i.e., too late)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-gstroop_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: response_hand
+  long_name: Hand of response
+  description: Which hand was used to respond
+  units: null
+  levels:
+    left: left hand
+    right: right hand
+    n/a: no response (missed trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-gstroop_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether the trial was congruent or incongruent
+  units: null
+  levels:
+    congruent: face image and word were congruent (e.g., male face with the word 'man')
+    incongruent: face image and word were incongruent (e.g., male face with the word 'woman')
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-gstroop_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: word_gender
+  long_name: Gender of the presented word
+  description: Which gender did the presented word have?
+  units: null
+  levels:
+    male: male
+    female: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-gstroop_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: onset
+  long_name: null
+  description: 'Onset of the trial, i.e., the appearance of the grey screen (duration: 1 sec). Note, this
+    is the onset of the trial. The onset of the different phases is as follows: encoding phase = onset
+    + 1, retention phase = onset + 2, memory/retrieval phase = onset + 4'
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: response_accuracy
+  long_name: Accuracy of response
+  description: Whether the response was correct, incorrect, or a miss
+  units: null
+  levels:
+    correct: response was correct
+    incorrect: response was incorrect
+    miss: response was missed (i.e., too late)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: details
+  field_name: response_hand
+  long_name: Hand of response
+  description: Which hand was used to respond
+  units: null
+  levels:
+    left: left hand
+    right: right hand
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: response_time
+  long_name: 'Time it took the participant to respond relative to the start of the memory/retrieval phase.
+    To get the onset of the actual response: onset + 4 + response_time'
+  description: null
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002785
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether the display was passive (no display), active which changed, or didn't change
+  units: null
+  levels:
+    passive: no display with oriented bars, only a grey screen
+    active_change: display with oriented bars, which changed relative to the first display
+    active_nochange: display with oriented bars, which DIDN'T change relative to the first display
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002785/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: BMI
+  long_name: Body mass index (rounded to nearest integer
+  description: null
+  units: kilograms per squared meters
+  levels: null
+  term_url: http://purl.bioontology.org/ontology/SNOMEDCT/60621009
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: NEO_A
+  long_name: null
+  description: Score on the Agreeableness scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: NEO_C
+  long_name: null
+  description: Score on the Conscientiousness scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: NEO_E
+  long_name: null
+  description: Score on the Extraversion scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: NEO_N
+  long_name: null
+  description: Score on the Neuroticism scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: NEO_O
+  long_name: null
+  description: Score on the Openness scale of the NEO-FFI
+  units: Sum of individual items
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: age
+  long_name: null
+  description: Age of participant in years
+  units: Years, with one quantile precision
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: education_category
+  long_name: null
+  description: University category
+  units: null
+  levels:
+    academic: Enrolled at an academic university
+    applied: Enrolled at a university of applied sciences
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: handedness
+  long_name: null
+  description: Whether someone is left-handed, right-handed, or ambidextrous
+  units: null
+  levels:
+    left: Left-handed
+    right: Right-handed
+    ambidextrous: Ambidextrous
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: raven_score
+  long_name: null
+  description: 'Score on Raven''s Progressive Matrices test (duration: 30 min)'
+  units: Sum of completed sets
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: phenotype_details
+  field_name: religious
+  long_name: null
+  description: Self-reported religious affiliation
+  units: null
+  levels:
+    'no': No religious affiliation
+    'yes': Considers him/herself to be religous
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: null
+  description: (Self-reported) biological sex of participant
+  units: null
+  levels:
+    M: male
+    F: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: emo_match
+  long_name: The emotion of the face to match (in case of emotion trials)
+  description: The emotion of the face to match (in case of emotion trials)?
+  units: null
+  levels:
+    fear: fear
+    anger: anger
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: ethn_distractor
+  long_name: Ethnicity of distractor face
+  description: Which ethnicity did the distractor face have?
+  units: null
+  levels:
+    caucasian: distractor face was caucasian
+    black: distractor face was black
+    asian: distractor face asian
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: ethn_match
+  long_name: Ethnicity of to-be matched face
+  description: Which ethnicity did the to-be matched face have?
+  units: null
+  levels:
+    caucasian: match face was caucasian
+    black: match face was black
+    asian: match face was asian
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: ethn_target
+  long_name: Ethnicity of target face
+  description: Which ethnicity did the target face have?
+  units: null
+  levels:
+    caucasian: target face was caucasian
+    black: target face was black
+    asian: target face was asian
+    n/a: none (it was an orientation trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: ori_match
+  long_name: Orientation of image (in case of control trial)
+  description: Which orientation did the participants have to match?
+  units: null
+  levels:
+    horizontal: horizontal
+    vertical: vertical
+    n/a: none (it was an emotion trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: response_accuracy
+  long_name: Accuracy of response
+  description: Whether the response was correct, incorrect, or a miss
+  units: null
+  levels:
+    correct: response was correct
+    incorrect: response was incorrect
+    miss: response was missed (i.e., too late)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: response_hand
+  long_name: Hand of response
+  description: Which hand was used to respond
+  units: null
+  levels:
+    left: left hand
+    right: right hand
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: sex
+  long_name: Sex of face images (in case of emotion trial)
+  description: Which sex did the presented faces have?
+  units: null
+  levels:
+    male: male
+    female: female
+    n/a: none (it was a control trial)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether the trial was to match emotion or orientation (=control)
+  units: null
+  levels:
+    emotion: participant had to match emotion
+    control: participant had to match orientation
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-emomatching_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: response_accuracy
+  long_name: Accuracy of response
+  description: Whether the response was correct, incorrect, or a miss
+  units: null
+  levels:
+    correct: response was correct
+    incorrect: response was incorrect
+    miss: response was missed (i.e., too late)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-stopsignal_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: response_hand
+  long_name: Hand of response
+  description: Which hand was used to respond
+  units: null
+  levels:
+    left: left hand
+    right: right hand
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-stopsignal_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: sex
+  long_name: Sex of face images (in case of emotion trial)
+  description: Which sex did the presented faces have?
+  units: null
+  levels:
+    male: male
+    female: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-stopsignal_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: stop_signal_delay
+  long_name: Stop signal delay
+  description: Time in between the onset of the stimulus (face image) and the stop signal
+  units: seconds
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-stopsignal_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether the trial was to match emotion or orientation (=control)
+  units: null
+  levels:
+    emotion: participant had to match emotion
+    control: participant had to match orientation
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-stopsignal_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: onset
+  long_name: null
+  description: 'Onset of the trial, i.e., the appearance of the grey screen (duration: 1 sec). Note, this
+    is the onset of the trial. The onset of the different phases is as follows: encoding phase = onset
+    + 1, retention phase = onset + 2, memory/retrieval phase = onset + 4'
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: response_accuracy
+  long_name: Accuracy of response
+  description: Whether the response was correct, incorrect, or a miss
+  units: null
+  levels:
+    correct: response was correct
+    incorrect: response was incorrect
+    miss: response was missed (i.e., too late)
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: details
+  field_name: response_hand
+  long_name: Hand of response
+  description: Which hand was used to respond
+  units: null
+  levels:
+    left: left hand
+    right: right hand
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: response_time
+  long_name: 'Time it took the participant to respond relative to the start of the memory/retrieval phase.
+    To get the onset of the actual response: onset + 4 + response_time'
+  description: null
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds002790
+  target_table: trials
+  json_container: null
+  field_name: trial_type
+  long_name: Condition of trial
+  description: Whether the display was passive (no display), active which changed, or didn't change
+  units: null
+  levels:
+    passive: no display with oriented bars, only a grey screen
+    active_change: display with oriented bars, which changed relative to the first display
+    active_nochange: display with oriented bars, which DIDN'T change relative to the first display
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds002790/task-workingmemory_acq-seq_events.json
+  evidence_tier: bids_sidecar
+- dataset: ds005418
+  target_table: participants
+  json_container: null
+  field_name: age
+  long_name: Age
+  description: null
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005418/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds005418
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: Sex
+  description: null
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005418/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ds005418
+  target_table: channels
+  json_container: null
+  field_name: rawflow
+  long_name: null
+  description: null
+  units: m3/s
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005418/sub-001/func/sub-001_task-gas_physio.json
+  evidence_tier: bids_sidecar
+- dataset: ds005418
+  target_table: channels
+  json_container: null
+  field_name: co2
+  long_name: null
+  description: null
+  units: '%'
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds005418/sub-001/func/sub-001_task-gas_physio.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: participants
+  json_container: null
+  field_name: age
+  long_name: null
+  description: age of the participant
+  units: years
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/participants.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: participants
+  json_container: phenotype_details
+  field_name: lgrip_mvc
+  long_name: null
+  description: left hand grasp force at maximum voluntary contraction (mvc)
+  units: pound-force (lbf)
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/participants.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: participants
+  json_container: phenotype_details
+  field_name: rgrip_mvc
+  long_name: null
+  description: right hand grasp force at maximum voluntary contraction (mvc)
+  units: pound-force (lbf)
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/participants.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: null
+  description: sex of the participant
+  units: null
+  levels:
+    M: male
+    F: female
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/participants.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: channels
+  json_container: null
+  field_name: trigger
+  long_name: null
+  description: continuous measurement of the scanner trigger signal
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/sub-01/func/sub-01_task-handgrasp_run-1_physio.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: channels
+  json_container: null
+  field_name: CO2
+  long_name: null
+  description: continuous measurements by nasal cannula
+  units: mmHg
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/sub-01/func/sub-01_task-handgrasp_run-1_physio.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: channels
+  json_container: null
+  field_name: right_grip
+  long_name: null
+  description: continuous measurements by the right load cell
+  units: pound-force (lbf)
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/sub-01/func/sub-01_task-handgrasp_run-1_physio.json
+  evidence_tier: bids_sidecar
+- dataset: grip
+  target_table: channels
+  json_container: null
+  field_name: left_grip
+  long_name: null
+  description: continuous measurements by the left load cell
+  units: pound-force (lbf)
+  levels: null
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds004662/sub-01/func/sub-01_task-handgrasp_run-1_physio.json
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: null
+  field_name: Age
+  long_name: null
+  description: age of the participant
+  units: years
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Caffeine
+  long_name: null
+  description: 'answer to "How many hours since you last consumed caffeine?"; a lower bound (e.g. 24+)
+    is given as the number; Inf: does not consume caffeine (entered as a very large number or "Don''t
+    drink"); n/a if the entry was not a number of hours'
+  units: hours
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: GPA
+  long_name: null
+  description: answer to "What is your current GPA?"; 3.65/4.0 is given as 3.65, a value on a 0-100 scale
+    is divided by 25; n/a if the entry was not a number or 0
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Hearing
+  long_name: null
+  description: answer to "Would you consider yourself normal hearing?"
+  units: null
+  levels:
+    'Yes': normal hearing
+    'No': not normal hearing
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Occupation
+  long_name: null
+  description: occupation of the participant, as entered
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Occupation_field
+  long_name: null
+  description: field of occupation of the participant, as entered
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: null
+  field_name: Sex
+  long_name: null
+  description: sex of the participant as reported by the participant
+  units: null
+  levels:
+    Male: male
+    Female: female
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Study_time
+  long_name: null
+  description: answer to "How many hours a day on average do you study?"; n/a if the entry was not a plain
+    number (e.g. 3-4 or 5 hours)
+  units: hours per day
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Tired
+  long_name: null
+  description: answer to "How tired would you say you are right now?" at the start of the session
+  units: null
+  levels:
+    Awake: awake
+    Moderate: moderate
+    Tired: tired
+    Very awake: very awake
+    Very tired: very tired
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: null
+  field_name: participant_id
+  long_name: null
+  description: unique identifier for the participant
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: participants
+  json_container: phenotype_details
+  field_name: species
+  long_name: null
+  description: species of the participant
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (experiment4/participants.json)
+  evidence_tier: bids_sidecar
+- dataset: bbbd
+  target_table: channels
+  json_container: null
+  field_name: rawRespiration
+  long_name: null
+  description: raw respiration signal - tension on a belt worn around the chest of the subject
+  units: mV
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.24024314 (*_recording-respiration_physio.json)
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: null
+  field_name: age
+  long_name: null
+  description: age of the participant
+  units: years
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: phenotype_details
+  field_name: alcohol
+  long_name: null
+  description: amount of alcohol consumed by the participant in an average week
+  units: units of alcohol/week
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: null
+  field_name: bp_diastolic
+  long_name: null
+  description: diastolic blood pressure of the participant
+  units: mmHg
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: null
+  field_name: bp_systolic
+  long_name: null
+  description: systolic blood pressure of the participant
+  units: mmHg
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ethnicity_coded
+  long_name: null
+  description: Ethnicity of the participant, categorised based on ethnic group classifications from the
+    2021 UK Census - https://www.ons.gov.uk/census/census2021dictionary/variablesbytopic/ethnicgroupnationalidentitylanguageandreligionvariablescensus2021/ethnicgroup/classifications
+    - Note that where participants were not specific enough about their ethnic group, we have added an
+    Unspecified category.
+  units: null
+  levels:
+    'Asian, Asian British or Asian Welsh: Bangladeshi': 'Asian, Asian British or Asian Welsh: Bangladeshi'
+    'Asian, Asian British or Asian Welsh: Chinese': 'Asian, Asian British or Asian Welsh: Chinese'
+    'Asian, Asian British or Asian Welsh: Indian': 'Asian, Asian British or Asian Welsh: Indian'
+    'Asian, Asian British or Asian Welsh: Pakistani': 'Asian, Asian British or Asian Welsh: Pakistani'
+    'Asian, Asian British or Asian Welsh: Other Asian': 'Asian, Asian British or Asian Welsh: Other Asian'
+    'Asian, Asian British or Asian Welsh: Unspecified': 'Asian, Asian British or Asian Welsh: Unspecified'
+    'Black, Black British, Black Welsh, Caribbean or African: African': 'Black, Black British, Black Welsh,
+      Caribbean or African: African'
+    'Black, Black British, Black Welsh, Caribbean or African: Caribbean': 'Black, Black British, Black
+      Welsh, Caribbean or African: Caribbean'
+    'Black, Black British, Black Welsh, Caribbean or African: Other Black': 'Black, Black British, Black
+      Welsh, Caribbean or African: Other Black'
+    'Black, Black British, Black Welsh, Caribbean or African: Unspecified': 'Black, Black British, Black
+      Welsh, Caribbean or African: Unspecified'
+    'Mixed or Multiple ethnic groups: White and Asian': 'Mixed or Multiple ethnic groups: White and Asian'
+    'Mixed or Multiple ethnic groups: White and Black African': 'Mixed or Multiple ethnic groups: White
+      and Black African'
+    'Mixed or Multiple ethnic groups: White and Black Caribbean': 'Mixed or Multiple ethnic groups: White
+      and Black Caribbean'
+    'Mixed or Multiple ethnic groups: Other Mixed or Multiple ethnic groups': 'Mixed or Multiple ethnic
+      groups: Other Mixed or Multiple ethnic groups'
+    'White: English, Welsh, Scottish, Northern Irish or British': 'White: English, Welsh, Scottish, Northern
+      Irish or British'
+    'White: Irish': 'White: Irish'
+    'White: Gypsy or Irish Traveller': 'White: Gypsy or Irish Traveller'
+    'White: Roma': 'White: Roma'
+    'White: Other White': 'White: Other White'
+    'White: Unspecified': 'White: Unspecified'
+    'Other ethnic group: Arab': 'Other ethnic group: Arab'
+    'Other ethnic group: Any other ethnic group': 'Other ethnic group: Any other ethnic group'
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ethnicity_self_report
+  long_name: null
+  description: Ethnicity of the participant as reported by the participant
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: null
+  field_name: height
+  long_name: null
+  description: height of the participant
+  units: cm
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: phenotype_details
+  field_name: hip
+  long_name: null
+  description: circumference of the participant's hips
+  units: cm
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: null
+  description: sex of the participant as reported by the participant
+  units: null
+  levels:
+    Male: Male
+    Female: Female
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: phenotype_details
+  field_name: smoking
+  long_name: null
+  description: smoking status of the participant
+  units: null
+  levels:
+    '1': smoker
+    '2': non-smoker
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: phenotype_details
+  field_name: waist
+  long_name: null
+  description: circumference of the participant's waist
+  units: cm
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: wand
+  target_table: participants
+  json_container: null
+  field_name: weight
+  long_name: null
+  description: weight of the participant
+  units: kg
+  levels: null
+  term_url: null
+  source_file: https://gin.g-node.org/CUBRIC/WAND/raw/master/participants.json
+  evidence_tier: bids_sidecar
+- dataset: nki_rockland
+  target_table: participants
+  json_container: null
+  field_name: handedness
+  long_name: null
+  description: handedness of the participant as assessed by the Edinburgh Handedness Questionnaire
+  units: null
+  levels:
+    L: left-handed
+    R: right-handed
+    n/a: handedness questionnaire not completed
+  term_url: null
+  source_file: https://fcp-indi.s3.amazonaws.com/data/Projects/RocklandSample/RawDataBIDSLatest/participants.json
+  evidence_tier: bids_sidecar
+- dataset: nki_rockland
+  target_table: participants
+  json_container: null
+  field_name: sex
+  long_name: null
+  description: sex of the participant
+  units: null
+  levels:
+    M: male
+    F: female
+  term_url: null
+  source_file: https://fcp-indi.s3.amazonaws.com/data/Projects/RocklandSample/RawDataBIDSLatest/participants.json
+  evidence_tier: bids_sidecar
+- dataset: ucddb
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Epworth Sleepiness Score
+  long_name: Epworth Sleepiness Scale score
+  description: Self-reported daytime sleepiness score from SubjectDetails.xls
+  units: score
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/ucddb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: ucddb
+  target_table: participants
+  json_container: phenotype_details
+  field_name: PSG AHI
+  long_name: Apnoea-Hypopnoea Index
+  description: Events per hour of sleep from overnight diagnostic polysomnography
+  units: events/hour
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/ucddb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: ucddb
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Sleep Efficiency (%)
+  long_name: Sleep efficiency
+  description: Percentage of time in bed spent asleep
+  units: '%'
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/ucddb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: ucddb
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Study Duration (hr)
+  long_name: PSG recording duration
+  description: Total duration of the overnight PSG study
+  units: hours
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/ucddb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: ucddb
+  target_table: events
+  json_container: null
+  field_name: sleep_stage_code
+  long_name: Rechtschaffen & Kales sleep stage code
+  description: 30 s sleep stage annotations scored per Rechtschaffen & Kales rules (_stage.txt)
+  units: null
+  levels:
+    '0': Wake
+    '1': REM
+    '2': Stage 1
+    '3': Stage 2
+    '4': Stage 3
+    '5': Stage 4
+    '6': Artifact
+    '7': Indeterminate
+  term_url: null
+  source_file: https://physionet.org/content/ucddb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: ucddb
+  target_table: events
+  json_container: null
+  field_name: respiratory_event_code
+  long_name: UCDDB respiratory event label
+  description: Scored respiratory events from _respevt.txt (apnoea/hypopnoea and periodic breathing)
+  units: null
+  levels:
+    HYP: Hypopnea
+    C: Central apnea
+    O: Obstructive apnea
+    M: Mixed apnea
+    PB: Periodic breathing
+    CS: Cheyne-Stokes
+  term_url: null
+  source_file: https://physionet.org/content/ucddb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: peep
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Chest Depth [mm]
+  long_name: Resting chest depth
+  description: Self-reported or measured resting anteroposterior chest depth prior to PEEP trial
+  units: mm
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/respiratory-dataset/1.0.0/
+  evidence_tier: source_documentation
+- dataset: peep
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Chest Width [mm]
+  long_name: Resting chest width
+  description: Self-reported or measured resting lateral chest width prior to PEEP trial
+  units: mm
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/respiratory-dataset/1.0.0/
+  evidence_tier: source_documentation
+- dataset: peep
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Asthma (Y/N)
+  long_name: Asthma history
+  description: Self-reported history of asthma from pre-trial demographic questionnaire
+  units: null
+  levels:
+    Y: 'Yes'
+    N: 'No'
+  term_url: null
+  source_file: https://physionet.org/content/respiratory-dataset/1.0.0/
+  evidence_tier: source_documentation
+- dataset: peep
+  target_table: participants
+  json_container: phenotype_details
+  field_name: History of Smoking (Y/N)
+  long_name: Smoking history
+  description: Self-reported history of smoking from pre-trial demographic questionnaire
+  units: null
+  levels:
+    Y: 'Yes'
+    N: 'No'
+  term_url: null
+  source_file: https://physionet.org/content/respiratory-dataset/1.0.0/
+  evidence_tier: source_documentation
+- dataset: peep
+  target_table: participants
+  json_container: phenotype_details
+  field_name: History of Vaping (Y/N)
+  long_name: Vaping history
+  description: Self-reported history of vaping from pre-trial demographic questionnaire
+  units: null
+  levels:
+    Y: 'Yes'
+    N: 'No'
+  term_url: null
+  source_file: https://physionet.org/content/respiratory-dataset/1.0.0/
+  evidence_tier: source_documentation
+- dataset: cpap
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Asthmatic (Y/N)
+  long_name: Asthma status
+  description: Self-reported asthma history from CPAP trial demographic questionnaire
+  units: null
+  levels:
+    Y: 'Yes'
+    N: 'No'
+  term_url: null
+  source_file: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  evidence_tier: source_documentation
+- dataset: cpap
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Smoker/Vaper (Y/N)
+  long_name: Smoking or vaping status
+  description: Self-reported smoking or vaping history from CPAP trial demographic questionnaire
+  units: null
+  levels:
+    Y: 'Yes'
+    N: 'No'
+  term_url: null
+  source_file: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  evidence_tier: source_documentation
+- dataset: cpap
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Trials Easier
+  long_name: Subjectively easier CPAP trials
+  description: Participant self-report of trials perceived as easier
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  evidence_tier: source_documentation
+- dataset: cpap
+  target_table: participants
+  json_container: phenotype_details
+  field_name: Trials Harder
+  long_name: Subjectively harder CPAP trials
+  description: Participant self-report of trials perceived as harder
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/pressure-flow-circum-cpap/1.0.0/
+  evidence_tier: source_documentation
+- dataset: capslpdb
+  target_table: participants
+  json_container: phenotype_details
+  field_name: clinical_group
+  long_name: CAP Sleep clinical group
+  description: Diagnostic group prefix from CAP Sleep Database demographics (n=normal, ins=insomnia, narco=narcolepsy,
+    nfle=nocturnal frontal lobe epilepsy, plm=periodic leg movements, rbd=REM behaviour disorder, sdb=sleep-disordered
+    breathing, brux=bruxism)
+  units: null
+  levels:
+    n: Healthy control
+    ins: Insomnia
+    narco: Narcolepsy
+    nfle: Nocturnal frontal lobe epilepsy
+    plm: Periodic leg movements
+    rbd: REM sleep behaviour disorder
+    sdb: Sleep-disordered breathing
+    brux: Bruxism
+  term_url: null
+  source_file: https://physionet.org/content/capslpdb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: capslpdb
+  target_table: events
+  json_container: details
+  field_name: Sleep Stage
+  long_name: CAP Sleep stage label
+  description: Scored sleep stage accompanying each CAP/sleep event row
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/capslpdb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: capslpdb
+  target_table: events
+  json_container: details
+  field_name: Position
+  long_name: Recorded sleep body position
+  description: Body position string recorded in CAP annotation table
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/capslpdb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: szymanski
+  target_table: events
+  json_container: null
+  field_name: source_phase_code
+  long_name: Respiratory rhythm phase code
+  description: Manually reviewed 4-class respiratory phase annotation from Szymański et al. (2025)
+  units: null
+  levels:
+    '0': Inhalation
+    '1': Retention after exhalation
+    '2': Exhalation
+    '3': Retention after inhalation
+  term_url: null
+  source_file: https://pmc.ncbi.nlm.nih.gov/articles/PMC11865572/
+  evidence_tier: primary_fulltext
+- dataset: perl2019
+  target_table: trials
+  json_container: details
+  field_name: psyscope_condition
+  long_name: PsyScope trial condition
+  description: Experimental condition label recorded by PsyScope trial log
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.3871482
+  evidence_tier: adapter_observed
+- dataset: perl2019
+  target_table: trials
+  json_container: details
+  field_name: rt_ms
+  long_name: PsyScope response time
+  description: Response latency in milliseconds from PsyScope log
+  units: ms
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.3871482
+  evidence_tier: adapter_observed
+- dataset: perl2019
+  target_table: trials
+  json_container: details
+  field_name: stimulus
+  long_name: PsyScope stimulus identifier
+  description: Stimulus token presented on each cognitive trial
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.3871482
+  evidence_tier: adapter_observed
+- dataset: capnobase
+  target_table: events
+  json_container: null
+  field_name: rater:co2_startinsp
+  long_name: Expert-rated inspiration onset
+  description: Human expert annotation of inspiration start on CO2 capnogram (index / 300 Hz)
+  units: s
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5683/SP2/NLB8IT
+  evidence_tier: source_documentation
+- dataset: capnobase
+  target_table: events
+  json_container: null
+  field_name: rater:co2_startexp
+  long_name: Expert-rated expiration onset
+  description: Human expert annotation of expiration start on CO2 capnogram (index / 300 Hz)
+  units: s
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5683/SP2/NLB8IT
+  evidence_tier: source_documentation
+- dataset: capnobase
+  target_table: events
+  json_container: null
+  field_name: rater:co2_artifact
+  long_name: Expert-rated CO2 artefact interval
+  description: Start and duration of human-annotated artefact interval on CO2 trace
+  units: s
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5683/SP2/NLB8IT
+  evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: ane_type
+  long_name: Anaesthesia type
+  description: Anaesthetic technique recorded in VitalDB clinical table (General, Spinal, Sedation) Stored in supplementary/vitaldb/cases.parquet.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/vitaldb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: asa
+  long_name: ASA physical status class
+  description: American Society of Anesthesiologists physical status classification (1–6) Stored in supplementary/vitaldb/cases.parquet.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/vitaldb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: department
+  long_name: Surgical department
+  description: Clinical surgical department (General surgery, Thoracic surgery, Urology, Gynaecology) Stored in supplementary/vitaldb/cases.parquet.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/vitaldb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: intraop_rocu
+  long_name: Intraoperative rocuronium dose
+  description: Total intraoperative rocuronium neuromuscular blocker dose (zero in HARP filtered subset) Stored in supplementary/vitaldb/cases.parquet.
+  units: mg
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/vitaldb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: intraop_vecu
+  long_name: Intraoperative vecuronium dose
+  description: Total intraoperative vecuronium neuromuscular blocker dose (zero in HARP filtered subset) Stored in supplementary/vitaldb/cases.parquet.
+  units: mg
+  levels: null
+  term_url: null
+  source_file: https://physionet.org/content/vitaldb/1.0.0/
+  evidence_tier: source_documentation
+- dataset: vitaldb
+  target_table: phenotype_supplementary
+  json_container: null
+  field_name: has_roc_rate_track
+  long_name: Rocuronium infusion-rate track present
+  description: Boolean presence of a source Orchestra/ROC_RATE track in the case manifest; does not imply a nonzero infusion.
+    Stored in supplementary/vitaldb/cases.parquet.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://api.vitaldb.net/trks
+  evidence_tier: adapter_observed
+- dataset: vitaldb
+  target_table: channels
+  json_container: null
+  field_name: source_unit
+  long_name: source unit
+  description: Original nominal API unit label; for Primus CO2 the nominal mmHg label does not distinguish different
+    gain families.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
+  evidence_tier: adapter_observed
+- dataset: vitaldb
+  target_table: channels
+  json_container: null
+  field_name: calibration_evidence
+  long_name: calibration evidence
+  description: Per-track source quantisation classification and gain caveats. Native waveform values unchanged.
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://vitaldb.metrology-atlas.org/observations/primus-waveform-gains.html
+  evidence_tier: adapter_observed
+- dataset: lmu_eeg
+  target_table: events
+  json_container: details
+  field_name: OldNew
+  long_name: Memory retrieval Old/New status
+  description: Whether the cue/item was previously studied (old) or novel (new) during retrieval
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5282/ubm/data.596
+  evidence_tier: adapter_observed
+- dataset: lmu_eeg
+  target_table: events
+  json_container: details
+  field_name: ExemplarAccuracy
+  long_name: Episodic exemplar recall accuracy
+  description: Accuracy of specific exemplar memory recall on LMU retrieval trials
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5282/ubm/data.596
+  evidence_tier: adapter_observed
+- dataset: lmu_eeg
+  target_table: events
+  json_container: details
+  field_name: RT1
+  long_name: Primary response latency
+  description: Participant response time on memory retrieval judgement
+  units: s
+  levels: null
+  term_url: null
+  source_file: https://doi.org/10.5282/ubm/data.596
+  evidence_tier: adapter_observed
+- dataset: wearable
+  target_table: participants
+  json_container: null
+  field_name: cohort
+  long_name: Recruitment cohort
+  description: Whether participant was an asymptomatic University of Southampton volunteer or a Southampton
+    General Hospital spirometry patient
+  units: null
+  levels:
+    asymptomatic: Asymptomatic volunteer
+    patient: Clinical spirometry patient
+  term_url: null
+  source_file: https://doi.org/10.5281/zenodo.22101287
+  evidence_tier: source_documentation
+- dataset: ds000030
+  target_table: participants
+  json_container: null
+  field_name: diagnosis
+  long_name: Clinical diagnostic group
+  description: Diagnostic classification in UCLA CNP LA5c cohort
+  units: null
+  levels:
+    CONTROL: Healthy control
+    SCHZ: Schizophrenia
+    BIPOLAR: Bipolar disorder
+    ADHD: Attention-deficit/hyperactivity disorder
+  term_url: null
+  source_file: https://s3.amazonaws.com/openneuro.org/ds000030/README
+  evidence_tier: source_documentation
+- dataset: ds000030
+  target_table: participants
+  json_container: phenotype_details
+  field_name: ScannerSerialNumber
+  long_name: MRI scanner serial number
+  description: Identifies which of the two UCLA 3T Siemens TrioTim scanners acquired the session
+  units: null
+  levels: null
+  term_url: null
+  source_file: https://pmc.ncbi.nlm.nih.gov/articles/PMC5139672/
+  evidence_tier: primary_fulltext

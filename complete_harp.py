@@ -24,6 +24,8 @@ from tempfile import TemporaryDirectory
 
 import duckdb
 import pandas as pd
+import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from catalogue import DESIGN_TABLES
@@ -137,6 +139,9 @@ def link_base(base: Path, archive: Path, replaced: set[str]) -> None:
 def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
     """Read staged records, link their waveforms into the archive and lay them out as BIDS paths."""
     frames = {"runs": [], "sensor_qc": [], "channels": [], "participants": {}, "sessions": {}}
+    traces_path=archive / "source-traces.json"
+    source_traces=json.loads(traces_path.read_text()) if traces_path.is_file() else {}
+    source_traces={rid: trace for rid,trace in source_traces.items() if trace.get("dataset_id") not in names}
     tables = {
         "breaths": [],
         "events": [],
@@ -155,6 +160,8 @@ def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
             folder = record_path.parent
             record = json.loads(record_path.read_text())
             frames["runs"].append(record["run"])
+            if record.get("source_trace"):
+                source_traces[record["run"]["run_id"]] = {**record["source_trace"],"dataset_id":name}
             frames["sensor_qc"].append(record["sensor_qc"])
             frames["channels"].extend(record["channels"])
             if record["participant"]:
@@ -183,6 +190,11 @@ def collect_staged(stage_root: Path, archive: Path, names: list[str]) -> dict:
     frames["participants"] = list(frames["participants"].values())
     frames["sessions"] = list(frames["sessions"].values())
     layout(archive, frames)
+    if source_traces:
+        traces_path.unlink(missing_ok=True)  # never rewrite the base stage hardlink
+        traces_path.write_text(json.dumps(source_traces,indent=2)+"\n")
+    elif traces_path.exists():
+        traces_path.unlink()  # replaced cohorts may no longer have source traces
     return {**frames, **tables}
 
 
@@ -420,7 +432,40 @@ def write_manifest(base: Path | None, archive: Path, added: list[str]) -> None:
     (archive / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-def complete(sources: dict[str, Path], base: Path | None, out: Path, workers: int) -> int:
+def write_design_metadata(base,archive,datasets):
+    """Keep curated study-design evidence for the actual source cohorts.
+
+    The register is optional for an independent laboratory's installed custom
+    adapter. In a HARP repository checkout it enriches known cohorts. A base's
+    documented source-specific rows are retained even without that register.
+    """
+    names=("study_designs","condition_designs","field_definitions","study_evidence")
+    register=Path(__file__).resolve().parent/"sources/study_designs"
+    fresh={}
+    if all((register/f).exists() for f in ("schema.json","studies.yaml","conditions.yaml","fields.yaml")):
+        from build_designs import load_register,compile_tables,validate_register
+        document=load_register(include_private=True)
+        validate_register(document)
+        fresh=compile_tables(document)
+    for name in names:
+        parts=[]
+        curated=fresh.get(name)
+        observed=set()
+        if curated is not None:
+            curated=curated.filter(pc.is_in(curated["dataset"],value_set=pa.array(sorted(datasets),type=curated["dataset"].type)))
+            observed=set(curated["dataset"].to_pylist())
+        original=base/"parquet"/(name+".parquet") if base is not None else None
+        if original is not None and original.is_file():
+            tab=pq.read_table(original)
+            tab=tab.filter(pc.is_in(tab["dataset"],value_set=pa.array(sorted(datasets-observed),type=tab["dataset"].type)))
+            parts.append(tab)
+        if curated is not None: parts.append(curated)
+        if parts:
+            table=pa.concat_tables(parts,promote_options="permissive")
+            pq.write_table(table,archive/"parquet"/(name+".parquet"),compression="zstd")
+
+
+def _materialize_native_stage(sources: dict[str, Path], base: Path | None, out: Path, workers: int) -> int:
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"Output directory {out} is not empty; choose a fresh location")
     if base is not None:
@@ -432,7 +477,7 @@ def complete(sources: dict[str, Path], base: Path | None, out: Path, workers: in
         if missing_base:
             raise ValueError(
                 f"{base} is a partial HARP download ({len(missing_base)} of {len(base_wfs)} base waveform files are absent). "
-                "Download the full public edition with 'python download_data.py --out <dir>' (without --dataset) before running complete_harp.py."
+                "Download the full public edition with 'harp-download --output <dir>' (without --dataset) before running complete_harp.py."
             )
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".harp-complete-", dir=out.parent) as temporary:
@@ -458,6 +503,7 @@ def complete(sources: dict[str, Path], base: Path | None, out: Path, workers: in
         write_tables(db, base, archive, staged, [COHORTS[n].dataset_row() for n in added], set(added))
         report["rows"] = verify(db, archive, {r["run_id"] for r in staged["runs"]})
         write_catalogue(db, base, archive, report["rows"])
+        write_design_metadata(base,archive,{r[0] for r in db.execute("SELECT dataset FROM datasets").fetchall()})
         db.close()
         write_manifest(base, archive, added)
         (archive / "completion-report.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -468,6 +514,24 @@ def complete(sources: dict[str, Path], base: Path | None, out: Path, workers: in
     label = "Standalone archive" if base is None else "Expanded archive"
     print(f"{label} written to {out}")
     return int(len(added) != len(outcomes))
+
+
+
+def complete(sources: dict[str, Path], base: Path | None, out: Path, workers: int, *, allow_partial: bool = False) -> int:
+    """Build canonical HaRD output from exact source adapter staging."""
+    from build_hard import compile_archive
+    from hard_data.ingestion import publish_archive
+    status = 0
+    def build(work, target):
+        nonlocal status
+        stage = work / "source"
+        status = _materialize_native_stage(sources,base,stage,workers)
+        if status and not allow_partial:
+            raise RuntimeError("One or more requested cohorts failed; no canonical output was written. Use --allow-partial only for an intentional subset.")
+        revision=sha256_file(stage/"manifest.json")
+        compile_archive(stage,target,revision=revision)
+    publish_archive(out, build, source_dirs=tuple(sources.values()) + ((base,) if base is not None else ()))
+    return status
 
 
 def build_local_archive(
@@ -491,10 +555,11 @@ def main() -> None:
     parser.add_argument("--dataset", action="append", default=[], help="Cohort to add (repeatable)")
     parser.add_argument("--source-dir", action="append", type=Path, default=[], help="Original files for each --dataset, in order")
     parser.add_argument("--sources-json", type=Path, help='JSON mapping such as {"hcp": "/data/hcp"}')
-    parser.add_argument("--base", type=Path, default=Path("data/v0.5/public"), help="Downloaded HARP edition")
+    parser.add_argument("--base", type=Path, default=Path("data/v0.5/public"), help="Frozen native source snapshot (not an existing HaRD release)")
     parser.add_argument("--standalone", action="store_true", help="Build a standalone local HARP archive with no --base edition")
-    parser.add_argument("--out", type=Path, default=Path("data/v0.5/expanded"), help="New expanded archive")
+    parser.add_argument("--output", type=Path, default=Path("data/v0.5/expanded"), help="New expanded archive")
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--allow-partial",action="store_true",help="Write only successfully staged cohorts when a requested source fails")
     args = parser.parse_args()
     for path in args.adapter:
         load_custom_adapter(path.resolve())
@@ -511,7 +576,7 @@ def main() -> None:
         parser.error(f"Choose datasets from --plan (unknown: {unknown})" if unknown else "Select at least one --dataset")
     resolved = {name: Path(path).expanduser().resolve() for name, path in sources.items()}
     base = None if args.standalone else args.base.expanduser().resolve()
-    sys.exit(complete(resolved, base, args.out.expanduser().resolve(), args.workers))
+    sys.exit(complete(resolved, base, args.output.expanduser().resolve(), args.workers,allow_partial=args.allow_partial))
 
 
 if __name__ == "__main__":

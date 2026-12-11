@@ -184,7 +184,23 @@ COHORTS = {
     )
 }
 
+LOCAL_COMPLETION_COHORTS = frozenset(COHORTS)
+
+# Original public raw acquisition parsers, now routed through native staging.
+for _name,_title,_citation,_licence in (
+    ("cpap","CPAP respiratory perturbation","https://doi.org/10.13026/25q9-y416","CC BY 4.0"),
+    ("peep","Step-PEEP respiratory perturbation","https://doi.org/10.13026/d767-e709","CC BY 4.0"),
+    ("bidmc","BIDMC PPG and Respiration Dataset","https://physionet.org/content/bidmc/1.0.0/","ODC-By 1.0 plus accompanying modified-data notice"),
+    ("shafiq","Shafiq respiratory measurements","https://doi.org/10.6084/m9.figshare.c.3258022.v1","CC0"),
+):
+    COHORTS[_name]=Cohort(_name,_title,_citation,_licence,
+        "Source root and exact members listed in sources/source_locations.csv",
+        f"harp_adapters.core_sources:stage_{_name}","dynamic_perturbations" if _name=="peep" else "sensor_physics",
+        "v1" if _name=="shafiq" else "1.0.0",_licence,"public_redistributable")
+
+
 
 def load_adapter(name: str):
     """Return the `stage(source_dir, stage_dir, workers=1)` callable for a cohort."""
-    return import_module(COHORTS[name].module).stage
+    module,sep,entry=COHORTS[name].module.partition(":")
+    return getattr(import_module(module),entry if sep else "stage")

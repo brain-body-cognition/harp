@@ -1,34 +1,54 @@
 # HARP study designs
 
-HARP captures paper-level methods, condition protocols, variable dictionaries and field-level provenance in four Parquet tables compiled from [sources/study_designs/studies.yaml](../sources/study_designs/studies.yaml). Genuinely unreported details remain null, and verbatim task instructions are stored only where the source study published them directly.
+HARP links study methods, recording conditions, instruments, source variable definitions and evidence to its physiological recordings. The curation register in [sources/study_designs/](../sources/study_designs/) records the source-backed study descriptions. Unreported details remain null.
 
-## Design tables in DuckDB
+## Design and source relations
 
-| Table | One row per | Primary join key |
+| Relation | Contains | Join on |
 |---|---|---|
-| `study_designs` | source study, with posture, sensors, hardware, MRI parameters and eligibility notes | `dataset` |
-| `condition_designs` | observed `(dataset, condition)` pair, with breathing regime, task domain and protocol summary | `(dataset, condition)` |
-| `field_definitions` | documented source variable from BIDS sidecars and dataset codebooks | `(dataset, field_name)` |
-| `study_evidence` | field-level provenance assertion linking a recorded value to its source locator and evidence tier | `(dataset, scope, field)` |
+| `study_metadata` (HARP) | Posture, sensor family, hardware, MRI parameters, cohort coverage and source locator | `runs.dataset_id = study_metadata.dataset_id`; `study_metadata.study_id = studies.study_id` |
+| `condition_metadata` (HARP) | Breathing regime, task domain, modalities, acquisition parameters and evidence tier | `runs.condition_id = condition_metadata.condition_id` |
+| `studies`, `conditions` (HaRD) | Study identity, condition label and protocol summary | `study_id`, `condition_id` |
+| `field_definitions` (HaRD) | Variable definitions from source sidecars and codebooks | `dataset_id`, `source_id` |
+| `assertions`, `evidence_documents`, `sources` (HaRD) | Source-backed claims, evidence and original locators | `evidence_document_id`, `source_id` |
 
-When the four design Parquet files are present in a hosted or local edition, `Archive` and `Archive.connect_remote` expose them automatically in DuckDB.
+Both local and streamed editions expose the relations declared in the edition's manifests. The specialist curation tables are optional; use left joins if retaining recordings without a curated description.
+
+Find spontaneous breathing recordings in studies involving fMRI:
 
 ```sql
-SELECT r.dataset, s.posture, s.respiratory_sensor_family, c.breathing_regime, count(*) AS runs
+SELECT r.dataset_id, s.posture, s.respiratory_sensor_family,
+       c.breathing_regime, count(*) AS runs
 FROM runs r
-JOIN study_designs s USING (dataset)
-JOIN condition_designs c USING (dataset, condition)
+JOIN study_metadata s USING (dataset_id)
+JOIN condition_metadata c USING (dataset_id, condition_id)
 WHERE c.breathing_regime = 'spontaneous'
   AND s.co_modalities LIKE '%fmri%'
 GROUP BY ALL
 ORDER BY runs DESC;
 ```
 
-To build the four Parquet files locally for an existing download, run `uv run python build_designs.py --out data/harp/parquet`.
+This query groups recording rows, not unique people. Study-level sensor and posture descriptions represent the source study's protocol; consult `channels` and the [measurement guide](volume-measurement-correction.md) to establish calibration for a particular recording and signal.
+
+To inspect the source-backed curation, use the HaRD source and evidence relations:
+
+```sql
+SELECT a.entity_table, a.entity_key, a.field_name,
+       a.original_value, s.local_ref
+FROM assertions a
+JOIN evidence_documents d USING (evidence_document_id)
+JOIN sources s USING (source_id)
+WHERE s.source_type = 'curated_evidence'
+LIMIT 10;
+```
+
+The original curated evidence record contains the attested value, source locator and evidence tier. It is not necessarily a verbatim quotation. `field_provenance` also exposes source claims and archive transformations in a searchable view; see [field provenance](field-provenance.md).
+
+The published archive is immutable: to add original data or revise the curation, build a fresh archive using the [local adapter workflow](local-completion.md), retaining the source and revision information.
 
 ## Hosted public cohorts
 
-These redistributable studies ship in HARP Public on Hugging Face.
+The public archive includes these curated study descriptions. Coverage refers to eligible recordings within each source's documented scope, not necessarily every file deposited by the original investigators.
 
 | Dataset | Coverage | Setting | Posture | Sensors | Calibrated flow | Breathing regimes | Evidence tier |
 |---|---|---|---|---|---|---|---|
@@ -41,7 +61,6 @@ These redistributable studies ship in HARP Public on Hugging Face.
 | `challenge` | subset | sleep laboratory | recumbent sleep | respiratory belt, oronasal thermistor | No | sleep | `source_documentation` |
 | `cpap` | complete | laboratory | unreported | Venturi pneumotachograph, rotary-encoder belt | Yes | mechanical load, voluntary pattern | `source_documentation` |
 | `ds000030` | complete | MRI scanner | supine | respiratory belt | No | breath hold, spontaneous | `primary_fulltext` |
-| `ds000113` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `primary_fulltext` |
 | `ds002785` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `primary_fulltext` |
 | `ds002790` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `primary_fulltext` |
 | `ds003872` | complete | MRI scanner | supine | pneumatic belt | No | spontaneous | `bids_sidecar` |
@@ -57,9 +76,11 @@ These redistributable studies ship in HARP Public on Hugging Face.
 | `ucddb` | complete | sleep laboratory | recumbent sleep | oronasal thermistor, strain belt | No | sleep | `source_documentation` |
 | `wearable` | complete | mixed | mixed | inductance belt, piezo belt, force belt | No | paced, spontaneous, voluntary pattern | `source_documentation` |
 
+The public archive also contains `auricle`, `barcelona_sicu` and `fantasia`; curated `study_metadata` rows are not yet available for these sources. `ds000113` has a historical source-register entry but is not represented in the current public release.
+
 ## Local-completion cohorts
 
-These cohorts are harmonised locally with `complete_harp.py` once you obtain the original data under their upstream terms.
+These cohorts are harmonised locally with `harp-ingest` once you obtain the original data under their upstream terms.
 
 | Dataset | Coverage | Setting | Posture | Sensors | Calibrated flow | Breathing regimes | Evidence tier |
 |---|---|---|---|---|---|---|---|
@@ -87,4 +108,4 @@ These cohorts are harmonised locally with `complete_harp.py` once you obtain the
 - `source_documentation`. Verified from PhysioNet, Zenodo, Figshare, Borealis or repository metadata pages and EDF headers.
 - `adapter_observed`. Observed directly from source file structure and channel headers during harmonisation.
 
-Full column definitions for all four tables appear in the [schema dictionary](schema-dictionary.md).
+Specialist fields are documented in the [HARP schema dictionary](schema-dictionary.md). The [HaRD data dictionary](https://github.com/brain-body-cognition/hard/blob/main/docs/data-dictionary.md) defines the common study, condition, source and evidence relations.

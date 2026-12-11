@@ -1,48 +1,33 @@
 # Rights and access
 
-HARP is a harmonised archive format with adapters for respiratory physiology
-studies. Datasets whose licences allow redistribution are published ready to
-query on Hugging Face at `brain-body-cognition/harp-public`. Each one keeps
-its source licence and citation, listed in [CITATIONS.md](../CITATIONS.md).
-HARP's own code and documentation are MIT licensed.
+HARP harmonises respiratory physiology studies collected by their original research teams. Every source retains its own licence and citation. HARP code and documentation are MIT licensed.
 
-## What the public release includes
+The [published historical v0.6 dataset](https://huggingface.co/datasets/brain-body-cognition/harp-public/tree/429b8a9e9efe82d9507fc63c77bbe6494e0cf6a4) is redistributable under its constituent source terms. Use the matching historical reader; canonical editions retain the same source rights and identify the data revision in their manifest.
 
-A dataset is included when its source licence grants redistribution of every
-file HARP copies. Download availability alone is not treated as a grant. The
-included licences are CC0 1.0, ODC PDDL 1.0, CC BY 4.0 and ODC-By 1.0.
+## What the hosted archive includes
 
-`SELECT dataset, version, licence FROM datasets` lists the datasets in any
-installed release, and `SELECT * FROM _harp_release` gives its totals.
+A source is included when its licence grants redistribution of the files HARP copies and its terms are compatible with the release's distribution policy. Download availability alone is not a grant. Included source licences have been CC0 1.0, ODC PDDL 1.0, CC BY 4.0 and ODC-By 1.0. The exact source terms and citations are accessible from the archive and [CITATIONS.md](../CITATIONS.md).
 
-## Datasets with restricted terms
+For a canonical edition, inspect the source and version catalogue:
 
-Cohorts under data-use agreements, non-commercial terms, ShareAlike terms or
-custom terms that withhold redistribution are left out of the hosted release.
-Researchers who hold one of these cohorts can harmonise their own copy with
-HARP's adapters and `complete_harp.py`, as described in
-[local completion](local-completion.md). The source agreement continues to
-govern that copy and anything derived from it.
+```sql
+SELECT d.dataset_id, v.version, s.licence, s.url
+FROM datasets d
+JOIN dataset_versions v USING (dataset_id)
+JOIN sources s USING (source_id)
+ORDER BY d.dataset_id;
+```
 
-## Participant age
+The `releases` relation identifies the edition. The [errata register](errata.md) describes release-specific corrections and coverage.
 
-HARP is an adult archive. Records that source data identify as belonging to
-participants younger than 18 are excluded. Each age keeps its source, and ages
-missing from source records stay missing.
+## Other sources
 
-## Cohort coverage
+Some source agreements do not permit redistribution; others have additional licensing conditions or do not provide clear redistribution permission. They are not included in the hosted distribution. Researchers who obtain their own original copies in compliance with those terms can use [HARP's local adapters](local-completion.md). The original terms continue to govern their copy and derived data.
 
-Bounded studies and population neuroimaging cohorts include every eligible
-adult recording that carries a respiratory signal. Large hospital and clinical
-repositories contribute reproducible subsets selected for specific sensor
-pairings and physiological regimes so no single monitor setup dominates the
-archive. Each dataset's scope (`complete_eligible` or `filtered_subset`) and
-exact filter rule are recorded in `study_designs.coverage_scope` and
-`study_designs.selection_rule`.
+## Participant age and study scope
 
-## Source conditions
+HARP focuses on adult respiratory recordings. Source-identified minors are excluded. Missing ages remain missing. Bounded studies and neuroimaging cohorts aim to include eligible adult recordings with respiratory signals; large clinical collections may instead contribute reproducible subsets chosen for sensor combinations and physiological regimes. Consult the [study designs](study-designs.md) for the source-specific selection rules.
 
-BIDMC contains modified PhysioNet data. Its notice in `data/notices/bidmc.txt`
-applies alongside ODC-By 1.0. Dataset-specific corrections are tracked in the
-[errata register](errata.md) and summarised in
-[source citations](source-citations.md).
+## Source notices
+
+BIDMC contains modified PhysioNet data. Its source notice applies alongside ODC-By 1.0. Retain source notices and attribution when redistributing eligible material. The source-specific citations, documented corrections and coverage are available through [CITATIONS.md](../CITATIONS.md) and the [errata register](errata.md).

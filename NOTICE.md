@@ -11,5 +11,5 @@ BIDMC contains modified PhysioNet data derived from the MIMIC-II matched
 waveform database, and its notice in `data/notices/bidmc.txt` must accompany
 any redistributed BIDMC material.
 
-Cite HARP and every dataset you use. `harp.cite(connection, *datasets,
+Cite HARP and every dataset you use. `hard_data.cite(connection, *datasets,
 format="apa")` or `format="bibtex"` produces the references.

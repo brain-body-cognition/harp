@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
+from harp_adapters.calibration import channel_metadata, source_sensor
 
 NAMES = {
     "PSG_THOR": "thoracic_effort",
@@ -214,6 +215,8 @@ def layout(root, frames):
                 base_std = NAMES.get(
                     name, re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "channel"
                 )
+                c.update(channel_metadata(ds, name, c))
+                base_std = source_sensor(ds, name, c) or base_std
                 if name == "time_s" and n_time_grids > 1:
                     base_std = f"time_{tag}"
                 if base_std in seen_std:

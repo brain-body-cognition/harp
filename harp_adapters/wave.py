@@ -25,7 +25,10 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from hard_data.readers.physiology import edf_grids
+
 from event_tables import build_event_table, write_resp_events, write_sensor_events
+from harp_adapters.calibration import channel_metadata, dataset_from_run, source_sensor, volumetric_factor, enforce_volume_eligibility
 
 BATCH_ROWS = 131072
 CORE_TRIAL_COLUMNS = (
@@ -164,6 +167,13 @@ def sensor_kind_for_channel(channel_name: str, info: dict | None = None, *, flow
     tokens = {std, name}
     text = " ".join(part for part in (std, name, meas) if part)
 
+    physical = source_sensor(meta.get("dataset") or dataset_from_run(meta.get("run_id")), channel_name, meta)
+    if physical:
+        return "airflow" if physical == "airflow_proxy" else physical
+    if std == "airflow_proxy":
+        return "airflow"  # morphology only; absolute volume is gated separately
+    if std == "thermistor" or "thermistor" in meas:
+        return "thermistor"
     if flow:
         if "pressure" in text or "cannula" in text or "canula" in text:
             return "nasal_pressure"
@@ -341,7 +351,7 @@ def normalise_indirect_breaths(
     drop_legacy = [c for c in ("mid_turning_s", "rise_fraction", "vt_ti_l_s", "source_quality_eligible", "measurement", "neuroresp_version") if c in frame.columns]
     if drop_legacy:
         frame = frame.drop(columns=drop_legacy)
-    return _canonicalise_breaths(
+    mapped = _canonicalise_breaths(
         frame,
         run_id=run_id,
         source_channel=source_channel,
@@ -350,6 +360,7 @@ def normalise_indirect_breaths(
         extractor=extractor,
         extractor_ver=extractor_ver or NEURORESP_VERSION or "0.1.2",
     )
+    return enforce_volume_eligibility(mapped, calibrated_channels=set())
 
 
 def extract_phrenic_record(
@@ -370,6 +381,7 @@ def extract_phrenic_record(
     bmi: float | None = None,
     start_bound_s: float | None = None,
     end_bound_s: float | None = None,
+    calibrated_channels: set[str] | None = None,
 ) -> dict:
     """Run phrenic v0.7.0 detection and return canonical HARP breaths, events, and QC."""
     import phrenic
@@ -414,6 +426,7 @@ def extract_phrenic_record(
         extractor="phrenic",
         extractor_ver=PHRENIC_VERSION,
     )
+    enforce_volume_eligibility(breaths_df, calibrated_channels=calibrated_channels or set())
     ev_chans = list(dict.fromkeys(evidence_channels)) if evidence_channels else [resolved_channel]
     resp_events_df, sensor_events_df = phrenic.to_harp_event_tables(
         res.annotation,
@@ -506,7 +519,7 @@ def _write_trials(base: Path, dataset: str, rid: str, trials) -> None:
         )
 
 
-def detect_breaths(signal, fs, start, clock, flow, polarity_known="false"):
+def detect_breaths(signal, fs, start, clock, flow, polarity_known="false", *, calibrated=False):
     """Return breaths, observed fraction, flags and detector rate for the timing channel."""
     import phrenic
 
@@ -522,7 +535,12 @@ def detect_breaths(signal, fs, start, clock, flow, polarity_known="false"):
     )
     rec = phrenic.qc_record(res)
     flags = "; ".join(rec.warnings) if rec.warnings else ""
-    return res.breaths.copy(), float(rec.usable_pct / 100.0), flags, det_fs
+    frame = res.breaths.copy()
+    if not calibrated or not flow:
+        frame["source_channel"] = "signal"
+        enforce_volume_eligibility(frame, calibrated_channels=set())
+        frame = frame.drop(columns=["source_channel"])
+    return frame, float(rec.usable_pct / 100.0), flags, det_fs
 
 
 def save_record(
@@ -545,6 +563,7 @@ def save_record(
     polarity_known="false",
     polarity_evidence=None,
     trials=None,
+    source_trace=None,
 ):
     """Stage one recording as `out/<dataset>_<key>/` and return its run identifier.
 
@@ -562,6 +581,8 @@ def save_record(
     rid = f"{dataset}_{key}"
     base = Path(out) / rid
     base.mkdir()
+    grids = {rate: (waves, {name: channel_metadata(dataset, name, meta.get(name, {}))
+                            for name in waves}) for rate, (waves, meta) in grids.items()}
     channel_rows = []
     timing = None
     for rate, (waves, meta) in grids.items():
@@ -592,14 +613,18 @@ def save_record(
         detector_flags="breath extraction not run",
         detector_fs_hz=fs,
     )
+    calibrated_channels = {c["channel"] for c in channel_rows
+                           if volumetric_factor(dataset, c["channel"], c) is not None}
     if extract_breaths:
         if not regular:
             qc_extra["detector_flags"] = "irregular source clock; retain source annotations"
         else:
             primary_kind = sensor_kind_for_channel(channel, info, flow=flow) or ("airflow" if flow else "belt")
-            det_sig, det_fs, det_t = _decimate_for_detector(signal, fs, start, primary_kind)
+            factor = volumetric_factor(dataset, channel, info)
+            det_sig, det_fs, det_t = _decimate_for_detector(signal if factor is None else signal * factor, fs, start, primary_kind)
             bundle = {primary_kind: (det_sig, det_fs, det_t)}
             evidence_names = [channel]
+            channel_map = {primary_kind: (channel, info.get("clock_id"))}
             # Add companion channels (e.g. second RIP strap, ECG, PPG, SpO2, motion) when present.
             for rate, (waves, meta) in grids.items():
                 g_clock = np.asarray(waves["time_s"]) if "time_s" in waves else None
@@ -623,7 +648,9 @@ def save_record(
                     c_sig = c_sig * c_meta.get("scale", 1.0) + c_meta.get("offset", 0.0)
                     if not np.isfinite(c_sig).any():
                         continue
-                    c_det, c_fs, c_t = _decimate_for_detector(c_sig, rate, g_start, c_kind)
+                    factor = volumetric_factor(dataset, name, c_meta)
+                    c_det, c_fs, c_t = _decimate_for_detector(c_sig if factor is None else c_sig * factor, rate, g_start, c_kind)
+                    channel_map[c_kind] = (name, c_meta.get("clock_id"))
                     bundle[c_kind] = (c_det, c_fs, c_t)
                     evidence_names.append(name)
             extracted = extract_phrenic_record(
@@ -633,8 +660,10 @@ def save_record(
                 evidence_channels=evidence_names,
                 source_clock_id=info.get("clock_id"),
                 time_reference_id=rid,
-                polarity=1 if (flow or pol == "true") else "auto",
+                polarity=1 if (channel in calibrated_channels or pol == "true") else "auto",
                 end_bound_s=last,
+                channel_map=channel_map,
+                calibrated_channels=calibrated_channels,
             )
             qc_extra = extracted["qc_fields"]
             if not extracted["breaths"].empty:
@@ -675,10 +704,10 @@ def save_record(
     rails = [info[k] for k in ("digital_min", "digital_max") if k in info]
     if polarity_evidence is not None:
         pol_evidence = polarity_evidence
-    elif flow:
+    elif channel in calibrated_channels:
         pol_evidence = "source calibrated flow, inspiration positive"
     elif pol == "true":
-        pol_evidence = "source calibrated belt, inspiration positive"
+        pol_evidence = "source documented belt polarity, inspiration positive"
     else:
         pol_evidence = "unverified; timing only"
     sensor_qc = dict(
@@ -699,31 +728,10 @@ def save_record(
         channels=channel_rows,
         participant=participant if pid else None,
         session=session_row if sid else None,
+        source_trace=source_trace,
     )
     (base / "record.json").write_text(json.dumps(summary, allow_nan=False, default=str))
     return rid
-
-
-def edf_grids(path):
-    """Group EDF signals by native rate, keeping digital samples and their physical scaling."""
-    import edfio
-
-    edf = edfio.read_edf(path)
-    grids = {}
-    for signal in edf.signals:
-        waves, meta = grids.setdefault(signal.sampling_frequency, ({}, {}))
-        waves[signal.label] = signal.digital
-        gain = (signal.physical_max - signal.physical_min) / (signal.digital_max - signal.digital_min)
-        meta[signal.label] = dict(
-            unit=signal.physical_dimension,
-            scale=gain,
-            offset=signal.physical_min - signal.digital_min * gain,
-            digital_min=signal.digital_min,
-            digital_max=signal.digital_max,
-            prefilter=signal.prefiltering,
-            transducer=signal.transducer_type,
-        )
-    return grids
 
 
 def stage_atomically(stage_dir: Path, write) -> str:

@@ -253,3 +253,13 @@ The paper describes pupil area, while the released pupil headers use diameter wi
 Use the recorded unit label without invented conversion; distinguish single-marker and high-residual timing from ordinary multi-marker fits, and check eye/SCR quality flags. Native sample arrays, all marker times and source label vectors retained; no imputation of mismatched label vectors.
 
 Local source harmonisation; public candidate only.
+
+## HARP-E0026 · Uncalibrated respiratory proxies were labelled as physical volume or flow
+
+Public v0.6.0 · Apnea-ECG, CAP Sleep, Challenge 2018, ds005418, Perl 2019, PSG-IPA, UCDDB and BOAS.
+
+A successful breath detector and an ADC gain do not establish volumetric calibration. In v0.6.0, 677,448 extracted respiratory integrals from uncalibrated sensors were assigned litres, and 839,093 values in each absolute peak field have unsupported volumetric interpretation (including 154,488 BOAS and 7,157 CAP nasal-pressure peaks with no litre value). Only 23,631 historical non-null litres from documented volumetric flow in the CPAP, PEEP and simulated-obstruction Canterbury cohorts remain eligible; eligibility is distinct from detector accuracy.
+
+For the historical frozen edition do not interpret those quantities in L or L/s. In v0.7 unsupported physical values are null, with the old numerical outputs retained as relative signal integrals and peaks. Native sample bytes, timing, other shape measures and QC remain historical results; corrected sensor-specific extraction is a separate new-edition task. See the [measurement correction](volume-measurement-correction.md) for exact scope and evidence.
+
+Corrected in HARP v0.7. The frozen v0.6 edition is unchanged.

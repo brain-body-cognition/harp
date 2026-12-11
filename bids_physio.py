@@ -16,39 +16,20 @@ import pyarrow.parquet as pq
 from catalogue import Archive, physical_values
 
 
-def read_physio(path):
-    """Return numeric samples and sidecar metadata from a BIDS TSV.GZ/JSON pair."""
-    path = Path(path)
-    meta = json.loads(
-        path.with_name(path.name.removesuffix(".tsv.gz") + ".json").read_text()
-    )
-    names = meta["Columns"]
-    if len(names) != len(set(names)) or meta["SamplingFrequency"] <= 0:
-        raise ValueError(f"Invalid clock or column names in {path}")
-    with gzip.open(path, "rb") as f:
-        data = csv.read_csv(
-            f,
-            read_options=csv.ReadOptions(column_names=names),
-            parse_options=csv.ParseOptions(delimiter="\t"),
-            convert_options=csv.ConvertOptions(
-                column_types={n: pa.float64() for n in names},
-                null_values=["n/a", "nan", "NaN", ""],
-            ),
-        )
-    return data, meta
-
+from hard_data.readers.bids import read_physio
 
 def _write_physio(archive, run_id, dest, *, include_breaths=False):
     """Export native grids as separate recordings on a single run reference clock."""
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
-    study = archive.db.execute(
-        "SELECT d.dataset,d.licence,d.citation FROM runs r JOIN datasets d USING(dataset) WHERE run_id=?",
-        [run_id],
-    ).fetchone()
+    study = archive.source_citation(run_id)
     if study is None:
         raise KeyError(run_id)
+    if archive.remote:
+        raise ValueError("Standalone BIDS export requires a locally downloaded edition and waveform")
     notice_src = archive.root / "notices" / f"{study[0]}.txt"
+    if study[0] == "bidmc" and not notice_src.is_file():
+        raise FileNotFoundError("BIDMC modified-data notice is required for standalone export")
     notice_note = ""
     if not archive.remote and notice_src.is_file():
         notice_dst = dest / "notices" / notice_src.name
@@ -159,10 +140,7 @@ def _write_physio(archive, run_id, dest, *, include_breaths=False):
             json.dumps(meta, indent=2)
         )
         result.append(path)
-    events = archive.db.execute(
-        "SELECT onset_s AS onset,duration_s AS duration,kind AS trial_type FROM events WHERE run_id=?",
-        [run_id],
-    ).df()
+    events = archive.events_for_run(run_id)
     if include_breaths:
         breaths = archive.db.execute(
             "SELECT start_s AS onset,end_s-start_s AS duration,'extracted_breath' AS trial_type FROM breaths WHERE run_id=?",

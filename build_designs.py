@@ -14,10 +14,11 @@ import pyarrow.parquet as pq
 import yaml
 
 from harp import Archive
-from harp_adapters.registry import COHORTS
+from harp_adapters.registry import COHORTS, LOCAL_COMPLETION_COHORTS
 
 ROOT = Path(__file__).resolve().parent
-REGISTER = ROOT / "sources" / "study_designs"
+from harp_adapters.resources import resource_path
+REGISTER = resource_path("sources/study_designs")
 PRIVATE_REGISTER = ROOT / "sources" / "study_designs_private"
 REPO = "brain-body-cognition/harp-public"
 REVISION = "v0.5.0"
@@ -143,7 +144,7 @@ def load_register(
     return document
 
 
-def validate_register(document: dict, db=None) -> dict:
+def validate_register(document: dict, db=None, *, canonical=False) -> dict:
     """Verify internal consistency and optional live archive coverage."""
     studies = document["studies"]
     conditions = document["conditions"]
@@ -163,8 +164,8 @@ def validate_register(document: dict, db=None) -> dict:
         if s["coverage_scope"] == "complete_eligible" and s["selection_rule"] is not None:
             raise ValueError(f"{s['dataset']} has coverage_scope=complete_eligible with a non-null selection_rule")
     local_ds = {s["dataset"] for s in studies if s["distribution"] == "local_completion"}
-    if local_ds != set(COHORTS):
-        raise ValueError(f"local_completion datasets {sorted(local_ds)} do not match COHORTS {sorted(COHORTS)}")
+    if local_ds != LOCAL_COMPLETION_COHORTS:
+        raise ValueError(f"local_completion datasets {sorted(local_ds)} do not match COHORTS {sorted(LOCAL_COMPLETION_COHORTS)}")
 
     cond_datasets = set()
     for c in conditions:
@@ -183,25 +184,20 @@ def validate_register(document: dict, db=None) -> dict:
         if f["dataset"] not in study_by_ds:
             raise ValueError(f"Field definition references unknown dataset: {f['dataset']}")
 
-    bib_path = ROOT / "references.bib"
-    if bib_path.is_file():
-        bib_text = bib_path.read_text(encoding="utf-8")
-        bib_keys = {
-            line.split("{", 1)[1].rstrip(",")
-            for line in bib_text.splitlines()
-            if line.startswith("@") and "{" in line
-        }
-        for s in studies:
-            unknown_keys = set(s["citation_keys"]) - bib_keys
-            if unknown_keys:
-                raise ValueError(f"{s['dataset']} references unknown BibTeX keys: {sorted(unknown_keys)}")
+    from harp_adapters.citation_sources import read_source_bibliography
+    bibliography, _ = read_source_bibliography()
+    for s in studies:
+        unknown_keys = set(s["citation_keys"]) - bibliography.keys()
+        if unknown_keys:
+            raise ValueError(f"{s['dataset']} references unknown bibliography keys: {sorted(unknown_keys)}")
 
     checked_live = 0
     if db is not None:
-        observed_ds = {row[0] for row in db.execute("SELECT DISTINCT dataset FROM datasets").fetchall()}
+        dataset_col="dataset_id" if canonical else "dataset"
+        observed_ds = {row[0] for row in db.execute(f"SELECT DISTINCT {dataset_col} FROM datasets").fetchall()}
         observed_pairs = {
             (row[0], row[1])
-            for row in db.execute("SELECT DISTINCT dataset, condition FROM runs").fetchall()
+            for row in db.execute("SELECT DISTINCT r.dataset_id, c.condition_label FROM runs r JOIN conditions c USING(condition_id)" if canonical else "SELECT DISTINCT dataset, condition FROM runs").fetchall()
         }
         covered_pairs = {(c["dataset"], c["condition"]) for c in conditions}
         relevant_observed = {pair for pair in observed_pairs if pair[0] in study_by_ds}
@@ -518,10 +514,10 @@ def main() -> None:
     elif args.edition:
         connection = Archive(args.edition)
     else:
-        connection = Archive.connect_remote(args.repo_id, revision=args.revision)
+        parser.error("Provide a canonical --edition or --offline; historical releases are source staging, not live HaRD archives")
 
     with connection as archive:
-        summary = validate_register(document, None if archive is None else archive.db)
+        summary = validate_register(document, None if archive is None else archive.db,canonical=archive is not None)
 
     tables = compile_tables(document)
     if args.out:

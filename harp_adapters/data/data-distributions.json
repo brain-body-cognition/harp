@@ -6,10 +6,20 @@
   "distributions": {
     "public": {
       "repo_id": "brain-body-cognition/harp-public",
+      "version": "v0.7.0",
+      "revision": "f3403d9d002125b5899a9ef7be2a142053c5de27",
+      "private": false,
+      "status": "published",
+      "format": "hard-data-0.3.0",
+      "updated_utc": "2026-12-11T14:31:05+00:00"
+    },
+    "historical_v060": {
+      "repo_id": "brain-body-cognition/harp-public",
       "version": "v0.6.0",
       "revision": "429b8a9e9efe82d9507fc63c77bbe6494e0cf6a4",
       "private": false,
-      "updated_utc": "2026-12-09T12:25:00+00:00"
+      "updated_utc": "2026-12-09T12:25:00+00:00",
+      "format": "historical_v06"
     }
   }
 }

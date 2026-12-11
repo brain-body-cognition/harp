@@ -1,42 +1,45 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-dark.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-light.svg" height="54" alt="HARP"></picture>
 
-HARP, the Harmonised Archive of Respiratory Physiology, is a common format
-and a set of dataset adapters for respiratory recordings. Every study shares
-the same tables and column names, and every signal keeps its native sampling
-rate. Redistributable studies are hosted ready to use on Hugging Face, and
-open adapters harmonise non-redistributable cohorts locally into the identical
-format. Each source study keeps its own licence and citation. The MIT licence
-in this repository covers HARP code and documentation.
+Respiration is measured in cognitive experiments, neuroimaging, sleep research, respiratory medicine and intensive care. These studies use different instruments, recording protocols and data formats. HARP (Harmonised Archive of Respiratory Physiology) brings this evidence together to enable research across studies, rather than requiring researchers to reconstruct each dataset separately.
+
+HARP links continuous physiological signals and extracted breath cycles to participants, recordings and experimental conditions, while retaining native sampling rates and measurement definitions. Researchers can investigate how breathing responds to cognitive demand, how respiratory patterns differ between people and physiological states, and how measures compare across instruments. The archive is extensible: public data are available through Hugging Face, and source adapters allow further studies to be harmonised from their original files.
+
+HARP uses [HaRD (Harmonised Research Data)](https://github.com/brain-body-cognition/hard) for the common study, participant, measurement and source information, with specialist tables and tools for physiological signals. Each original dataset retains its citation and licence.
+
+The publicly downloadable collection contains:
+
+<!-- harp-release-statistics:start -->
+**26 datasets · over 5,000 recordings · 3,300 hours of physiology · 3.4 million detected breath cycles.**
+<!-- harp-release-statistics:end -->
 
 ## Hosted public dataset on Hugging Face
 
 The redistributable public archive is hosted on Hugging Face at
 **[brain-body-cognition/harp-public](https://huggingface.co/datasets/brain-body-cognition/harp-public)**.
-You can inspect tables directly in the Hugging Face Dataset Viewer, stream SQL
-queries and individual waveforms over HTTPS without downloading the archive,
-pull a single dataset, or download the full version-pinned release.
+Inspect the tables in the Hugging Face Dataset Viewer, query them remotely from DuckDB, retrieve selected recordings or download a complete local copy of the matching data release.
 
 ## Quick start
 
-Install the environment and run a live query against the hosted Hugging Face
-dataset with zero bulk download.
+Install the environment and query the hosted Hugging Face dataset. Use the dataset revision associated with the HARP software release.
 
 ```sh
-uv sync
-uv run python download_data.py --sql "SELECT dataset, count(*) AS runs FROM runs GROUP BY dataset"
+python -m pip install \
+  https://github.com/brain-body-cognition/hard/releases/download/v0.3.0/harmonised_research_data-0.3.0-py3-none-any.whl \
+  https://github.com/brain-body-cognition/harp/releases/download/v0.7.0/harp_resp-0.7.0-py3-none-any.whl
+harp-download --sql "SELECT dataset_id, count(*) AS runs FROM runs GROUP BY dataset_id"
 ```
 
-With pip, clone the repository and install the reader and streaming support with `python -m pip install ".[remote]"` (use `".[remote,complete]"` to run local-completion adapters, or `python -m pip install .` for local reads only).
+To develop locally, clone this repository and install with `python -m pip install .` after installing HaRD. Add the `complete` extra for local-completion adapters.
 
 | I want to | Start with |
 |---|---|
-| Stream without downloading | `download_data.py --sql "..."`, `download_data.py --db-only` or `Archive.connect_remote` |
-| Download one dataset or everything | `download_data.py --dataset ds002785`, or leave out `--dataset` for the full public archive |
-| Read waveforms, breaths and trials | `Archive.find_channel(run_id, role)`, `Archive.read_waveform(run_id, channel)` and SQL on `breaths`, `events`, `trials` and `study_designs` |
-| Add non-redistributable datasets I hold | `complete_harp.py --plan`, then `complete_harp.py --dataset ... --source-dir ...` |
-| Add my own dataset | A short adapter that calls `save_record`, run through `complete_harp.py --adapter` |
-| Export to BIDS Physio | `bids_physio.py data/harp RUN_ID ./bids-out --include-breaths` |
-| Cite what I used | `cite(archive.db, ..., format="apa")` or `format="bibtex"` |
+| Stream without downloading | `harp-download --sql "..."`, `harp-download --db-only` or `Archive.connect_remote` |
+| Download one dataset or everything | `harp-download --dataset ds002785`, or leave out `--dataset` for the full public archive |
+| Read waveforms, breaths and trials | `Archive.find_channel(run_id, role)`, `Archive.read_waveform(run_id, channel)` and SQL on `breaths`, `events`, `trials` and `conditions` |
+| Add non-redistributable datasets I hold | `harp-ingest --plan`, then `harp-ingest --dataset ... --source-dir ...` |
+| Add my own dataset | A short adapter that calls `save_record`, run through `harp-ingest --adapter` |
+| Export a locally available waveform to BIDS Physio | `bids_physio.py data/harp RUN_ID ./bids-out --include-breaths` |
+| Cite what I used | `hard_data.cite(archive.db, ..., format="apa")` or `format="bibtex"` |
 
 The [researcher guide](docs/researcher-guide.md) walks through each of these. Consult [study designs](docs/study-designs.md) for paper-level methods, condition protocols and variable dictionaries, and the [errata register](docs/errata.md) for dataset-specific corrections and coverage limits.
 
@@ -64,76 +67,86 @@ The [researcher guide](docs/researcher-guide.md) walks through each of these. Co
 Stream a query, or write a small catalogue file that streams on demand.
 
 ```sh
-uv run python download_data.py --sql "SELECT * FROM _harp_release"
-uv run python download_data.py --db-only --out data/harp-remote
+harp-download --sql "SELECT * FROM releases"
+harp-download --db-only --output data/harp-remote
 ```
 
-Download one study, or the whole public archive, with every file checked
-against the release's SHA-256 checksums.
+For relational queries without the HARP signal reader, use HaRD directly:
+
+```python
+from hard_data import connect_remote
+from download_data import DEFAULT_CONFIG, load_distribution
+
+repo_id, revision = load_distribution(DEFAULT_CONFIG, None, None)
+with connect_remote(repo_id, revision) as db:
+    print(db.execute("SELECT dataset_id, count(*) FROM runs GROUP BY dataset_id").df())
+```
+
+Download the waveforms from a selected study or obtain a complete local copy, with each downloaded file checked against the release manifest.
 
 ```sh
-uv run python download_data.py --dataset ds002785 --out data/harp
-uv run python download_data.py --out data/harp
+harp-download --dataset ds002785 --output data/harp-ds002785
+harp-download --output data/harp
 ```
+
+The complete relational catalogue is included in either download. For programmatic access, `hard_data.download_release(repo_id, revision, destination, datasets=["ds002785"], select_assets=select_harp_assets)` uses the HARP waveform selector from `download_data`.
 
 ## Read waveforms, breaths and trials
 
 ```python
 from harp import Archive
+from download_data import DEFAULT_CONFIG, load_distribution
 
-with Archive.connect_remote("brain-body-cognition/harp-public") as archive:
-    run = "ds002785_sub-0001_task-anticipation_acq-seq_recording-respcardiac"
-    belt = archive.read_waveform(run, "respiratory")
+repo_id, revision = load_distribution(DEFAULT_CONFIG, None, None)
+with Archive.connect_remote(repo_id, revision=revision) as archive:
+    run = "ds003974_sub-02_task-rest_acq-singleband"
+    belt = archive.read_waveform(run, "respiration")
     print(belt.attrs["fs_hz"], belt.attrs["unit"])
     print(archive.db.execute(
-        "SELECT dataset, count(*) AS breaths, median(inst_rate_bpm) AS rate_bpm "
+        "SELECT dataset_id, count(*) AS breaths, median(inst_rate_bpm) AS rate_bpm "
         "FROM breaths b JOIN runs r USING (run_id) "
-        "WHERE b.source_quality_eligible GROUP BY r.dataset"
+        "WHERE b.qc_pass GROUP BY r.dataset_id"
     ).df())
 ```
 
-Use `Archive("data/harp")` for a local copy. The
-[Python](examples/respiratory_summary.py) and [R](examples/respiratory_summary.R)
-summaries and the [belt and motion example](examples/aomic_motion_belt_check.py)
-run end to end. The [schema dictionary](docs/schema-dictionary.md) describes
-every column.
+This uses the same pinned data revision as `harp-download`. Use `Archive("data/harp")` for a local copy. The [researcher guide](docs/researcher-guide.md) and [R example](examples/respiratory_summary.R) show how to compare experimental conditions and work with native signals. [Field provenance](docs/field-provenance.md) describes the measurements and their sources.
 
 ## Add non-redistributable studies locally
 
-If you obtain a supported cohort under its own data use terms, HARP's
-adapters build an expanded archive with the same tables, reader and BIDS
-Physio export. Your downloaded public edition stays intact.
+If you obtain a supported cohort under its own data use terms, HARP's adapters build a separate archive with the same tables, reader and BIDS Physio export. Your downloaded public edition stays intact.
 
 ```sh
-uv run python complete_harp.py --plan
-uv run python complete_harp.py --base data/harp --out data/harp-expanded \
+harp-ingest --plan
+harp-ingest --standalone --output data/harp-local \
   --dataset hcp --source-dir /data/hcp_physio
 ```
 
-To bring in your own recordings, write a short adapter that calls
-`save_record` and pass it with `--adapter my_lab.py`.
-[Local completion](docs/local-completion.md) lists the supported cohorts and
-gives a complete adapter example.
+Researchers can also harmonise their own recordings and privately held study data using the adapter toolkit, keeping the resulting HaRD dataset locally. Write an adapter and pass it with `--adapter my_lab.py`. [Local completion](docs/local-completion.md) lists the supported cohorts and gives a complete adapter example.
+
+## Compare experimental conditions
+
+For a worked example, the [researcher guide](docs/researcher-guide.md#3-compare-rest-and-working-memory-within-people) compares breathing during rest and working memory within the same participants. The [measurement guide](docs/volume-measurement-correction.md) explains the distinction between relative sensor amplitude and physical respiratory volume.
 
 ## Cite HARP and the studies you used
 
 Cite HARP with [CITATION.cff](CITATION.cff) and every source study whose data
-you analysed.
+you analysed. Install [Pandoc](https://pandoc.org/) for formatted APA or BibTeX references.
 
 ```python
-from harp import Archive, cite
+from harp import Archive
+from hard_data import cite
 
 with Archive("data/harp") as archive:
     print(cite(archive.db, "ds002785", "peep", format="apa"))
     print(cite(archive.db, "ds002785", "peep", format="bibtex"))
 ```
 
-[CITATIONS.md](CITATIONS.md) and [references.bib](references.bib) hold the
-full source list. [Rights and archive scope](docs/rights.md) explains each
-study's licence and why some cohorts are added locally.
+HaRD reads citations directly from the archive’s linked bibliographic metadata. [CITATIONS.md](CITATIONS.md) and [references.bib](references.bib) list the original source references. [Rights and archive scope](docs/rights.md) explains each
+study's licence and why some cohorts are added locally. HARP's code and documentation are [MIT licensed](LICENSE).
 
-## Companion tools (`brain-body-cognition`)
+## Companion tools
 
+- **[HaRD](https://github.com/brain-body-cognition/hard)**: the shared data specification and toolkit used by HARP and the [HERA reading and eye-tracking archive](https://github.com/brain-body-cognition/hera).
 - **[neuroresp](https://github.com/brain-body-cognition/neuroresp)**: Open-source
   Python toolkit for recovering, cleaning and modelling human breathing across
   fMRI, belts, airflow, ECG and MEG. Used for HARP's breath extraction, with

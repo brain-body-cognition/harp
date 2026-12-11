@@ -34,7 +34,7 @@ def main() -> None:
             SELECT c.run_id
             FROM channels c
             JOIN runs r USING (run_id)
-            WHERE r.dataset = 'ds002785'
+            WHERE r.dataset_id = 'ds002785'
               AND c.standard_name IN (
                   'respiratory', 'framewise_displacement', 'trans_z'
               )

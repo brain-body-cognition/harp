@@ -1,0 +1,35 @@
+{
+  "method": "semantic correction of archived detector outputs, not raw replay",
+  "original_release": [
+    {
+      "version": "v0.6.0",
+      "distribution": "public",
+      "repo_id": "brain-body-cognition/harp-public",
+      "schema_fingerprint": "8c122382436ab5e737940aa0618812ea37c64805a676d96fe68fe2ceae5447fb",
+      "phrenic_version": "0.7.0+7c25f0c",
+      "neuroresp_version": "",
+      "created_utc": "2026-12-09T12:12:46+00:00",
+      "n_datasets": 26,
+      "n_runs": 5160,
+      "n_hours": 3276.3,
+      "n_breaths": 3434289,
+      "n_trials": 86281
+    }
+  ],
+  "source_table_sha256": {
+    "channels.parquet": "74d7351e48be350c48827e077b63e06e7a25f6ef515a483cebcd05c8791c5a4f",
+    "breaths.parquet": "ffe6d0e5eb3b742d00e41e1d4cb06561f00b9f6cea26c481ff228ec35da0ba06",
+    "runs.parquet": "9f80c72fb24f65db4530d0071e163571d38d907f817bcfbdeb6e58f9b2847b7a"
+  },
+  "corrected_table_sha256": {
+    "channels.parquet": "910bed4e6f21a4a48a439be780a0bbf9a2d9f84b5be1f288fa1c4ebc16840691",
+    "breaths.parquet": "61f2ed5e30f14c75269bbca85135f954d99bd5f87f99ad295737932efb21818c",
+    "runs.parquet": "0ad7b72b287efd99b073780316de8785c0a201e47a3d277bdb430b120b2537cf"
+  },
+  "absolute_volume_remaining": 23631,
+  "relative_integrals_relabelled": 677448,
+  "breaths": 3434289,
+  "raw_replay_required": true,
+  "relative_peak_in_relabelled": 839093,
+  "relative_peak_ex_relabelled": 839093
+}

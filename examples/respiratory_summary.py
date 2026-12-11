@@ -10,7 +10,8 @@ from pathlib import Path
 # Run from any directory: the HARP reader lives in the repository root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from harp import Archive, cite
+from harp import Archive
+from hard_data import cite
 
 
 def main() -> None:
@@ -29,13 +30,15 @@ def main() -> None:
     try:
         coverage = archive.db.execute(
             """
-            SELECT d.dataset, d.version, count(r.run_id) AS runs,
-                   count(DISTINCT r.participant_id) AS linked_people,
+            SELECT d.dataset_id, v.version, count(r.run_id) AS runs,
+                   count(DISTINCT o.participant_id) AS linked_people,
                    round(sum(r.duration_s) / 3600, 2) AS recorded_hours
             FROM datasets d
-            LEFT JOIN runs r USING (dataset)
-            GROUP BY d.dataset, d.version
-            ORDER BY d.dataset
+            JOIN dataset_versions v USING (dataset_id)
+            LEFT JOIN runs r USING (dataset_id, dataset_version_id)
+            LEFT JOIN observation_units o USING (observation_unit_id)
+            GROUP BY d.dataset_id, v.version
+            ORDER BY d.dataset_id
             """
         ).df()
         print("Dataset coverage")
@@ -43,12 +46,12 @@ def main() -> None:
 
         bmi = archive.db.execute(
             """
-            SELECT dataset, count(*) AS participant_rows,
-                   count(bmi) AS typed_bmi_n,
-                   round(avg(bmi), 1) AS mean_bmi_kg_m2
-            FROM participants
-            GROUP BY dataset
-            ORDER BY dataset
+            SELECT r.dataset_id, count(*) AS participant_records,
+                   count(try_cast(json_extract_string(k.attrs_json, '$.bmi') AS DOUBLE)) AS typed_bmi_n,
+                   round(avg(try_cast(json_extract_string(k.attrs_json, '$.bmi') AS DOUBLE)), 1) AS mean_bmi_kg_m2
+            FROM participant_records r JOIN participant_record_keys k USING (participant_record_id)
+            GROUP BY r.dataset_id
+            ORDER BY r.dataset_id
             """
         ).df()
         print("\nTyped BMI coverage")
@@ -56,23 +59,23 @@ def main() -> None:
 
         breaths = archive.db.execute(
             """
-            SELECT r.dataset, b.measurement, count(*) AS eligible_breaths,
+            SELECT r.dataset_id, b.source_sensor, count(*) AS eligible_breaths,
                    round(avg(b.inst_rate_bpm), 1) AS mean_rate_bpm,
                    round(median(b.inst_rate_bpm), 1) AS median_rate_bpm,
                    round(avg(b.vt_l), 3) AS mean_tidal_volume_l
             FROM breaths b
             JOIN runs r USING (run_id)
-            WHERE b.source_quality_eligible
-            GROUP BY r.dataset, b.measurement
-            ORDER BY r.dataset, b.measurement
+            WHERE b.qc_pass
+            GROUP BY r.dataset_id, b.source_sensor
+            ORDER BY r.dataset_id, b.source_sensor
             """
         ).df()
         print("\nBreath summaries")
         print(breaths.to_string(index=False))
 
-        dataset_ids = coverage["dataset"].tolist()
+        dataset_ids = coverage["dataset_id"].tolist()
         print("\nSource citation locators")
-        for dataset, locator in cite(archive.db, *dataset_ids).items():
+        for dataset, locator in cite(archive.db, *dataset_ids, format="url").items():
             print(f"{dataset}: {locator}")
     finally:
         archive.close()

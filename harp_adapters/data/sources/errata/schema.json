@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harp/sources/errata/schema.json",
+  "title": "HARP discrepancies, corrections and errata register",
+  "description": "One curated record per discrepancy. Determination, evidence and the three resolution states (source, working HARP, published release) are recorded separately, so that a corrected extraction is never mistaken for a corrected source publication or a promoted data release.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "known_releases",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "known_releases": {
+      "description": "HARP releases referenced by this register.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "datasets",
+        "component",
+        "fields",
+        "origin",
+        "category",
+        "determination",
+        "evidence_status",
+        "severity",
+        "observation",
+        "evidence",
+        "values",
+        "affected_scope",
+        "impact",
+        "decision",
+        "correction",
+        "resolution",
+        "checks",
+        "links",
+        "comparison_candidates",
+        "history",
+        "reviewed",
+        "next_action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^HARP-E\\d{4}$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "datasets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "component": {
+          "enum": [
+            "events",
+            "channels",
+            "runs",
+            "participants",
+            "source_identity",
+            "catalogue_rights",
+            "bids_export",
+            "breaths"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "origin": {
+          "description": "Where the discrepancy arises. For a confirmed error this is the party whose value is wrong.",
+          "enum": [
+            "source_data",
+            "source_publication",
+            "source_documentation",
+            "harp_adapter",
+            "harp_catalogue_metadata",
+            "harp_metadata_register",
+            "harp_analysis",
+            "secondary_metadata",
+            "between_sources",
+            "undetermined"
+          ]
+        },
+        "category": {
+          "enum": [
+            "participant_count",
+            "unit_or_convention",
+            "event_definition",
+            "apparatus",
+            "licence",
+            "identity_or_release",
+            "trial_or_item_label",
+            "duplicated_records",
+            "measure_consistency",
+            "lexical_representation",
+            "outcome_linkage",
+            "instructions",
+            "provenance_path",
+            "field_placement",
+            "scope_selection"
+          ]
+        },
+        "determination": {
+          "description": "Scientific judgement about the discrepancy after review of the evidence.",
+          "enum": [
+            "confirmed_error",
+            "source_conflict",
+            "suspected",
+            "legitimate_difference",
+            "source_limitation",
+            "not_an_error"
+          ]
+        },
+        "evidence_status": {
+          "enum": [
+            "verified_against_primary_text",
+            "verified_against_source_data",
+            "verified_by_reproducible_check",
+            "documented_by_authors",
+            "reviewer_report_only",
+            "secondary_only"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "none"
+          ]
+        },
+        "observation": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "locator"
+            ],
+            "properties": {
+              "source": {
+                "$ref": "#/$defs/text"
+              },
+              "path": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "locator": {
+                "$ref": "#/$defs/text"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "original",
+              "corrected"
+            ],
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "original": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "corrected": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "affected_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description",
+            "records"
+          ],
+          "properties": {
+            "description": {
+              "$ref": "#/$defs/text"
+            },
+            "records": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "impact": {
+          "$ref": "#/$defs/text"
+        },
+        "decision": {
+          "$ref": "#/$defs/text"
+        },
+        "correction": {
+          "$ref": "#/$defs/text"
+        },
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "working_harp",
+            "release",
+            "affected_releases",
+            "corrected_in_release",
+            "release_boundary"
+          ],
+          "properties": {
+            "source": {
+              "enum": [
+                "not_applicable",
+                "unchanged",
+                "acknowledged_by_authors",
+                "corrected_by_authors",
+                "unknown"
+              ]
+            },
+            "working_harp": {
+              "enum": [
+                "not_applicable",
+                "unaffected",
+                "uncorrected",
+                "under_review",
+                "workaround_applied",
+                "corrected"
+              ]
+            },
+            "release": {
+              "enum": [
+                "not_applicable",
+                "unaffected",
+                "affected",
+                "corrected",
+                "unknown"
+              ]
+            },
+            "affected_releases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "corrected_in_release": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "release_boundary": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  },
+                  "description": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "kind": {
+                    "const": "sql_equals"
+                  },
+                  "sql": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "expected": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "description",
+                  "kind",
+                  "sql",
+                  "expected"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  },
+                  "description": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "kind": {
+                    "const": "file_contains"
+                  },
+                  "path": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "pattern": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "id",
+                  "description",
+                  "kind",
+                  "path",
+                  "pattern"
+                ]
+              }
+            ]
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "commits": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{7,40}$"
+              }
+            },
+            "reports": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "comparison_candidates": {
+          "description": "Source-comparison candidates adjudicated by this record, as [dataset, field] pairs.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "event"
+            ],
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/date"
+              },
+              "event": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "$ref": "#/$defs/date"
+        },
+        "next_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

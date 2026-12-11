@@ -1,0 +1,2674 @@
+[
+  {
+    "DOI": "10.5281/zenodo.22101287",
+    "URL": "https://doi.org/10.5281/zenodo.22101287",
+    "author": [
+      {
+        "family": "Alsagri",
+        "given": "Reem"
+      },
+      {
+        "family": "White",
+        "given": "Neil M."
+      },
+      {
+        "family": "Wilde",
+        "given": "Adriana"
+      },
+      {
+        "family": "Farrahi",
+        "given": "Katayoun"
+      },
+      {
+        "family": "Dushianthan",
+        "given": "Ahilanandan"
+      }
+    ],
+    "id": "alsagri2026wearabledata",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "Respiratory dataset from three different wearable belt sensors across five breathing activities",
+    "type": "dataset",
+    "version": "3"
+  },
+  {
+    "DOI": "10.1371/journal.pone.0275530",
+    "URL": "https://doi.org/10.1371/journal.pone.0275530",
+    "author": [
+      {
+        "family": "Alvarez-Estevez",
+        "given": "Diego"
+      },
+      {
+        "family": "Rijsman",
+        "given": "Roselyne M."
+      }
+    ],
+    "container-title": "PLOS ONE",
+    "id": "alvarezestevez2022scoring",
+    "issue": "9",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "page": "e0275530",
+    "title": "Computer-assisted analysis of polysomnographic recordings improves inter-scorer associated agreement and scoring times",
+    "type": "article-journal",
+    "volume": "17"
+  },
+  {
+    "DOI": "10.13026/esx0-nw71",
+    "URL": "https://doi.org/10.13026/esx0-nw71",
+    "author": [
+      {
+        "family": "Alvarez-Estevez",
+        "given": "Diego"
+      }
+    ],
+    "id": "alvarezestevez2026psgipadata",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "PSG-IPA: A PolySomnoGraphic Inter-scorer Performance Assessment database",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds000030.v1.0.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds000030.v1.0.0",
+    "author": [
+      {
+        "family": "Bilder",
+        "given": "R."
+      },
+      {
+        "family": "Poldrack",
+        "given": "R."
+      },
+      {
+        "family": "Cannon",
+        "given": "T."
+      },
+      {
+        "family": "London",
+        "given": "E."
+      },
+      {
+        "family": "Freimer",
+        "given": "N."
+      },
+      {
+        "family": "Congdon",
+        "given": "E."
+      },
+      {
+        "family": "Karlsgodt",
+        "given": "K."
+      },
+      {
+        "family": "Sabb",
+        "given": "F."
+      }
+    ],
+    "id": "bilder2020ucla",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "UCLA Consortium for Neuropsychiatric Phenomics LA5c Study",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.13026/xczc-3662",
+    "URL": "https://doi.org/10.13026/xczc-3662",
+    "author": [
+      {
+        "family": "Clifton",
+        "given": "Jaimey Anne"
+      },
+      {
+        "family": "Guy",
+        "given": "Ella Frances Sophia"
+      },
+      {
+        "family": "Caljé-van der Klei",
+        "given": "Trudy"
+      },
+      {
+        "family": "Knopp",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Chase",
+        "given": "James Geoffrey"
+      }
+    ],
+    "id": "clifton2023obstructivedata",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Simulated Obstructive Disease Respiratory Pressure and Flow",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1007/s11145-017-9781-x",
+    "URL": "https://doi.org/10.1007/s11145-017-9781-x",
+    "author": [
+      {
+        "family": "Follmer",
+        "given": "D. Jake"
+      },
+      {
+        "family": "Fang",
+        "given": "Shin-Yi"
+      },
+      {
+        "family": "Clariana",
+        "given": "Roy B."
+      },
+      {
+        "family": "Meyer",
+        "given": "Bonnie J. F."
+      },
+      {
+        "family": "Li",
+        "given": "Ping"
+      }
+    ],
+    "container-title": "Reading and Writing",
+    "id": "follmer2018stem",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "page": "185-214",
+    "title": "What predicts adult readers’ understanding of STEM texts?",
+    "type": "article-journal",
+    "volume": "31"
+  },
+  {
+    "DOI": "10.22489/CinC.2018.049",
+    "URL": "https://doi.org/10.22489/CinC.2018.049",
+    "author": [
+      {
+        "family": "Ghassemi",
+        "given": "Mohammad"
+      },
+      {
+        "family": "Moody",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Lehman",
+        "given": "Li-wei"
+      },
+      {
+        "family": "Song",
+        "given": "Christopher"
+      },
+      {
+        "family": "Li",
+        "given": "Qiao"
+      },
+      {
+        "family": "Sun",
+        "given": "Haoqi"
+      },
+      {
+        "family": "Westover",
+        "given": "Brandon"
+      },
+      {
+        "family": "Clifford",
+        "given": "Gari"
+      }
+    ],
+    "container-title": "2018 computing in cardiology conference (CinC)",
+    "id": "ghassemi2018snooze",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "publisher": "IEEE",
+    "title": "You snooze, you win: The PhysioNet/Computing in Cardiology Challenge 2018",
+    "type": "paper-conference",
+    "volume": "45"
+  },
+  {
+    "DOI": "10.13026/6phb-r450",
+    "URL": "https://doi.org/10.13026/6phb-r450",
+    "author": [
+      {
+        "family": "Ghassemi",
+        "given": "Mohammad"
+      },
+      {
+        "family": "Moody",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Lehman",
+        "given": "Li-wei"
+      },
+      {
+        "family": "Mark",
+        "given": "Roger"
+      },
+      {
+        "family": "Clifford",
+        "given": "Gari D."
+      }
+    ],
+    "id": "ghassemi2022challengedata",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "You Snooze You Win: The PhysioNet/Computing in Cardiology Challenge 2018",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.13026/25q9-y416",
+    "URL": "https://doi.org/10.13026/25q9-y416",
+    "author": [
+      {
+        "family": "Guy",
+        "given": "Ella Frances Sophia"
+      },
+      {
+        "family": "Knopp",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Lerios",
+        "given": "Theodore"
+      },
+      {
+        "family": "Chase",
+        "given": "James Geoffrey"
+      }
+    ],
+    "id": "guy2023cpapdata",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Pressure, flow, and dynamic thoraco-abdominal circumferences data for adults breathing under CPAP therapy",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.13026/d767-e709",
+    "URL": "https://doi.org/10.13026/d767-e709",
+    "author": [
+      {
+        "family": "Guy",
+        "given": "Ella Frances Sophia"
+      },
+      {
+        "family": "Clifton",
+        "given": "Jaimey Anne"
+      },
+      {
+        "family": "Caljé-van der Klei",
+        "given": "Trudy"
+      },
+      {
+        "family": "Chen",
+        "given": "Rongqing"
+      },
+      {
+        "family": "Knopp",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Moeller",
+        "given": "Knut"
+      },
+      {
+        "family": "Chase",
+        "given": "James Geoffrey"
+      }
+    ],
+    "id": "guy2023peepdata",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Respiratory dataset from PEEP study with expiratory occlusion",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1038/sdata.2014.3",
+    "URL": "https://doi.org/10.1038/sdata.2014.3",
+    "author": [
+      {
+        "family": "Hanke",
+        "given": "Michael"
+      },
+      {
+        "family": "Baumgartner",
+        "given": "Florian J."
+      },
+      {
+        "family": "Ibe",
+        "given": "Pierre"
+      },
+      {
+        "family": "Kaule",
+        "given": "Falko R."
+      },
+      {
+        "family": "Pollmann",
+        "given": "Stefan"
+      },
+      {
+        "family": "Speck",
+        "given": "Oliver"
+      },
+      {
+        "family": "Zinke",
+        "given": "Wolf"
+      },
+      {
+        "family": "Stadler",
+        "given": "Jörg"
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "hanke2014forrest",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "page": "140003",
+    "title": "A high-resolution 7-Tesla fMRI dataset from complex natural stimulation with an audio movie",
+    "type": "article-journal",
+    "volume": "1"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds000113.v1.3.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds000113.v1.3.0",
+    "author": [
+      {
+        "family": "Hanke",
+        "given": "Michael"
+      },
+      {
+        "family": "Baumgartner",
+        "given": "Florian J."
+      },
+      {
+        "family": "Ibe",
+        "given": "Pierre"
+      },
+      {
+        "family": "Kaule",
+        "given": "Falko R."
+      },
+      {
+        "family": "Pollmann",
+        "given": "Stefan"
+      },
+      {
+        "family": "Speck",
+        "given": "Oliver"
+      },
+      {
+        "family": "Zinke",
+        "given": "Wolf"
+      },
+      {
+        "family": "Stadler",
+        "given": "Jörg"
+      }
+    ],
+    "id": "hanke2018forrestdata",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "Forrest Gump",
+    "type": "dataset",
+    "version": "1.3.0"
+  },
+  {
+    "DOI": "10.1016/j.jneuroling.2018.03.005",
+    "URL": "https://doi.org/10.1016/j.jneuroling.2018.03.005",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Ping"
+      },
+      {
+        "family": "Clariana",
+        "given": "Roy B."
+      }
+    ],
+    "container-title": "Journal of Neurolinguistics",
+    "id": "li2019readingcomprehension",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "page": "94-105",
+    "title": "Reading comprehension in L1 and L2: An integrative approach",
+    "type": "article-journal",
+    "volume": "50"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds003872.v1.0.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds003872.v1.0.0",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Ping"
+      },
+      {
+        "family": "Hsu",
+        "given": "Chun-Ting"
+      },
+      {
+        "family": "Schloss",
+        "given": "Ben"
+      },
+      {
+        "family": "Yu",
+        "given": "Anya"
+      },
+      {
+        "family": "Ma",
+        "given": "Lindsey"
+      },
+      {
+        "family": "Scotto",
+        "given": "Marissa"
+      },
+      {
+        "family": "Seyfried",
+        "given": "Friederike"
+      },
+      {
+        "family": "Gu",
+        "given": "Chanyuan"
+      }
+    ],
+    "id": "li2021readingbrainl2",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "The Reading Brain Project L2 Adults",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds003974.v3.0.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds003974.v3.0.0",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Ping"
+      },
+      {
+        "family": "Hsu",
+        "given": "Chun-Ting"
+      },
+      {
+        "family": "Schloss",
+        "given": "Ben"
+      },
+      {
+        "family": "Yu",
+        "given": "Anya"
+      },
+      {
+        "family": "Ma",
+        "given": "Lindsey"
+      },
+      {
+        "family": "Scotto",
+        "given": "Marissa"
+      },
+      {
+        "family": "Seyfried",
+        "given": "Friederike"
+      },
+      {
+        "family": "Gu",
+        "given": "Chanyuan"
+      }
+    ],
+    "id": "li2022readingbrainl1",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "The Reading Brain Project L1 Adults",
+    "type": "dataset",
+    "version": "3.0.0"
+  },
+  {
+    "DOI": "10.5281/zenodo.24832244",
+    "URL": "https://doi.org/10.5281/zenodo.24832244",
+    "author": [
+      {
+        "family": "Lindsay",
+        "given": "Shane"
+      }
+    ],
+    "id": "lindsay2026neuroresp",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "note": "Breath cycles extracted with commit 524580d3cc6f345ff36f451ef0517d05337da457; source at https://github.com/brain-body-cognition/neuroresp",
+    "publisher": "Zenodo",
+    "title": "neuroresp",
+    "type": "software",
+    "version": "0.1.1, commit 524580d3cc6f345ff36f451ef0517d05337da457"
+  },
+  {
+    "URL": "https://github.com/brain-body-cognition/phrenic",
+    "author": [
+      {
+        "family": "Lindsay",
+        "given": "Shane"
+      }
+    ],
+    "id": "lindsay2026phrenic",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "note": "Direct respiratory breath cycles, events, and signal-quality metrics extracted with v0.7.0 (commit 7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7)",
+    "publisher": "GitHub",
+    "title": "phrenic",
+    "type": "software",
+    "version": "0.7.0, commit 7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7"
+  },
+  {
+    "DOI": "10.13026/pmet-th75",
+    "URL": "https://doi.org/10.13026/pmet-th75",
+    "author": [
+      {
+        "family": "Christofferson",
+        "given": "Kenneth"
+      },
+      {
+        "family": "Bhalla",
+        "given": "Shreya"
+      },
+      {
+        "family": "Kleinknecht",
+        "given": "Thomas"
+      },
+      {
+        "family": "Varickanickal",
+        "given": "Justin"
+      },
+      {
+        "family": "Kim",
+        "given": "Brian"
+      },
+      {
+        "family": "De Luca",
+        "given": "Elisa"
+      },
+      {
+        "family": "Simard",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Ross",
+        "given": "Heather"
+      },
+      {
+        "family": "Cafazzo",
+        "given": "Joseph"
+      },
+      {
+        "family": "Mariakakis",
+        "given": "Alex"
+      }
+    ],
+    "id": "christofferson2026auricledata",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Auricle: A multimodal wearable sensing dataset for cardiovascular and hemodynamic assessment",
+    "title-short": "Auricle",
+    "type": "dataset",
+    "version": "1.0.1"
+  },
+  {
+    "DOI": "10.13026/hgz9-s056",
+    "URL": "https://doi.org/10.13026/hgz9-s056",
+    "author": [
+      {
+        "family": "Marrero Garcia",
+        "given": "R."
+      },
+      {
+        "family": "Cayuela Perez",
+        "given": "R."
+      },
+      {
+        "family": "Munoz Rojas",
+        "given": "G."
+      },
+      {
+        "family": "Carraminana",
+        "given": "A."
+      },
+      {
+        "family": "Jacas",
+        "given": "A."
+      },
+      {
+        "family": "Capdevila",
+        "given": "A."
+      },
+      {
+        "family": "Alandes",
+        "given": "A."
+      },
+      {
+        "family": "Vallverdu Martinez",
+        "given": "J."
+      },
+      {
+        "family": "Zattera",
+        "given": "L."
+      },
+      {
+        "family": "Barbeta",
+        "given": "E."
+      },
+      {
+        "family": "Mercadal",
+        "given": "J."
+      },
+      {
+        "family": "Penafiel Macias",
+        "given": "P. A."
+      },
+      {
+        "family": "Borrat Frigola",
+        "given": "X."
+      },
+      {
+        "family": "Ferrando",
+        "given": "C."
+      }
+    ],
+    "id": "marrerogarcia2026barcelonadata",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Continuous high-density physiological signals from a surgical intensive care unit at hospital clinic de barcelona",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.13026/C2RG61",
+    "URL": "https://doi.org/10.13026/C2RG61",
+    "author": [
+      {
+        "family": "Iyengar",
+        "given": "N."
+      },
+      {
+        "family": "Peng",
+        "given": "C.-K."
+      },
+      {
+        "family": "Morin",
+        "given": "R."
+      },
+      {
+        "family": "Goldberger",
+        "given": "A. L."
+      },
+      {
+        "family": "Lipsitz",
+        "given": "L. A."
+      }
+    ],
+    "id": "iyengar2003fantasiadata",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Fantasia database",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1152/ajpregu.1996.271.4.R1078",
+    "URL": "https://doi.org/10.1152/ajpregu.1996.271.4.R1078",
+    "author": [
+      {
+        "family": "Iyengar",
+        "given": "N."
+      },
+      {
+        "family": "Peng",
+        "given": "C.-K."
+      },
+      {
+        "family": "Morin",
+        "given": "R."
+      },
+      {
+        "family": "Goldberger",
+        "given": "A. L."
+      },
+      {
+        "family": "Lipsitz",
+        "given": "L. A."
+      }
+    ],
+    "container-title": "American Journal of Physiology-Regulatory, Integrative and Comparative Physiology",
+    "id": "iyengar1996fantasia",
+    "issue": "4",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "page": "R1078-R1084",
+    "title": "Age-related alterations in the fractal scaling of cardiac interbeat interval dynamics",
+    "type": "article-journal",
+    "volume": "271"
+  },
+  {
+    "DOI": "10.82901/nemar.on005555.v1.0.0",
+    "URL": "https://doi.org/10.82901/nemar.on005555.v1.0.0",
+    "author": [
+      {
+        "family": "López-Larraz",
+        "given": "Eduardo"
+      },
+      {
+        "family": "Sierra-Torralba",
+        "given": "María"
+      },
+      {
+        "family": "Clemente",
+        "given": "Sergio"
+      },
+      {
+        "family": "Fierro",
+        "given": "Galit"
+      },
+      {
+        "family": "Oriol",
+        "given": "David"
+      },
+      {
+        "family": "Minguez",
+        "given": "Javier"
+      },
+      {
+        "family": "Montesano",
+        "given": "Luis"
+      },
+      {
+        "family": "Klinzing",
+        "given": "Jens G."
+      }
+    ],
+    "id": "lopezlarraz2026boasnemar",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "NEMAR",
+    "title": "The Bitbrain Open Access Sleep (BOAS) dataset",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds005555.v1.1.3",
+    "URL": "https://doi.org/10.18112/openneuro.ds005555.v1.1.3",
+    "author": [
+      {
+        "family": "López-Larraz",
+        "given": "Eduardo"
+      },
+      {
+        "family": "Sierra-Torralba",
+        "given": "María"
+      },
+      {
+        "family": "Clemente",
+        "given": "Sergio"
+      },
+      {
+        "family": "Fierro",
+        "given": "Galit"
+      },
+      {
+        "family": "Oriol",
+        "given": "David"
+      },
+      {
+        "family": "Minguez",
+        "given": "Javier"
+      },
+      {
+        "family": "Montesano",
+        "given": "Luis"
+      },
+      {
+        "family": "Klinzing",
+        "given": "Jens G."
+      }
+    ],
+    "id": "lopezlarraz2026boasopenneuro",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "The Bitbrain Open Access Sleep (BOAS) dataset",
+    "type": "dataset",
+    "version": "1.1.3"
+  },
+  {
+    "DOI": "10.1038/s41597-026-07215-1",
+    "URL": "https://doi.org/10.1038/s41597-026-07215-1",
+    "author": [
+      {
+        "family": "Madsen",
+        "given": "Jens"
+      },
+      {
+        "family": "Kuppa",
+        "given": "Nikhil"
+      },
+      {
+        "family": "Parra",
+        "given": "Lucas C."
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "madsen2026bbbd",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "page": "920",
+    "title": "The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos",
+    "type": "article-journal",
+    "volume": "13"
+  },
+  {
+    "DOI": "10.5281/zenodo.24024314",
+    "URL": "https://doi.org/10.5281/zenodo.24024314",
+    "author": [
+      {
+        "family": "Madsen",
+        "given": "Jens"
+      },
+      {
+        "family": "Kuppa",
+        "given": "Nikhil"
+      },
+      {
+        "family": "Parra",
+        "given": "Lucas"
+      }
+    ],
+    "id": "madsen2026bbbddata",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "The Brain, Body, and Behavior Dataset (BBBD): Multimodal recordings during educational videos",
+    "type": "dataset",
+    "version": "1.2"
+  },
+  {
+    "DOI": "10.13026/C26C7D",
+    "URL": "https://doi.org/10.13026/C26C7D",
+    "author": [
+      {
+        "family": "McNicholas",
+        "given": "Walter"
+      },
+      {
+        "family": "Doherty",
+        "given": "Liam"
+      },
+      {
+        "family": "Ryan",
+        "given": "Silke"
+      },
+      {
+        "family": "Garvey",
+        "given": "John"
+      },
+      {
+        "family": "Boyle",
+        "given": "Patricia"
+      },
+      {
+        "family": "Chua",
+        "given": "Eric"
+      }
+    ],
+    "id": "mcnicholas2004ucddbdata",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "St. Vincent’s University Hospital / University College Dublin Sleep Apnea Database",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1109/CIC.2000.898505",
+    "URL": "https://doi.org/10.1109/CIC.2000.898505",
+    "author": [
+      {
+        "family": "Penzel",
+        "given": "T."
+      },
+      {
+        "family": "Moody",
+        "given": "G. B."
+      },
+      {
+        "family": "Mark",
+        "given": "R. G."
+      },
+      {
+        "family": "Goldberger",
+        "given": "A. L."
+      },
+      {
+        "family": "Peter",
+        "given": "J. H."
+      }
+    ],
+    "container-title": "Computers in cardiology 2000",
+    "id": "penzel2000apneaecg",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "page": "255-258",
+    "publisher": "IEEE",
+    "title": "The Apnea-ECG database",
+    "type": "paper-conference",
+    "volume": "27"
+  },
+  {
+    "DOI": "10.13026/C23W2R",
+    "URL": "https://doi.org/10.13026/C23W2R",
+    "author": [
+      {
+        "family": "Penzel",
+        "given": "Thomas"
+      },
+      {
+        "family": "Moody",
+        "given": "George B."
+      },
+      {
+        "family": "Mark",
+        "given": "Roger G."
+      },
+      {
+        "family": "Goldberger",
+        "given": "Ary L."
+      },
+      {
+        "family": "Peter",
+        "given": "J. Hermann"
+      }
+    ],
+    "id": "penzel2000apneaecgdb",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Apnea-ECG Database",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.5281/zenodo.3871482",
+    "URL": "https://doi.org/10.5281/zenodo.3871482",
+    "author": [
+      {
+        "family": "Perl",
+        "given": "Ofer"
+      },
+      {
+        "family": "Ravia",
+        "given": "Aharon"
+      },
+      {
+        "family": "Rubinson",
+        "given": "Mica"
+      },
+      {
+        "family": "Eisen",
+        "given": "Ami"
+      },
+      {
+        "family": "Soroka",
+        "given": "Timna"
+      },
+      {
+        "family": "Mor",
+        "given": "Nofar"
+      },
+      {
+        "family": "Secundo",
+        "given": "Lavi"
+      },
+      {
+        "family": "Sobel",
+        "given": "Noam"
+      }
+    ],
+    "id": "perl2019data",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "Supplementary materials for Perl et al 2019",
+    "type": "dataset"
+  },
+  {
+    "DOI": "10.1038/s41562-019-0556-z",
+    "URL": "https://doi.org/10.1038/s41562-019-0556-z",
+    "author": [
+      {
+        "family": "Perl",
+        "given": "Ofer"
+      },
+      {
+        "family": "Ravia",
+        "given": "Aharon"
+      },
+      {
+        "family": "Rubinson",
+        "given": "Mica"
+      },
+      {
+        "family": "Eisen",
+        "given": "Ami"
+      },
+      {
+        "family": "Soroka",
+        "given": "Timna"
+      },
+      {
+        "family": "Mor",
+        "given": "Nofar"
+      },
+      {
+        "family": "Secundo",
+        "given": "Lavi"
+      },
+      {
+        "family": "Sobel",
+        "given": "Noam"
+      }
+    ],
+    "container-title": "Nature Human Behaviour",
+    "id": "perl2019inhalation",
+    "issue": "5",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "page": "501-512",
+    "title": "Human non-olfactory cognition phase-locked with inhalation",
+    "type": "article-journal",
+    "volume": "3"
+  },
+  {
+    "DOI": "10.1109/TBME.2016.2613124",
+    "URL": "https://doi.org/10.1109/TBME.2016.2613124",
+    "author": [
+      {
+        "family": "Pimentel",
+        "given": "Marco A. F."
+      },
+      {
+        "family": "Johnson",
+        "given": "Alistair E. W."
+      },
+      {
+        "family": "Charlton",
+        "given": "Peter H."
+      },
+      {
+        "family": "Birrenkott",
+        "given": "Drew"
+      },
+      {
+        "family": "Watkinson",
+        "given": "Peter J."
+      },
+      {
+        "family": "Tarassenko",
+        "given": "Lionel"
+      },
+      {
+        "family": "Clifton",
+        "given": "David A."
+      }
+    ],
+    "container-title": "IEEE Transactions on Biomedical Engineering",
+    "id": "pimentel2017respiratoryrate",
+    "issue": "8",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "page": "1914-1923",
+    "title": "Toward a robust estimation of respiratory rate from pulse oximeters",
+    "type": "article-journal",
+    "volume": "64"
+  },
+  {
+    "DOI": "10.13026/C2208R",
+    "URL": "https://doi.org/10.13026/C2208R",
+    "author": [
+      {
+        "family": "Pimentel",
+        "given": "Marco"
+      },
+      {
+        "family": "Johnson",
+        "given": "Alistair Edward William"
+      },
+      {
+        "family": "Charlton",
+        "given": "Peter"
+      },
+      {
+        "family": "Birrenkott",
+        "given": "Drew"
+      },
+      {
+        "family": "Watkinson",
+        "given": "Peter"
+      },
+      {
+        "family": "Tarassenko",
+        "given": "Lionel"
+      },
+      {
+        "family": "Clifton",
+        "given": "David"
+      }
+    ],
+    "id": "pimentel2018bidmcdata",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "BIDMC PPG and Respiration Dataset",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1038/sdata.2016.110",
+    "URL": "https://doi.org/10.1038/sdata.2016.110",
+    "author": [
+      {
+        "family": "Poldrack",
+        "given": "R. A."
+      },
+      {
+        "family": "Congdon",
+        "given": "E."
+      },
+      {
+        "family": "Triplett",
+        "given": "W."
+      },
+      {
+        "family": "Gorgolewski",
+        "given": "K. J."
+      },
+      {
+        "family": "Karlsgodt",
+        "given": "K. H."
+      },
+      {
+        "family": "Mumford",
+        "given": "J. A."
+      },
+      {
+        "family": "Sabb",
+        "given": "F. W."
+      },
+      {
+        "family": "Freimer",
+        "given": "N. B."
+      },
+      {
+        "family": "London",
+        "given": "E. D."
+      },
+      {
+        "family": "Cannon",
+        "given": "T. D."
+      },
+      {
+        "family": "Bilder",
+        "given": "R. M."
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "poldrack2016phenome",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "page": "160110",
+    "title": "A phenome-wide examination of neural and cognitive function",
+    "type": "article-journal",
+    "volume": "3"
+  },
+  {
+    "DOI": "10.1038/s44360-026-00096-z",
+    "URL": "https://doi.org/10.1038/s44360-026-00096-z",
+    "author": [
+      {
+        "family": "Pollard",
+        "given": "Tom"
+      },
+      {
+        "family": "Moody",
+        "given": "Benjamin E."
+      },
+      {
+        "family": "Lehman",
+        "given": "Li-wei H."
+      },
+      {
+        "family": "Gow",
+        "given": "Brian J."
+      },
+      {
+        "family": "Fernandes",
+        "given": "Chrystinne"
+      },
+      {
+        "family": "Xie",
+        "given": "Chen"
+      },
+      {
+        "family": "Johnson",
+        "given": "Alistair"
+      },
+      {
+        "family": "Mark",
+        "given": "Roger G."
+      },
+      {
+        "family": "Heldt",
+        "given": "Thomas"
+      }
+    ],
+    "container-title": "Nature Health",
+    "id": "pollard2026physionet",
+    "issue": "8",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "page": "792-795",
+    "title": "PhysioNet as a global platform for biomedical research",
+    "type": "article-journal",
+    "volume": "1"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds004662.v1.1.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds004662.v1.1.0",
+    "author": [
+      {
+        "family": "Reddy",
+        "given": "Neha A."
+      },
+      {
+        "family": "Zvolanek",
+        "given": "Kristina M."
+      },
+      {
+        "family": "Bright",
+        "given": "Molly G."
+      }
+    ],
+    "id": "reddy2023gripdata",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "Denoising task-correlated head motion from motor-task fMRI data with multi-echo ICA",
+    "type": "dataset",
+    "version": "1.1.0"
+  },
+  {
+    "DOI": "10.1162/imag_a_00057",
+    "URL": "https://doi.org/10.1162/imag_a_00057",
+    "author": [
+      {
+        "family": "Reddy",
+        "given": "Neha A."
+      },
+      {
+        "family": "Zvolanek",
+        "given": "Kristina M."
+      },
+      {
+        "family": "Moia",
+        "given": "Stefano"
+      },
+      {
+        "family": "Caballero-Gaudes",
+        "given": "César"
+      },
+      {
+        "family": "Bright",
+        "given": "Molly G."
+      }
+    ],
+    "container-title": "Imaging Neuroscience",
+    "id": "reddy2024denoising",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "page": "imag-2-00057",
+    "title": "Denoising task-correlated head motion from motor-task fMRI data with multi-echo ICA",
+    "type": "article-journal",
+    "volume": "2"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds005418.v3.2.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds005418.v3.2.0",
+    "author": [
+      {
+        "family": "Rovai",
+        "given": "Antonin"
+      },
+      {
+        "family": "Lolli",
+        "given": "Valentina"
+      },
+      {
+        "family": "De Tiège",
+        "given": "Xavier"
+      },
+      {
+        "family": "Trotta",
+        "given": "Nicola"
+      },
+      {
+        "family": "Goldman",
+        "given": "Serge"
+      }
+    ],
+    "id": "rovai2024cvrdata",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "Cerebrovascular Reactivity: CO2 inhalation and resting state comparisons",
+    "type": "dataset",
+    "version": "3.2.0"
+  },
+  {
+    "DOI": "10.6084/m9.figshare.26359453.v1",
+    "URL": "https://doi.org/10.6084/m9.figshare.26359453.v1",
+    "author": [
+      {
+        "family": "Schumann",
+        "given": "Andy"
+      },
+      {
+        "family": "Lukas",
+        "given": "Franziska"
+      },
+      {
+        "family": "Rieger",
+        "given": "Katrin"
+      },
+      {
+        "family": "Gupta",
+        "given": "Yubraj"
+      },
+      {
+        "family": "Bär",
+        "given": "Karl-Jürgen"
+      }
+    ],
+    "id": "schumann2024retestdata",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "figshare",
+    "title": "One-week test-retest stability of heart rate variability",
+    "type": "dataset",
+    "version": "1"
+  },
+  {
+    "DOI": "10.1038/s41597-024-04303-y",
+    "URL": "https://doi.org/10.1038/s41597-024-04303-y",
+    "author": [
+      {
+        "family": "Schumann",
+        "given": "Andy"
+      },
+      {
+        "family": "Lukas",
+        "given": "Franziska"
+      },
+      {
+        "family": "Rieger",
+        "given": "Katrin"
+      },
+      {
+        "family": "Gupta",
+        "given": "Yubraj"
+      },
+      {
+        "family": "Bär",
+        "given": "Karl-Jürgen"
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "schumann2025retest",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "page": "12",
+    "title": "One-week test-retest recordings of resting cardiorespiratory data for reliability analysis",
+    "type": "article-journal",
+    "volume": "12"
+  },
+  {
+    "DOI": "10.1038/sdata.2017.52",
+    "URL": "https://doi.org/10.1038/sdata.2017.52",
+    "author": [
+      {
+        "family": "Shafiq",
+        "given": "Ghufran"
+      },
+      {
+        "family": "Veluvolu",
+        "given": "Kalyana Chakravarthy"
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "shafiq2017chest",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "page": "170052",
+    "title": "Multimodal chest surface motion data for respiratory and cardiovascular monitoring applications",
+    "type": "article-journal",
+    "volume": "4"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds002785.v2.0.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds002785.v2.0.0",
+    "author": [
+      {
+        "family": "Snoek",
+        "given": "Lukas"
+      },
+      {
+        "family": "Miesen",
+        "given": "Maite",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Leij",
+        "given": "Andries",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Beemsterboer",
+        "given": "Tinka"
+      },
+      {
+        "family": "Eigenhuis",
+        "given": "Annemarie"
+      },
+      {
+        "family": "Scholte",
+        "given": "Steven"
+      }
+    ],
+    "id": "snoek2020piop1",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "AOMIC-PIOP1",
+    "type": "dataset",
+    "version": "2.0.0"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds002790.v2.0.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds002790.v2.0.0",
+    "author": [
+      {
+        "family": "Snoek",
+        "given": "Lukas"
+      },
+      {
+        "family": "Miesen",
+        "given": "Maite",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Leij",
+        "given": "Andries",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Beemsterboer",
+        "given": "Tinka"
+      },
+      {
+        "family": "Eigenhuis",
+        "given": "Annemarie"
+      },
+      {
+        "family": "Scholte",
+        "given": "Steven"
+      }
+    ],
+    "id": "snoek2020piop2",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "AOMIC-PIOP2",
+    "type": "dataset",
+    "version": "2.0.0"
+  },
+  {
+    "DOI": "10.1038/s41597-021-00870-6",
+    "URL": "https://doi.org/10.1038/s41597-021-00870-6",
+    "author": [
+      {
+        "family": "Snoek",
+        "given": "Lukas"
+      },
+      {
+        "family": "Miesen",
+        "given": "Maite M.",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Beemsterboer",
+        "given": "Tinka"
+      },
+      {
+        "family": "Leij",
+        "given": "Andries",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Eigenhuis",
+        "given": "Annemarie"
+      },
+      {
+        "family": "Scholte",
+        "given": "H. Steven"
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "snoek2021aomic",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "page": "85",
+    "title": "The Amsterdam Open MRI Collection, a set of multimodal MRI datasets for individual difference analyses",
+    "type": "article-journal",
+    "volume": "8"
+  },
+  {
+    "DOI": "10.1038/s41597-025-04625-5",
+    "URL": "https://doi.org/10.1038/s41597-025-04625-5",
+    "author": [
+      {
+        "family": "Szymański",
+        "given": "Julian"
+      },
+      {
+        "family": "Szefler",
+        "given": "Maciej"
+      },
+      {
+        "family": "Karski",
+        "given": "Kacper"
+      },
+      {
+        "family": "Krawczak",
+        "given": "Filip"
+      },
+      {
+        "family": "Jankowski",
+        "given": "Damian"
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "szymanski2025rhythm",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "page": "346",
+    "title": "Parallel datasets for classification of respiratory rhythm phases",
+    "type": "article-journal",
+    "volume": "12"
+  },
+  {
+    "DOI": "10.34808/ray2-4g53",
+    "URL": "https://doi.org/10.34808/ray2-4g53",
+    "author": [
+      {
+        "family": "Szymański",
+        "given": "Julian"
+      }
+    ],
+    "id": "szymanski2025rhythmdata",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "publisher": "Gdańsk University of Technology",
+    "title": "Respiratory Rythm Phases Classifiction Dataset",
+    "type": "dataset"
+  },
+  {
+    "DOI": "10.1016/S1389-9457(01)00149-6",
+    "URL": "https://doi.org/10.1016/S1389-9457(01)00149-6",
+    "author": [
+      {
+        "family": "Terzano",
+        "given": "Mario Giovanni"
+      },
+      {
+        "family": "Parrino",
+        "given": "Liborio"
+      },
+      {
+        "family": "Sherieri",
+        "given": "Adriano"
+      },
+      {
+        "family": "Chervin",
+        "given": "Ronald"
+      },
+      {
+        "family": "Chokroverty",
+        "given": "Sudhansu"
+      },
+      {
+        "family": "Guilleminault",
+        "given": "Christian"
+      },
+      {
+        "family": "Hirshkowitz",
+        "given": "Max"
+      },
+      {
+        "family": "Mahowald",
+        "given": "Mark"
+      },
+      {
+        "family": "Moldofsky",
+        "given": "Harvey"
+      },
+      {
+        "family": "Rosa",
+        "given": "Agostino"
+      },
+      {
+        "family": "Thomas",
+        "given": "Robert"
+      },
+      {
+        "family": "Walters",
+        "given": "Arthur"
+      }
+    ],
+    "container-title": "Sleep Medicine",
+    "id": "terzano2001capatlas",
+    "issue": "6",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "page": "537-553",
+    "title": "Atlas, rules, and recording techniques for the scoring of cyclic alternating pattern (CAP) in human sleep",
+    "type": "article-journal",
+    "volume": "2"
+  },
+  {
+    "DOI": "10.13026/C2VC79",
+    "URL": "https://doi.org/10.13026/C2VC79",
+    "author": [
+      {
+        "family": "Terzano",
+        "given": "Mario Giovanni"
+      },
+      {
+        "family": "Parrino",
+        "given": "Liborio"
+      },
+      {
+        "family": "Sherieri",
+        "given": "Adriano"
+      },
+      {
+        "family": "Chervin",
+        "given": "Ronald"
+      },
+      {
+        "family": "Chokroverty",
+        "given": "Sudhansu"
+      },
+      {
+        "family": "Guilleminault",
+        "given": "Christian"
+      },
+      {
+        "family": "Hirshkowitz",
+        "given": "Max"
+      },
+      {
+        "family": "Mahowald",
+        "given": "Mark"
+      },
+      {
+        "family": "Moldofsky",
+        "given": "Harvey"
+      },
+      {
+        "family": "Rosa",
+        "given": "Agostino"
+      },
+      {
+        "family": "Thomas",
+        "given": "Robert"
+      },
+      {
+        "family": "Walters",
+        "given": "Arthur"
+      }
+    ],
+    "id": "terzano2001capslpdbdata",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "CAP Sleep Database",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1088/1361-6579/ad7778",
+    "URL": "https://doi.org/10.1088/1361-6579/ad7778",
+    "author": [
+      {
+        "family": "Uryga",
+        "given": "Agnieszka"
+      },
+      {
+        "family": "Najda",
+        "given": "Mikołaj"
+      },
+      {
+        "family": "Berent",
+        "given": "Ignacy"
+      },
+      {
+        "family": "Mataczyński",
+        "given": "Cyprian"
+      },
+      {
+        "family": "Urbański",
+        "given": "Piotr"
+      },
+      {
+        "family": "Kasprowicz",
+        "given": "Magdalena"
+      },
+      {
+        "family": "Buchner",
+        "given": "Teodor"
+      }
+    ],
+    "container-title": "Physiological Measurement",
+    "id": "uryga2024controlledbreathing",
+    "issue": "9",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "page": "095004",
+    "title": "The impact of controlled breathing on autonomic nervous system modulation: analysis using phase-rectified signal averaging, entropy and heart rate variability",
+    "type": "article-journal",
+    "volume": "45"
+  },
+  {
+    "DOI": "10.5281/zenodo.11260368",
+    "URL": "https://doi.org/10.5281/zenodo.11260368",
+    "author": [
+      {
+        "family": "Uryga",
+        "given": "Agnieszka"
+      },
+      {
+        "family": "Urbański",
+        "given": "Piotr"
+      },
+      {
+        "family": "Najda",
+        "given": "Mikołaj"
+      },
+      {
+        "family": "Mataczyński",
+        "given": "Cyprian"
+      },
+      {
+        "family": "Szczepański",
+        "given": "Tomasz"
+      },
+      {
+        "family": "Kasprowicz",
+        "given": "Magdalena"
+      }
+    ],
+    "id": "uryga2024linearvsnonlineardata",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "Linear vs. non-linear metrics of Autonomic Nervous System: study on healthy volunteers during controlled breathing",
+    "type": "dataset"
+  },
+  {
+    "DOI": "10.5281/zenodo.12808386",
+    "URL": "https://doi.org/10.5281/zenodo.12808386",
+    "author": [
+      {
+        "family": "Uryga",
+        "given": "Agnieszka"
+      },
+      {
+        "family": "Urbański",
+        "given": "Piotr"
+      },
+      {
+        "family": "Najda",
+        "given": "Mikołaj"
+      },
+      {
+        "family": "Mataczyński",
+        "given": "Cyprian"
+      },
+      {
+        "family": "Szczepański",
+        "given": "Tomasz"
+      },
+      {
+        "family": "Kasprowicz",
+        "given": "Magdalena"
+      }
+    ],
+    "id": "uryga2024linearvsnonlineardataupdated",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "Linear vs. non-linear metrics of Autonomic Nervous System: study on healthy volunteers during controlled breathing",
+    "type": "dataset"
+  },
+  {
+    "DOI": "10.1109/ESGCO63003.2024.10766976",
+    "URL": "https://doi.org/10.1109/ESGCO63003.2024.10766976",
+    "author": [
+      {
+        "family": "Uryga",
+        "given": "Agnieszka"
+      },
+      {
+        "family": "Najdek",
+        "given": "Monika"
+      },
+      {
+        "family": "Najda",
+        "given": "Mikołaj"
+      },
+      {
+        "family": "Mataczyński",
+        "given": "Cyprian"
+      },
+      {
+        "family": "Buchner",
+        "given": "Teodor"
+      }
+    ],
+    "container-title": "2024 13th conference of the european study group on cardiovascular oscillations (ESGCO)",
+    "id": "uryga2024nonlinear",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "page": "1-2",
+    "publisher": "IEEE",
+    "title": "Nonlinear method to assess autonomic modulation during controlled breathing",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.5281/zenodo.12806431",
+    "URL": "https://doi.org/10.5281/zenodo.12806431",
+    "author": [
+      {
+        "family": "Uryga",
+        "given": "Agnieszka"
+      },
+      {
+        "family": "Najdek",
+        "given": "Monika"
+      },
+      {
+        "family": "Najda",
+        "given": "Mikołaj"
+      },
+      {
+        "family": "Urbański",
+        "given": "Piotr"
+      },
+      {
+        "family": "Mataczyński",
+        "given": "Cyprian"
+      },
+      {
+        "family": "Buchner",
+        "given": "Teodor"
+      }
+    ],
+    "id": "uryga2024nonlineardata",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "Nonlinear method to assess autonomic modulation during controlled breathing: dataset",
+    "type": "dataset"
+  },
+  {
+    "DOI": "10.6084/m9.figshare.c.3258022.v1",
+    "URL": "https://doi.org/10.6084/m9.figshare.c.3258022.v1",
+    "author": [
+      {
+        "family": "Veluvolu",
+        "given": "Kalyana Chakravarthy"
+      },
+      {
+        "family": "Shafiq",
+        "given": "Ghufran"
+      }
+    ],
+    "id": "veluvolu2017chestdata",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "publisher": "Figshare",
+    "title": "Multimodal chest surface motion data for respiratory and cardiovascular monitoring applications",
+    "type": "dataset"
+  },
+  {
+    "DOI": "10.1113/jp287205",
+    "author": [
+      {
+        "family": "Schaefer",
+        "given": "Martin"
+      },
+      {
+        "family": "Mathôt",
+        "given": "Sebastiaan"
+      },
+      {
+        "family": "Lundqvist",
+        "given": "Mikael"
+      },
+      {
+        "family": "Lundström",
+        "given": "Johan N."
+      },
+      {
+        "family": "Arshamian",
+        "given": "Artin"
+      }
+    ],
+    "container-title": "The Journal of Physiology",
+    "id": "schaefer2025pupil",
+    "issue": "6",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "page": "1607-1625",
+    "title": "The pupillary respiratory‐phase response: Pupil size is smallest around inhalation onset and largest during exhalation",
+    "title-short": "The pupillary respiratory‐phase response",
+    "type": "article-journal",
+    "volume": "603"
+  },
+  {
+    "DOI": "10.1523/jneurosci.1173-24.2024",
+    "author": [
+      {
+        "family": "Kluger",
+        "given": "Daniel S."
+      },
+      {
+        "family": "Gross",
+        "given": "Joachim"
+      },
+      {
+        "family": "Keitel",
+        "given": "Christian"
+      }
+    ],
+    "container-title": "The Journal of Neuroscience",
+    "id": "kluger2024arousal",
+    "issue": "47",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "page": "e1173242024",
+    "title": "A dynamic link between respiration and arousal",
+    "type": "article-journal",
+    "volume": "44"
+  },
+  {
+    "DOI": "10.1162/imag_a_00273",
+    "author": [
+      {
+        "family": "Dabbagh",
+        "given": "Alice"
+      },
+      {
+        "family": "Horn",
+        "given": "Ulrike"
+      },
+      {
+        "family": "Kaptan",
+        "given": "Merve"
+      },
+      {
+        "family": "Mildner",
+        "given": "Toralf"
+      },
+      {
+        "family": "Müller",
+        "given": "Roland"
+      },
+      {
+        "family": "Lepsien",
+        "given": "Jöran"
+      },
+      {
+        "family": "Weiskopf",
+        "given": "Nikolaus"
+      },
+      {
+        "family": "Brooks",
+        "given": "Jonathan C. W."
+      },
+      {
+        "family": "Finsterbusch",
+        "given": "Jürgen"
+      },
+      {
+        "family": "Eippert",
+        "given": "Falk"
+      }
+    ],
+    "container-title": "Imaging Neuroscience",
+    "id": "dabbagh2024spinal",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "title": "Reliability of task-based fMRI in the dorsal horn of the human spinal cord",
+    "type": "article-journal",
+    "volume": "2"
+  },
+  {
+    "DOI": "10.1038/s41598-026-53388-5",
+    "author": [
+      {
+        "family": "Stetza",
+        "given": "Lisa"
+      },
+      {
+        "family": "Kayser",
+        "given": "Christoph"
+      }
+    ],
+    "container-title": "Scientific Reports",
+    "id": "stetza2026reversal",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "title": "Spontaneous perceptual reversals are accompanied by systematic changes in pupil size but not respiration phase",
+    "type": "article-journal",
+    "volume": "16"
+  },
+  {
+    "DOI": "10.1038/s41597-022-01411-5",
+    "author": [
+      {
+        "family": "Lee",
+        "given": "Hyung-Chul"
+      },
+      {
+        "family": "Park",
+        "given": "Yoonsang"
+      },
+      {
+        "family": "Yoon",
+        "given": "Soo Bin"
+      },
+      {
+        "family": "Yang",
+        "given": "Seong Mi"
+      },
+      {
+        "family": "Park",
+        "given": "Dongnyeok"
+      },
+      {
+        "family": "Jung",
+        "given": "Chul-Woo"
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "lee2022vitaldb",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "page": "279",
+    "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
+    "type": "article-journal",
+    "volume": "9"
+  },
+  {
+    "DOI": "10.13026/czw8-9p62",
+    "author": [
+      {
+        "family": "Lee",
+        "given": "Hyung-Chul"
+      },
+      {
+        "family": "Jung",
+        "given": "Chul-Woo"
+      }
+    ],
+    "id": "lee2022vitaldb_data",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1101/lm.050211.119",
+    "author": [
+      {
+        "family": "Zimmermann",
+        "given": "Josua"
+      },
+      {
+        "family": "Bach",
+        "given": "Dominik R."
+      }
+    ],
+    "container-title": "Learning & Memory",
+    "id": "zimmermann2020fear",
+    "issue": "4",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "page": "164-172",
+    "title": "Impact of a reminder/extinction procedure on threat-conditioned pupil size and skin conductance responses",
+    "type": "article-journal",
+    "volume": "27"
+  },
+  {
+    "DOI": "10.5281/zenodo.5573760",
+    "author": [
+      {
+        "family": "Zimmermann",
+        "given": "Josua"
+      },
+      {
+        "family": "Sporrer",
+        "given": "Juliana"
+      },
+      {
+        "family": "Bach",
+        "given": "Dominik R."
+      }
+    ],
+    "id": "zimmermann2021fer02",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "PsPM-FER02: PSR, SCR, ECG and respiration measurements from a 3 conditions x 3 experimental sessions repeated-measures design to assess the return of fear",
+    "title-short": "PsPM-FER02",
+    "type": "dataset",
+    "version": "1.1.0"
+  },
+  {
+    "DOI": "10.1523/JNEUROSCI.1285-19.2019",
+    "author": [
+      {
+        "family": "Bach",
+        "given": "Dominik R."
+      },
+      {
+        "family": "Näf",
+        "given": "Monika"
+      },
+      {
+        "family": "Deutschmann",
+        "given": "Markus"
+      },
+      {
+        "family": "Tyagarajan",
+        "given": "Shiva K."
+      },
+      {
+        "family": "Quednow",
+        "given": "Boris B."
+      }
+    ],
+    "container-title": "Journal of Neuroscience",
+    "id": "bach2019reminder",
+    "issue": "47",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "page": "9424-9434",
+    "title": "Threat memory reminder under matrix metalloproteinase 9 inhibitor doxycycline globally reduces subsequent memory plasticity",
+    "type": "article-journal",
+    "volume": "39"
+  },
+  {
+    "DOI": "10.5281/zenodo.3460921",
+    "author": [
+      {
+        "family": "Bach",
+        "given": "Dominik R."
+      },
+      {
+        "family": "Naef",
+        "given": "Monika"
+      },
+      {
+        "family": "Deutschmann",
+        "given": "Markus"
+      },
+      {
+        "family": "Tyagarajan",
+        "given": "Shiva K."
+      },
+      {
+        "family": "Quednow",
+        "given": "Boris B."
+      }
+    ],
+    "id": "bach2019doxmem2",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "publisher": "Zenodo",
+    "title": "PsPM-DoxMem2: Pupil, SCR, ECG, EMG and respiration measurement in a classical pavlovian discriminant delay fear conditioning task, reminder under doxycycline/placebo, retention and re-learning",
+    "title-short": "PsPM-DoxMem2",
+    "type": "dataset",
+    "version": "1.0.1"
+  },
+  {
+    "DOI": "10.1038/s41597-026-08572-7",
+    "URL": "https://doi.org/10.1038/s41597-026-08572-7",
+    "author": [
+      {
+        "family": "Alsagri",
+        "given": "Reem"
+      },
+      {
+        "family": "Wilde",
+        "given": "Adriana"
+      },
+      {
+        "family": "Dushianthan",
+        "given": "Ahilanandan"
+      },
+      {
+        "family": "Farrahi",
+        "given": "Katayoun"
+      },
+      {
+        "family": "White",
+        "given": "Neil M."
+      }
+    ],
+    "container-title": "Scientific Data",
+    "id": "alsagri2026wearablepaper",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          31
+        ]
+      ]
+    },
+    "title": "A wearable respiratory dataset spanning clinical and asymptomatic adults",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1038/s41598-024-57572-3",
+    "URL": "https://doi.org/10.1038/s41598-024-57572-3",
+    "author": [
+      {
+        "family": "Rovai",
+        "given": "A."
+      },
+      {
+        "family": "Lolli",
+        "given": "V."
+      },
+      {
+        "family": "Trotta",
+        "given": "N."
+      },
+      {
+        "family": "Goldman",
+        "given": "S."
+      },
+      {
+        "family": "De Tiège",
+        "given": "X."
+      }
+    ],
+    "container-title": "Scientific Reports",
+    "id": "rovai2024cvrmap",
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          3,
+          27
+        ]
+      ]
+    },
+    "page": "7252",
+    "title": "CVRmap—a complete cerebrovascular reactivity mapping post-processing BIDS toolbox",
+    "type": "article-journal",
+    "volume": "14"
+  }
+]

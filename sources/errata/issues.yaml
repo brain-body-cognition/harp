@@ -1287,3 +1287,64 @@ issues:
     event: Verified in SL-1309 supplementary PsPM source intake.
   reviewed: '2026-12-08'
   next_action: null
+
+- id: HARP-E0026
+  title: Uncalibrated respiratory proxies were labelled as physical volume or flow
+  datasets:
+  - apnea_ecg
+  - capslpdb
+  - challenge
+  - ds005418
+  - perl2019
+  - psg_ipa
+  - ucddb
+  - boas
+  component: breaths
+  fields:
+  - vt_l
+  - q_peak_in
+  - q_peak_ex
+  origin: harp_analysis
+  category: unit_or_convention
+  determination: confirmed_error
+  evidence_status: verified_by_reproducible_check
+  severity: high
+  observation: Historical detector integrals and peaks from uncalibrated sensors were labelled as litres or L/s.
+  evidence:
+  - source: Source instrument review and pinned frozen archive comparison
+    locator: docs/volume-measurement-correction.md
+  - source: Frozen public HARP v0.6.0
+    locator: Native breaths, channels and runs Parquet tables
+    url: https://huggingface.co/datasets/brain-body-cognition/harp-public/tree/429b8a9e9efe82d9507fc63c77bbe6494e0cf6a4
+  values:
+  - label: Unsupported non-null litre values
+    original: '677448'
+    corrected: '0'
+  - label: Unsupported non-null values in each absolute peak field
+    original: '839093'
+    corrected: '0'
+  affected_scope:
+    description: 677448 relative integrals and 839093 values in each relative peak field; old cycle timing retained
+    records: '677448 volume integrals; 839093 inspiratory and 839093 expiratory peaks'
+  impact: Surrogate sensor outputs cannot be interpreted as absolute physiological ventilation or flow.
+  decision: Restrict physical quantities to documented volumetric flow; retain old surrogate values in relative proxy fields.
+  correction: Null unsupported absolute fields and preserve original detector-scale values in named relative proxy fields without altering timing or QC.
+  resolution:
+    source: unchanged
+    working_harp: corrected
+    release: affected
+    affected_releases:
+    - v0.6.0
+    corrected_in_release: null
+    release_boundary: Corrected semantic candidate; no public release yet. Full sensor-specific replay is separate.
+  checks: []
+  links:
+    code:
+    - prepare_volume_correction.py
+    - verify_volume_correction.py
+  comparison_candidates: []
+  history:
+  - date: '2026-12-11'
+    event: Confirmed by source evidence and keyed comparison of the full frozen and corrected breath tables.
+  reviewed: '2026-12-11'
+  next_action: Publish erratum with the next researcher release; complete separate sensor-specific original-source replay.

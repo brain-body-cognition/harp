@@ -1,41 +1,24 @@
 """Open a local or Hugging Face hosted HARP edition."""
 
 import json
+import hashlib
+import tempfile
+import shutil
 import math
-import os
-import re
 from fractions import Fraction
-from importlib import resources as _resources
 from pathlib import Path
 from urllib.parse import quote
 
 import duckdb
+import hard_data
 
 from event_tables import DERIVED_EVENT_TABLES
 
 
-ROOT = Path(__file__).resolve().parent
-CITATIONS_JSON = ROOT / "citations.json"
-REFERENCES_BIB = ROOT / "references.bib"
-
-
-def _read_packaged_text(path: Path, package_name: str) -> str:
-    if path.is_file():
-        return path.read_text(encoding="utf-8")
-    return _resources.files("harp_adapters").joinpath("data", package_name).read_text(encoding="utf-8")
-
-PARQUET_TABLES = (
-    "datasets",
-    "participants",
-    "sessions",
-    "runs",
-    "channels",
-    "sensor_qc",
-    "events",
-    "breaths",
-    "trials",
-    "_harp_release",
-)
+PARQUET_TABLES = hard_data.TABLES
+NATIVE_TABLES = ("runs", "recording_sessions", "channels", "sensor_qc", "breaths",
+                 "trials", "event_details", "unplaced_events", "study_metadata",
+                 "condition_metadata") + DERIVED_EVENT_TABLES
 
 DESIGN_TABLES = (
     "study_designs",
@@ -54,6 +37,8 @@ CHANNEL_ROLES = {
         "rawflow",
         "flusso",
         "nasal_airflow",
+        "airflow_proxy",
+        "thermistor",
         "nasal_pressure",
         "cannula",
         "canula",
@@ -156,164 +141,8 @@ def _role_rank(role, standard_name, unit):
     return None
 
 
-def _sql_string(value):
-    return "'" + str(value).replace("'", "''") + "'"
-
-
-def _token_or_cached(token):
-    if token is not None:
-        return token
-    if os.environ.get("HF_TOKEN"):
-        return os.environ["HF_TOKEN"]
-    try:
-        from huggingface_hub import get_token
-
-        return get_token()
-    except ImportError:
-        return None
-
-
-def connect_remote(repo_id, revision="main", token=None, database=":memory:"):
-    """Connect to a revision-pinned Hugging Face dataset without downloading waveforms."""
-    if not isinstance(repo_id, str) or repo_id.count("/") != 1:
-        raise ValueError("repo_id must have the form 'namespace/dataset'")
-    if not revision:
-        raise ValueError("revision must be a tag, branch or commit")
-
-    con = duckdb.connect(str(database))
-    try:
-        try:
-            con.execute("LOAD httpfs")
-        except duckdb.Error:
-            con.execute("INSTALL httpfs")
-            con.execute("LOAD httpfs")
-
-        hf_token = _token_or_cached(token)
-        from huggingface_hub import HfApi
-
-        dataset_info = HfApi(token=hf_token).dataset_info(repo_id, revision=revision)
-        resolved_revision = dataset_info.sha
-        if not resolved_revision:
-            raise RuntimeError(f"Could not resolve {repo_id}@{revision} to a commit")
-        revision_path = quote(resolved_revision, safe="")
-        root = f"https://huggingface.co/datasets/{repo_id}/resolve/{revision_path}/data"
-        if hf_token:
-            con.execute(
-                "CREATE SECRET harp_hf_http (TYPE http, BEARER_TOKEN ?)",
-                [hf_token],
-            )
-
-        con.execute("SET VARIABLE resp_archive_root = ?", [root])
-        siblings = {
-            sibling.rfilename
-            for sibling in (getattr(dataset_info, "siblings", None) or ())
-            if getattr(sibling, "rfilename", None)
-        }
-        optional_tables = tuple(
-            table for table in OPTIONAL_TABLES if f"data/parquet/{table}.parquet" in siblings
-        )
-        for table in PARQUET_TABLES + optional_tables:
-            file_url = f"{root}/parquet/{table}.parquet"
-            con.execute(
-                f"CREATE OR REPLACE VIEW \"{table}\" AS "
-                f"SELECT * FROM read_parquet({_sql_string(file_url)})"
-            )
-        return con
-    except Exception:
-        con.close()
-        raise
-
-
-def connect(edition):
-    root = Path(edition).resolve()
-    con = duckdb.connect(str(root / "resp_archive.duckdb"), read_only=True)
-    con.execute("SET VARIABLE resp_archive_root = ?", [str(root)])
-    existing = {row[0] for row in con.execute("SHOW TABLES").fetchall()}
-    for table in OPTIONAL_TABLES:
-        if table not in existing and (root / "parquet" / f"{table}.parquet").is_file():
-            con.execute(
-                f"CREATE OR REPLACE TEMP VIEW \"{table}\" AS "
-                f"SELECT * FROM read_parquet(getvariable('resp_archive_root') || '/parquet/{table}.parquet')"
-            )
-    for extra_path in sorted(root.glob("supplementary/*/trials_extra.parquet")):
-        view_name = f"trials_extra_{extra_path.parent.name}"
-        if view_name not in existing:
-            rel = extra_path.relative_to(root).as_posix()
-            con.execute(
-                f"CREATE OR REPLACE TEMP VIEW \"{view_name}\" AS "
-                f"SELECT * FROM read_parquet(getvariable('resp_archive_root') || '/{rel}')"
-            )
-    return con
-
-
-def cite(connection, *datasets, format="url"):
-    """Return citations for the datasets used in a query.
-
-    With no dataset IDs, every dataset in the connected edition is cited.
-    format="url" returns {dataset: citation_url} from the edition's datasets
-    table. format="apa" returns an APA 7 Markdown reference list and
-    format="bibtex" returns the matching references.bib entries. Both text
-    formats list each reference once, in alphabetical order.
-    """
-    rows = connection.execute(
-        "SELECT dataset, citation FROM datasets ORDER BY dataset"
-    ).fetchall()
-    citations = dict(rows)
-    selected = datasets or tuple(citations)
-    if format == "url":
-        return {dataset: citations[dataset] for dataset in selected}
-    if format not in ("apa", "bibtex"):
-        raise ValueError("format must be 'url', 'apa' or 'bibtex'")
-
-    bibliography = json.loads(_read_packaged_text(CITATIONS_JSON, "citations.json"))
-    missing = [dataset for dataset in selected if dataset not in bibliography]
-    if missing:
-        raise KeyError(f"No bibliography entry for: {', '.join(missing)}")
-
-    if format == "apa":
-        references = {
-            reference
-            for dataset in selected
-            for reference in bibliography[dataset]["apa"]
-        }
-        return "\n\n".join(
-            sorted(references, key=lambda text: text.lower().replace("*", ""))
-        )
-
-    keys = {key for dataset in selected for key in bibliography[dataset]["bibtex_keys"]}
-    entries = re.finditer(
-        r"^@\w+\{(?P<key>[^,]+),.*?^\}$",
-        _read_packaged_text(REFERENCES_BIB, "references.bib"),
-        flags=re.MULTILINE | re.DOTALL,
-    )
-    by_key = {entry["key"]: entry.group(0) for entry in entries}
-    return "\n\n".join(by_key[key] for key in sorted(keys))
-
-
-class Archive:
-    """Read channels by their harmonised name, source label or stored column."""
-
-    def __init__(self, edition):
-        self.root = Path(edition).resolve()
-        self.db = connect(self.root)
-        self.remote = False
-
-    @classmethod
-    def connect_remote(cls, repo_id, revision="main", token=None, database=":memory:"):
-        """Open a streaming archive pinned to a Hugging Face revision."""
-        archive = cls.__new__(cls)
-        archive.db = connect_remote(
-            repo_id=repo_id,
-            revision=revision,
-            token=token,
-            database=database,
-        )
-        archive.root = archive.db.execute(
-            "SELECT getvariable('resp_archive_root')"
-        ).fetchone()[0]
-        archive.revision = archive.root.split("/resolve/", 1)[1].split("/data", 1)[0]
-        archive.remote = True
-        return archive
+class _SignalReader:
+    """Shared signal operations, independent of the relation compiler."""
 
     def __enter__(self):
         return self
@@ -361,24 +190,45 @@ class Archive:
         col = row.channel
         time = row.time_column
         columns = [col] if pd.isna(time) or col == time else [col, time]
-        if self.remote:
-            quoted_columns = ", ".join(
-                '"' + name.replace('"', '""') + '"' for name in columns
-            )
-            samples = self.db.execute(
-                "SELECT "
-                + quoted_columns
-                + " FROM read_parquet(getvariable('resp_archive_root') || '/' || ?)",
-                [row.waveform],
-            ).df()
-            values = physical_values(samples[col].to_numpy(), row)
-            explicit_times = samples[time].to_numpy() if not pd.isna(time) else None
+        import pyarrow.parquet as pq
+        member = str(row.waveform)
+        if Path(member).is_absolute() or ".." in Path(member).parts:
+            raise ValueError("Unsafe waveform member path")
+        metadata = getattr(self,"native_metadata",{})
+        expected = metadata.get("waveform_members",metadata.get("waveform_files",{})).get(member)
+        path = None if self.remote else self.root / member
+        if path is not None and path.is_file():
+            if expected:
+                with path.open("rb") as handle:
+                    if hashlib.file_digest(handle,"sha256").hexdigest() != expected:
+                        raise ValueError(f"Waveform checksum mismatch: {member}")
+            table = pq.read_table(path, columns=columns)
         else:
-            import pyarrow.parquet as pq
-
-            table = pq.read_table(self.root / row.waveform, columns=columns)
-            values = physical_values(table[col].to_numpy(), row)
-            explicit_times = table[time].to_numpy() if not pd.isna(time) else None
+            if not expected:
+                raise ValueError(f"No immutable waveform digest recorded: {member}")
+            if self.remote and "data/"+member in getattr(self,"hosted_members",set()):
+                # Host access uses the explicitly supplied/cached HF credential.
+                from huggingface_hub import hf_hub_download
+                local = hf_hub_download(self.repo_id,"data/"+member,repo_type="dataset",revision=self.revision,token=self.hf_token)
+                with open(local,"rb") as handle:
+                    if hashlib.file_digest(handle,"sha256").hexdigest() != expected:
+                        raise ValueError(f"Waveform checksum mismatch: {member}")
+                table = pq.read_table(local,columns=columns)
+            elif self.waveform_base:
+                # Frozen public source; immutable version and LFS digest.
+                import urllib.request
+                with tempfile.NamedTemporaryFile(suffix=".parquet") as tmp:
+                    with urllib.request.urlopen(self.waveform_base.rstrip("/") + "/" + quote(member, safe="/"), timeout=120) as source:
+                        shutil.copyfileobj(source, tmp)
+                    tmp.flush()
+                    tmp.seek(0)
+                    if hashlib.file_digest(tmp,"sha256").hexdigest() != expected:
+                        raise ValueError(f"Waveform checksum mismatch: {member}")
+                    table = pq.read_table(tmp.name, columns=columns)
+            else:
+                raise FileNotFoundError(member)
+        values = physical_values(table[col].to_numpy(), row)
+        explicit_times = table[time].to_numpy() if not pd.isna(time) else None
         times = (
             row.start_s + np.arange(len(values)) / row.fs_hz
             if explicit_times is None
@@ -431,8 +281,12 @@ class Archive:
             from neuroresp.airflow import analyse_airflow
 
             values, calibrated, positive = _flow_input(values, meta, options.pop("inspiration_positive", None))
-            options.setdefault("calibrated", calibrated)
-            options.setdefault("sensor", "nasal_pressure" if meta["standard_name"] == "nasal_pressure" else "flow")
+            if options.get("calibrated") is True and not calibrated:
+                raise ValueError("Absolute volume requires source-documented volumetric flow")
+            options["calibrated"] = calibrated
+            from harp_adapters.calibration import source_sensor, dataset_from_run
+            physical = source_sensor(dataset_from_run(run_id), meta["channel"], meta)
+            options.setdefault("sensor", "nasal_pressure" if physical == "nasal_pressure" or meta["standard_name"] == "nasal_pressure" else "flow")
             result = analyse_airflow(values, fs, start_time=start, inspiration_positive=positive,
                                      units="L/s" if calibrated else meta.get("unit"), **options)
             meta["result_time_offset_s"] = 0.0
@@ -570,10 +424,62 @@ class Archive:
         if not bundle:
             raise ValueError(f"No usable regularly sampled respiratory channels found in run {run_id!r}")
         result = phrenic.detect_respiration(bundle, polarity=inferred_polarity, run_id=run_id, **options)
+        from harp_adapters.calibration import dataset_from_run, volumetric_factor, enforce_volume_eligibility
+        primary = channel_map.get(result.primary_channel, channel_map.get(result.primary_sensor, {}))
+        if "vt_l" in result.breaths:
+            result.breaths["source_channel"] = primary.get("channel")
+            eligible = {primary.get("channel")} if volumetric_factor(dataset_from_run(run_id), primary.get("channel"), primary) is not None else set()
+            enforce_volume_eligibility(result.breaths, calibrated_channels=eligible)
         return result, channel_map
 
     def close(self):
         self.db.close()
+
+
+class Archive(_SignalReader):
+    """Read a canonical HaRD HARP edition; historical source stages are not archives."""
+
+    def __init__(self, edition):
+        self.root = Path(edition).resolve()
+        self.db = hard_data.connect(self.root)
+        self.remote = False
+        self.native_metadata = hard_data.read_native_manifest(self.root,verify=False)["metadata"]
+        self.waveform_base = self.native_metadata.get("waveform_base")
+
+    @classmethod
+    def connect_remote(cls, repo_id, revision="main", token=None, database=":memory:"):
+        """Open a streaming archive pinned to a Hugging Face revision."""
+        archive = cls.__new__(cls)
+        archive.db = hard_data.connect_remote(
+            repo_id=repo_id,
+            revision=revision,
+            root="data", token=token,
+            database=database,
+        )
+        archive.root = archive.db.execute(
+            "SELECT getvariable('hard_archive_root')"
+        ).fetchone()[0]
+        archive.revision = archive.db.execute("SELECT getvariable('hard_remote_revision')").fetchone()[0]
+        archive.remote = True
+        archive.native_metadata=json.loads(archive.db.execute("SELECT getvariable('hard_native_metadata')").fetchone()[0])
+        archive.hosted_members=set(json.loads(archive.db.execute("SELECT getvariable('hard_hosted_members')").fetchone()[0]))
+        archive.waveform_base=archive.native_metadata.get("waveform_base")
+        archive.repo_id=repo_id
+        archive.hf_token=token if token is not None else False
+        return archive
+
+    def source_citation(self, run_id):
+        return self.db.execute(
+            "SELECT r.dataset_id,s.licence,coalesce(s.url,s.local_ref) FROM runs r "
+            "JOIN dataset_versions v USING(dataset_version_id,dataset_id) "
+            "JOIN sources s ON v.source_id=s.source_id WHERE run_id=?",
+            [run_id]).fetchone()
+
+    def events_for_run(self, run_id):
+        return self.db.execute(
+            "SELECT e.onset,e.duration,d.kind AS trial_type "
+            "FROM events e JOIN event_details d USING(event_id) WHERE d.run_id=?",
+            [run_id]).df()
 
 
 def physical_values(samples, channel):
@@ -680,9 +586,9 @@ def _flow_input(values, meta, inspiration_positive):
             raise ValueError("Flow orientation unknown; supply inspiration_positive=True or False")
     raw_unit = meta.get("unit")
     unit = "" if raw_unit is None or (isinstance(raw_unit, float) and math.isnan(raw_unit)) else str(raw_unit).lower()
-    factor = {"l/s": 1.0, "ml/s": 0.001, "l/min": 1 / 60}.get(unit)
-    # Some sources label raw flow in L/min while explicitly disclaiming its calibration.
-    calibrated = factor is not None and not (meta["run_id"].startswith("ds005418_") and meta["channel"] == "rawflow")
+    from harp_adapters.calibration import dataset_from_run, volumetric_factor
+    factor = volumetric_factor(meta.get("dataset_id") or dataset_from_run(meta.get("run_id")), meta.get("channel"), meta)
+    calibrated = factor is not None
     return (values * factor if calibrated else values), calibrated, inspiration_positive
 
 

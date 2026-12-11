@@ -89,7 +89,8 @@
             "participants",
             "source_identity",
             "catalogue_rights",
-            "bids_export"
+            "bids_export",
+            "breaths"
           ]
         },
         "fields": {

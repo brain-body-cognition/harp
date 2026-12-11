@@ -4,9 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "harp-resp"
-version = "0.6.0"
+version = "0.7.0"
 requires-python = ">=3.11"
-dependencies = ["duckdb", "numpy", "pandas", "pyarrow"]
+dependencies = ["duckdb>=1.1,<2", "numpy", "pandas", "pyarrow", "huggingface-hub>=2.6.0", "harmonised-research-data==0.3.0"]
+
+[project.scripts]
+harp-download = "download_data:main"
+harp-ingest = "complete_harp:main"
 
 [project.optional-dependencies]
 remote = ["huggingface-hub>=2.6.0"]
@@ -17,16 +21,18 @@ complete = [
     "edfio>=0.4.18",
     "openpyxl>=3.1.5",
     "h5py",
-    "neuroresp @ https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz",
-    "phrenic @ https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz",
+    "pyyaml",
+    "jsonschema",
+    "neuroresp==0.1.1",
+    "phrenic==0.7.0",
 ]
 
 [tool.setuptools]
-py-modules = ["harp", "catalogue", "event_tables", "bids_physio", "channel_layout", "download_data", "complete_harp"]
+py-modules = ["harp", "catalogue", "event_tables", "bids_physio", "channel_layout", "download_data", "complete_harp", "build_hard", "source_stage_inspection", "adapters", "build_designs", "harp_provenance", "prepare_volume_correction", "verify_volume_correction", "fetch_frozen_snapshot"]
 packages = ["harp_adapters"]
 
 [tool.setuptools.package-data]
-harp_adapters = ["data/*"]
+harp_adapters = ["data/*", "data/sources/*", "data/sources/errata/*", "data/sources/study_designs/*"]
 
 [dependency-groups]
 dev = [
@@ -46,6 +52,3 @@ dev = [
 # Extraction environment for HARP 0.6 (phrenic 0.7.0 for direct respiratory sensors,
 # neuroresp for indirect fMRI/MEG/fNIRS recovery). Reader installs use
 # the user's independently installed neuroresp or phrenic.
-[tool.uv.sources]
-neuroresp = {url = "https://github.com/brain-body-cognition/neuroresp/archive/524580d3cc6f345ff36f451ef0517d05337da457.tar.gz"}
-phrenic = {url = "https://github.com/brain-body-cognition/phrenic/archive/7c25f0c60f3d05c255b4aa3749469ce8e0d9a8a7.tar.gz"}
