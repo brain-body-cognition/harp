@@ -144,9 +144,16 @@ with Archive("data/harp") as archive:
 HaRD reads citations directly from the archive’s linked bibliographic metadata. [CITATIONS.md](CITATIONS.md) and [references.bib](references.bib) list the original source references. [Rights and archive scope](docs/rights.md) explains each
 study's licence and why some cohorts are added locally. HARP's code and documentation are [MIT licensed](LICENSE).
 
-## Companion tools
+## Companion projects
 
-- **[HaRD](https://github.com/brain-body-cognition/hard)**: the shared data specification and toolkit used by HARP and the [HERA reading and eye-tracking archive](https://github.com/brain-body-cognition/hera).
+| Project | Purpose |
+| --- | --- |
+| <a href="https://github.com/brain-body-cognition/hard"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-light.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-light.svg" width="116" alt="HaRD"></picture></a> | Shared specification and Python tools for research data, study designs and statistical results. |
+| <a href="https://github.com/brain-body-cognition/hera"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hera/main/docs/assets/logos/hera-lockup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hera/main/docs/assets/logos/hera-lockup-light.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/hera/main/docs/assets/logos/hera-lockup-light.svg" width="116" alt="HERA"></picture></a> | Harmonised reading research, linking readers, words, text, fixations and experimental outcomes across languages. |
+| <a href="https://github.com/brain-body-cognition/GenMA"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/GenMA/main/docs/assets/logos/genma-lockup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/GenMA/main/docs/assets/logos/genma-lockup-light.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/GenMA/main/docs/assets/logos/genma-lockup-light.svg" width="116" alt="GenMA"></picture></a> | Generative meta-analysis of compatible experimental results, using HaRD as an input and output format. |
+
+## Physiological tools
+
 - **[neuroresp](https://github.com/brain-body-cognition/neuroresp)**: Open-source
   Python toolkit for recovering, cleaning and modelling human breathing across
   fMRI, belts, airflow, ECG and MEG. Used for HARP's breath extraction, with
