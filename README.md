@@ -1,4 +1,6 @@
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-dark.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-light.svg" height="54" alt="HARP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-dark.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-light.svg" width="220" alt="HARP"></picture>
+
+# Harmonised Archive of Respiratory Physiology
 
 Respiration is measured in cognitive experiments, neuroimaging, sleep research, respiratory medicine and intensive care. These studies use different instruments, recording protocols and data formats. HARP (Harmonised Archive of Respiratory Physiology) brings this evidence together to enable research across studies, rather than requiring researchers to reconstruct each dataset separately.
 
